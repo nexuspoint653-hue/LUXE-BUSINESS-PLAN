@@ -1,0 +1,372 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metro Auto Service | #1 Mechanic in Eastpointe MI | (586) 855-8338</title>
+<meta name="description" content="Metro Auto Service — Eastpointe's #1 rated mechanic. Oil changes from $55, brakes, tires, engine repair. 24637 Gratiot Ave. Call (586) 855-8338.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --red:#C8111A;--red2:#E01820;--black:#080808;--s1:#0F0F0F;
+  --s2:#161616;--s3:#1E1E1E;--white:#F0F0F0;--muted:#666;--gold:#F5A623;
+  --r:10px;--rpill:999px;--fd:'Bebas Neue',sans-serif;--fb:'Barlow',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:var(--fb);overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:#000;}::-webkit-scrollbar-thumb{background:var(--red);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;transition:all .4s;}
+nav.scrolled{background:rgba(8,8,8,.96);backdrop-filter:blur(24px);border-bottom:1px solid rgba(200,17,26,.2);}
+.nav-logo{font-family:var(--fd);font-size:24px;letter-spacing:4px;cursor:pointer;}
+.nav-logo em{color:var(--red);font-style:normal;}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);transition:color .3s;position:relative;padding-bottom:3px;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--red);transition:width .3s;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+.nav-btn{background:var(--red);color:#fff;padding:9px 22px;border-radius:3px;font-family:var(--fd);font-size:15px;letter-spacing:1.5px;transition:all .3s;}
+.nav-btn:hover{background:var(--red2);box-shadow:0 6px 20px rgba(200,17,26,.35);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+.hamburger span{width:22px;height:2px;background:var(--white);display:block;}
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(8,8,8,.98);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-family:var(--fd);font-size:52px;letter-spacing:4px;color:var(--muted);transition:color .3s;}
+.mob-menu a:hover{color:var(--white);}
+.mob-close{position:absolute;top:28px;right:32px;font-size:28px;cursor:pointer;color:var(--muted);font-family:var(--fd);}
+.hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.32);}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,8,8,.98) 38%,rgba(8,8,8,.15) 100%);}
+.hero-content{position:relative;z-index:2;padding:0 52px;max-width:900px;margin:0 auto;text-align:center;width:100%;}
+.hero-ey{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;opacity:0;animation:up .7s cubic-bezier(.16,1,.3,1) .1s forwards;}
+.hero-ey-bar{width:28px;height:2px;background:var(--red);}
+.hero-ey-txt{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);}
+h1.hh{font-family:var(--fd);font-size:clamp(78px,9vw,124px);line-height:.9;text-transform:uppercase;letter-spacing:1px;margin-bottom:28px;}
+h1.hh .l1{display:block;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .22s forwards;}
+h1.hh .l2{display:block;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .34s forwards;}
+h1.hh .l3{display:block;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .46s forwards;color:var(--red);}
+.hero-body{font-size:16px;color:rgba(255,255,255,.5);line-height:1.75;max-width:520px;margin:0 auto 36px;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .6s forwards;}
+.hero-acts{display:flex;gap:14px;margin-bottom:44px;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .72s forwards;justify-content:center;flex-wrap:wrap;}
+.bp{background:var(--red);color:#fff;padding:14px 30px;border-radius:3px;font-family:var(--fd);font-size:17px;letter-spacing:1.5px;transition:all .3s;display:inline-block;}
+.bp:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,17,26,.3);}
+.bo{border:1px solid rgba(255,255,255,.2);color:var(--white);padding:14px 30px;border-radius:3px;font-family:var(--fd);font-size:17px;letter-spacing:1.5px;transition:all .3s;display:inline-block;}
+.bo:hover{border-color:rgba(255,255,255,.55);transform:translateY(-2px);}
+.hero-tel{display:flex;align-items:center;gap:12px;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .84s forwards;justify-content:center;}
+.hti{width:38px;height:38px;background:var(--red);border-radius:4px;display:flex;align-items:center;justify-content:center;}
+.hti svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.htl{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.htn{font-family:var(--fd);font-size:20px;letter-spacing:2px;}
+.hero-stats{position:absolute;bottom:0;left:0;right:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) 1s forwards;}
+.hst{padding:22px 40px;border-top:1px solid rgba(255,255,255,.06);border-right:1px solid rgba(255,255,255,.06);background:rgba(8,8,8,.7);backdrop-filter:blur(16px);transition:background .3s;}
+.hst:last-child{border-right:none;}
+.hst:hover{background:rgba(20,20,20,.9);}
+.hsn{font-family:var(--fd);font-size:38px;color:var(--red);line-height:1;}
+.hsl{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:3px;}
+@keyframes up{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker{background:var(--s1);border-top:1px solid rgba(200,17,26,.25);border-bottom:1px solid rgba(200,17,26,.25);padding:18px 0;overflow:hidden;}
+.ticker-inner{display:flex;width:max-content;animation:ticker 28s linear infinite;}
+.ticker-inner:hover{animation-play-state:paused;}
+.ti{display:flex;align-items:center;gap:52px;padding:0 52px;}
+.tw{font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.2);transition:color .3s;white-space:nowrap;}
+.tw:hover{color:rgba(255,255,255,.5);}
+.td{width:4px;height:4px;background:var(--red);border-radius:50%;flex-shrink:0;opacity:.4;}
+.sec{padding:110px 52px;}
+.stag{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+.sh{font-family:var(--fd);font-size:clamp(42px,5vw,60px);line-height:1;text-transform:uppercase;}
+.sb{font-size:14px;color:var(--muted);line-height:1.75;max-width:500px;}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
+.reveal.on{opacity:1;transform:translateY(0);}
+.rl{opacity:0;transform:translateX(-44px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
+.rl.on{opacity:1;transform:translateX(0);}
+.rr{opacity:0;transform:translateX(44px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
+.rr.on{opacity:1;transform:translateX(0);}
+.svc-sec{background:var(--black);padding:0;}
+.svc-hdr{padding:90px 52px 52px;text-align:center;}
+.svc-hdr .sb{margin:12px auto 0;}
+.svc-layout{display:grid;grid-template-columns:320px 1fr;min-height:560px;}
+.svc-tabs{background:var(--s1);border-right:1px solid rgba(255,255,255,.04);}
+.svc-tab{display:flex;align-items:center;gap:18px;padding:24px 32px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);transition:all .3s;position:relative;}
+.svc-tab::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);transition:width .25s;}
+.svc-tab:hover::before,.svc-tab.act::before{width:3px;}
+.svc-tab:hover,.svc-tab.act{background:rgba(200,17,26,.06);}
+.svc-tab-ic{width:38px;height:38px;border-radius:6px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .3s;}
+.svc-tab.act .svc-tab-ic{background:rgba(200,17,26,.15);}
+.svc-tab-ic svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s;}
+.svc-tab.act .svc-tab-ic svg,.svc-tab:hover .svc-tab-ic svg{stroke:var(--red);}
+.svc-tab-nm{font-family:var(--fd);font-size:19px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45);transition:color .3s;}
+.svc-tab.act .svc-tab-nm,.svc-tab:hover .svc-tab-nm{color:var(--white);}
+.svc-tab-arr{margin-left:auto;color:var(--muted);opacity:0;transition:all .3s;transform:translateX(-6px);}
+.svc-tab.act .svc-tab-arr,.svc-tab:hover .svc-tab-arr{opacity:1;transform:translateX(0);}
+.svc-tab-arr svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.svc-panels{position:relative;overflow:hidden;}
+.svc-panel{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none;}
+.svc-panel.act{opacity:1;pointer-events:all;}
+.sp-img{position:absolute;inset:0;}
+.sp-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.4);}
+.sp-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.9) 0%,rgba(8,8,8,.15) 100%);}
+.sp-body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:52px;}
+.sp-tag{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.sp-title{font-family:var(--fd);font-size:50px;text-transform:uppercase;line-height:1;margin-bottom:14px;}
+.sp-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.75;max-width:360px;margin-bottom:24px;}
+.sp-price{font-family:var(--fd);font-size:24px;color:var(--red);margin-bottom:24px;letter-spacing:1px;}
+.reel{background:var(--s1);padding:40px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);}
+.reel-track{display:flex;gap:14px;width:max-content;animation:ticker 22s linear infinite;}
+.reel-track:hover{animation-play-state:paused;}
+.rc{background:var(--s2);border-radius:var(--r);padding:22px 26px;min-width:196px;border:1px solid rgba(255,255,255,.04);transition:all .35s;flex-shrink:0;}
+.rc:hover{border-color:rgba(200,17,26,.4);transform:translateY(-3px);}
+.rc-ic{margin-bottom:10px;}
+.rc-ic svg{width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.rc-nm{font-family:var(--fd);font-size:17px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;}
+.rc-pr{font-size:11px;color:var(--red);font-weight:600;letter-spacing:1px;}
+.abt{padding:0;}
+.abt-grid{display:grid;grid-template-columns:1fr 1fr;min-height:620px;}
+.abt-img{position:relative;overflow:hidden;}
+.abt-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:transform 8s ease;}
+.abt-img:hover img{transform:scale(1.03);}
+.abt-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--black));}
+.abt-cnt{background:var(--black);padding:80px 60px;display:flex;flex-direction:column;justify-content:center;}
+.abt-pts{display:flex;flex-direction:column;gap:13px;margin:22px 0 30px;}
+.abt-pt{display:flex;align-items:center;gap:13px;font-size:14px;color:rgba(255,255,255,.6);transition:all .3s;}
+.abt-pt:hover{color:var(--white);}
+.abt-pt::before{content:'';width:5px;height:5px;background:var(--red);border-radius:1px;flex-shrink:0;transition:transform .3s;}
+.abt-pt:hover::before{transform:scale(1.6);}
+.ranked{display:inline-flex;align-items:center;gap:16px;background:rgba(200,17,26,.08);border:1px solid rgba(200,17,26,.2);border-radius:var(--r);padding:16px 20px;margin-top:26px;}
+.ranked-n{font-family:var(--fd);font-size:38px;color:var(--red);line-height:1;}
+.ranked-t{font-size:11px;color:var(--muted);line-height:1.5;}
+.ranked-t strong{display:block;color:var(--white);font-size:12px;font-weight:600;}
+.proc-sec{background:var(--s1);}
+.proc-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;}
+.proc-left{position:sticky;top:100px;}
+.proc-left .sh{font-size:clamp(56px,7vw,82px);}
+.proc-sub{font-size:14px;color:var(--muted);line-height:1.75;margin:14px 0 30px;}
+.proc-img{border-radius:var(--r);overflow:hidden;}
+.proc-img img{width:100%;display:block;filter:brightness(.6);}
+.psteps{display:flex;flex-direction:column;}
+.ps{display:flex;gap:20px;align-items:flex-start;padding:26px 0 26px 18px;border-bottom:1px solid rgba(255,255,255,.05);border-left:2px solid transparent;opacity:.28;transform:translateX(14px);transition:all .5s cubic-bezier(.16,1,.3,1);}
+.ps.on{opacity:1;transform:translateX(0);border-left-color:var(--red);}
+.ps-num{font-family:var(--fd);font-size:42px;color:rgba(255,255,255,.05);line-height:1;min-width:54px;transition:color .4s;}
+.ps.on .ps-num{color:rgba(200,17,26,.15);}
+.ps-ic{width:40px;height:40px;background:rgba(200,17,26,.07);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:background .4s;}
+.ps.on .ps-ic{background:rgba(200,17,26,.18);}
+.ps-ic svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s;}
+.ps.on .ps-ic svg{stroke:var(--red);}
+.ps-title{font-family:var(--fd);font-size:21px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.ps-desc{font-size:13px;color:var(--muted);line-height:1.65;}
+.promo{background:var(--red);padding:56px 52px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;position:relative;overflow:hidden;}
+.promo::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 10px,rgba(0,0,0,.04) 10px,rgba(0,0,0,.04) 11px);}
+.promo::after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.04);}
+.promo-price{font-family:var(--fd);font-size:clamp(88px,11vw,136px);line-height:.85;color:#fff;position:relative;z-index:1;}
+.promo-title{font-family:var(--fd);font-size:clamp(22px,3vw,32px);color:rgba(255,255,255,.9);letter-spacing:2px;text-transform:uppercase;margin-top:6px;position:relative;z-index:1;}
+.promo-sub{font-size:13px;color:rgba(255,255,255,.55);margin-top:5px;position:relative;z-index:1;}
+.bds{background:rgba(0,0,0,.3);color:#fff;padding:15px 32px;border-radius:3px;font-family:var(--fd);font-size:18px;letter-spacing:1px;border:1px solid rgba(255,255,255,.18);display:inline-block;transition:all .3s;position:relative;z-index:1;}
+.bds:hover{background:rgba(0,0,0,.55);transform:translateY(-2px);}
+.mosaic{display:grid;grid-template-columns:2.2fr 1fr 1fr;grid-template-rows:300px 300px;gap:3px;}
+.mc{overflow:hidden;position:relative;cursor:pointer;}
+.mc.tall{grid-row:span 2;}
+.mc img{width:100%;height:100%;object-fit:cover;filter:brightness(.5);transition:all .6s cubic-bezier(.16,1,.3,1);}
+.mc:hover img{filter:brightness(.72);transform:scale(1.04);}
+.mc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.75) 0%,transparent 55%);pointer-events:none;}
+.rv-sec{background:var(--black);}
+.rv-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:42px;}
+.rv-rating{display:flex;align-items:center;gap:10px;}
+.rstars{letter-spacing:3px;color:var(--gold);font-size:17px;}
+.rcount{font-size:12px;color:var(--muted);}
+.slider{overflow:hidden;}
+.slider-track{display:flex;gap:18px;transition:transform .55s cubic-bezier(.16,1,.3,1);}
+.rcard{background:var(--s2);border-radius:var(--r);padding:28px;border:1px solid rgba(255,255,255,.04);min-width:calc(33.333% - 12px);flex-shrink:0;transition:all .35s;}
+.rcard:hover{border-color:rgba(200,17,26,.3);transform:translateY(-4px);box-shadow:0 14px 36px rgba(200,17,26,.07);}
+.rcard-stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:12px;}
+.rcard-text{font-size:13px;color:rgba(255,255,255,.7);line-height:1.75;font-style:italic;margin-bottom:16px;}
+.rcard-auth{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.sl-ctrl{display:flex;align-items:center;gap:14px;margin-top:26px;}
+.sl-btn{width:40px;height:40px;background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;color:var(--muted);}
+.sl-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.sl-btn:hover{background:var(--red);border-color:var(--red);color:#fff;}
+.sdots{display:flex;gap:7px;}
+.sdot{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.12);cursor:pointer;transition:all .35s;}
+.sdot.on{width:20px;background:var(--red);}
+.rv-cta{text-align:center;margin-top:42px;}
+.seo-sec{background:var(--s1);}
+.seo-body{font-size:14px;color:var(--muted);line-height:1.85;max-width:860px;margin:16px 0 44px;}
+.seo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.seo-card{background:var(--s2);border-radius:var(--r);padding:24px;border:1px solid rgba(255,255,255,.03);transition:all .35s;}
+.seo-card:hover{border-color:rgba(200,17,26,.2);transform:translateY(-2px);}
+.seo-card-ic{margin-bottom:12px;}
+.seo-card-ic svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.seo-card h3{font-family:var(--fd);font-size:19px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.seo-card p{font-size:12px;color:var(--muted);line-height:1.65;}
+.em-sec{background:var(--black);padding:72px 52px;}
+.em-card{background:var(--s2);border-radius:16px;border:1px solid rgba(255,255,255,.04);padding:52px;text-align:center;max-width:560px;margin:0 auto;}
+.em-card .sh{font-size:34px;margin-bottom:8px;}
+.em-card .sb{margin:0 auto 26px;text-align:center;font-size:13px;}
+.em-form{display:flex;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.1);}
+.em-in{flex:1;background:var(--s1);border:none;padding:14px 16px;font-family:var(--fb);font-size:13px;color:var(--white);outline:none;}
+.em-in::placeholder{color:var(--muted);}
+.em-sub{background:var(--red);color:#fff;border:none;padding:14px 24px;font-family:var(--fd);font-size:15px;letter-spacing:1px;cursor:pointer;transition:background .3s;}
+.em-sub:hover{background:var(--red2);}
+.em-ok{display:none;text-align:center;}
+.em-ok h4{font-family:var(--fd);font-size:24px;margin-bottom:8px;}
+.em-ok p{color:var(--muted);margin-bottom:20px;font-size:13px;}
+.ct-sec{background:var(--s1);}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.ct-rows{display:flex;flex-direction:column;gap:17px;margin-top:26px;}
+.crow{display:flex;gap:13px;align-items:flex-start;}
+.crow-ic{width:40px;height:40px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.crow-ic svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.crow-lbl{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.crow-val{font-size:14px;font-weight:500;color:var(--white);}
+.crow-val a{color:var(--white);transition:color .3s;}
+.crow-val a:hover{color:var(--red);}
+.hrs{width:100%;margin-top:5px;}
+.hrs tr td{padding:2px 0;font-size:12px;color:var(--muted);}
+.hrs tr td:first-child{color:var(--white);font-weight:500;width:74px;}
+.map-box{background:var(--s2);border-radius:var(--r);height:296px;overflow:hidden;border:1px solid rgba(255,255,255,.05);margin-bottom:14px;}
+.map-box iframe{width:100%;height:100%;border:none;}
+.cta-call{display:block;width:100%;background:var(--red);color:#fff;text-align:center;padding:16px;border-radius:4px;font-family:var(--fd);font-size:19px;letter-spacing:1px;transition:all .3s;}
+.cta-call:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,17,26,.3);}
+.fcta{position:relative;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.fcta-bg{position:absolute;inset:0;}
+.fcta-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.18);}
+.fcta-bg::after{content:'';position:absolute;inset:0;background:rgba(8,8,8,.45);}
+.fcta-body{position:relative;z-index:2;padding:0 24px;}
+.fcta-t{font-family:var(--fd);font-size:clamp(52px,8vw,94px);line-height:.92;text-transform:uppercase;margin-bottom:28px;}
+.fcta-t span{color:var(--red);}
+footer{background:#000;padding:70px 52px 0;}
+.ft-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:44px;}
+.ft-logo{font-family:var(--fd);font-size:25px;letter-spacing:4px;margin-bottom:9px;}
+.ft-logo em{color:var(--red);font-style:normal;}
+.ft-tag{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:20px;}
+.ft-socs{display:flex;gap:10px;}
+.ft-soc{width:32px;height:32px;background:var(--s2);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.ft-soc:hover{background:var(--red);transform:translateY(-2px);}
+.ft-soc svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s;}
+.ft-soc:hover svg{stroke:#fff;}
+.ft-lbl{font-size:10px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--red);margin-bottom:16px;}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.ft-links a{font-size:13px;color:var(--muted);transition:all .3s;display:inline-block;}
+.ft-links a:hover{color:var(--white);text-shadow:0 0 18px rgba(200,17,26,.25);transform:translateX(4px);}
+.ft-crows{display:flex;flex-direction:column;gap:10px;}
+.ft-crow{display:flex;gap:9px;align-items:center;}
+.ft-cic{width:28px;height:28px;background:rgba(200,17,26,.1);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ft-cic svg{width:12px;height:12px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.ft-cv{font-size:12px;color:rgba(255,255,255,.45);}
+.ft-cv a{color:rgba(255,255,255,.45);transition:color .3s;}
+.ft-cv a:hover{color:var(--red);}
+.ft-bot{border-top:1px solid rgba(255,255,255,.05);padding:20px 0;display:flex;justify-content:space-between;align-items:center;}
+.ft-meta{display:flex;align-items:center;gap:12px;}
+.ft-copy{font-size:11px;color:rgba(255,255,255,.2);}
+.admin-link{font-family:var(--fb);font-size:11px;color:rgba(255,255,255,.3);transition:color .3s;}
+.admin-link:hover{color:#fff;}
+.ft-cred{font-size:11px;color:rgba(255,255,255,.2);cursor:pointer;transition:color .3s;}
+.ft-cred:hover{color:var(--white);}
+.ft-cred span{color:var(--red);}
+@media(max-width:960px){nav{padding:0 24px;}.nav-links,.nav-btn{display:none;}.hamburger{display:flex;}.hero-content{padding:90px 24px 180px;}.hero-stats{grid-template-columns:repeat(3,1fr);}.hst{padding:16px 20px;}.hsn{font-size:26px;}.sec{padding:72px 24px;}.svc-layout{grid-template-columns:1fr;}.svc-panels{min-height:340px;}.abt-grid{grid-template-columns:1fr;}.abt-img{height:280px;}.abt-img::after{background:linear-gradient(to bottom,transparent,var(--black));}.proc-layout{grid-template-columns:1fr;}.proc-left{position:static;}.mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;}.mc.tall{grid-row:span 1;height:220px;}.mc{height:220px;}.rcard{min-width:100%;}.ct-grid{grid-template-columns:1fr;}.ft-top{grid-template-columns:1fr 1fr;}.promo{grid-template-columns:1fr;text-align:center;}.promo-right{display:flex;justify-content:center;}.rv-top{flex-direction:column;align-items:flex-start;gap:10px;}.seo-grid{grid-template-columns:1fr 1fr;}.ft-bot{flex-direction:column;gap:10px;}}
+@media(max-width:580px){h1.hh{font-size:68px;}.hero-stats{grid-template-columns:1fr;}.seo-grid{grid-template-columns:1fr;}.mosaic{grid-template-columns:1fr;}.ft-top{grid-template-columns:1fr;}.em-form{flex-direction:column;}.svc-hdr{padding:60px 24px 40px;}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo" onclick="scrollTo(0,0)">METRO <em>AUTO</em></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="booking.html" class="nav-btn">BOOK NOW</a>
+  <div class="hamburger" onclick="document.getElementById('mob').classList.add('open')"><span></span><span></span><span></span></div>
+</nav>
+<div class="mob-menu" id="mob">
+  <div class="mob-close" onclick="document.getElementById('mob').classList.remove('open')">✕</div>
+  <a href="#services" onclick="document.getElementById('mob').classList.remove('open')">Services</a>
+  <a href="#process" onclick="document.getElementById('mob').classList.remove('open')">Process</a>
+  <a href="#reviews" onclick="document.getElementById('mob').classList.remove('open')">Reviews</a>
+  <a href="#contact" onclick="document.getElementById('mob').classList.remove('open')">Contact</a>
+  <a href="tel:5868558338" style="color:var(--red)">(586) 855-8338</a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80" alt=""/>
+  </div>
+  <div class="hero-content">
+    <div class="hero-ey"><div class="hero-ey-bar"></div><div class="hero-ey-txt">★ Ranked #1 Mechanic in Eastpointe · Jan 2026</div></div>
+    <h1 class="hh"><span class="l1">YOUR CAR.</span><span class="l2">FIXED</span><span class="l3">RIGHT.</span></h1>
+    <p class="hero-body">Honest mechanics. Fair prices. Zero surprises.<br>Metro Detroit's most trusted shop on Gratiot Ave.</p>
+    <div class="hero-acts">
+      <a href="booking.html" class="bp">BOOK APPOINTMENT</a>
+      <a href="tel:5868558338" class="bo">CALL (586) 855-8338</a>
+    </div>
+    <div class="hero-tel">
+      <div class="hti"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.06 1.25 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg></div>
+      <div><div class="htl">Mon–Sat 8AM–6PM · Sun 9AM–2PM</div><div class="htn">(586) 855-8338</div></div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hst"><div class="hsn">5.0★</div><div class="hsl">Google Rating</div></div>
+    <div class="hst"><div class="hsn">1,000+</div><div class="hsl">Cars Repaired</div></div>
+    <div class="hst"><div class="hsn">Same Day</div><div class="hsl">Most Repairs</div></div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ti"><span class="tw">VALVOLINE</span><span class="td"></span><span class="tw">MOBIL 1</span><span class="td"></span><span class="tw">BOSCH</span><span class="td"></span><span class="tw">MICHELIN</span><span class="td"></span><span class="tw">GOODYEAR</span><span class="td"></span><span class="tw">ACDELCO</span><span class="td"></span><span class="tw">BREMBO</span><span class="td"></span><span class="tw">MONROE</span><span class="td"></span><span class="tw">NGK</span><span class="td"></span><span class="tw">BILSTEIN</span><span class="td"></span><span class="tw">CASTROL</span><span class="td"></span><span class="tw">PENNZOIL</span><span class="td"></span></div>
+    <div class="ti"><span class="tw">VALVOLINE</span><span class="td"></span><span class="tw">MOBIL 1</span><span class="td"></span><span class="tw">BOSCH</span><span class="td"></span><span class="tw">MICHELIN</span><span class="td"></span><span class="tw">GOODYEAR</span><span class="td"></span><span class="tw">ACDELCO</span><span class="td"></span><span class="tw">BREMBO</span><span class="td"></span><span class="tw">MONROE</span><span class="td"></span><span class="tw">NGK</span><span class="td"></span><span class="tw">BILSTEIN</span><span class="td"></span><span class="tw">CASTROL</span><span class="td"></span><span class="tw">PENNZOIL</span><span class="td"></span></div>
+  </div>
+</div>
+
+<section class="svc-sec" id="services">
+  <div class="svc-hdr reveal">
+    <div class="stag">What We Do</div>
+    <h2 class="sh">Complete Auto Repair</h2>
+    <p class="sb">Click any service to see details, pricing, and book an appointment.</p>
+  </div>
+  <div class="svc-layout">
+    <div class="svc-tabs">
+      <div class="svc-tab act" onclick="showSvc(0)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg></div><div class="svc-tab-nm">Brakes</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="svc-tab" onclick="showSvc(1)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div><div class="svc-tab-nm">Oil Change</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="svc-tab" onclick="showSvc(2)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div class="svc-tab-nm">Diagnostics</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="svc-tab" onclick="showSvc(3)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="4"/><circle cx="17" cy="17" r="4"/><path d="M3 17V9l4-6h10l4 6v8"/></svg></div><div class="svc-tab-nm">Tires</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="svc-tab" onclick="showSvc(4)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="svc-tab-nm">Transmission</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+      <div class="svc-tab" onclick="showSvc(5)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2z"/><path d="M12 6v6l4 2"/></svg></div><div class="svc-tab-nm">A/C & Heating</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
+    </div>
+    <div class="svc-panels" id="svcPanels">
+      <div class="svc-panel act"><div class="sp-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80" alt="Brakes"/></div><div class="sp-body"><div class="sp-tag">Safety First</div><div class="sp-title">Brake Service</div><div class="sp-desc">Complete brake inspection, pad replacement, rotor resurfacing, and caliper service. We use Bosch and Brembo parts. Free inspection on every visit.</div><div class="sp-price">Free Inspection · Pads from $89</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
+      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c6da36?w=1200&q=80" alt="Oil"/></div><div class="sp-body"><div class="sp-tag">Most Popular</div><div class="sp-title">Oil Change</div><div class="sp-desc">Quick oil changes from $55 for full synthetic. 5 quarts + filter included. Valvoline and Mobil 1 only. In and out in 30 minutes — no appointment needed.</div><div class="sp-price">From $55 Full Synthetic</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
+      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1200&q=80" alt="Engine"/></div><div class="sp-body"><div class="sp-tag">Diagnostics</div><div class="sp-title">Engine Diagnostics</div><div class="sp-desc">Check engine light? Full system scan, root cause diagnosis, and plain-language explanation before any work starts. No guesswork, no surprises.</div><div class="sp-price">Full Scan from $49</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
+      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1200&q=80" alt="Tires"/></div><div class="sp-body"><div class="sp-tag">In Stock Now</div><div class="sp-title">Tire Service</div><div class="sp-desc">Large inventory of new and used tires in all sizes. Michelin, Goodyear, and more at competitive prices. Same-day installation available.</div><div class="sp-price">New Tires from $89 Each</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
+      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=1200&q=80" alt="Transmission"/></div><div class="sp-body"><div class="sp-tag">Drivetrain</div><div class="sp-title">Transmission</div><div class="sp-desc">Automatic and manual transmission service, fluid flushes, filter replacements, and full rebuilds. We handle what other shops turn away.</div><div class="sp-price">Fluid Flush from $149</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
+      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1200&q=80" alt="AC"/></div><div class="sp-body"><div class="sp-tag">Climate Control</div><div class="sp-title">A/C & Heating</div><div class="sp-desc">Michigan summers and winters are brutal. We recharge, repair, and replace A/C and heating systems to keep you comfortable year round.</div><div class="sp-price">A/C Recharge from $79</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
+    </div>
+  </div>
+</section>
+<div class="reel"><div class="reel-track"><div class="rc"><div class="rc-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></div><div class="rc-nm">Oil Change</div><div class="rc-pr">From $55</div></div><div class="rc"><div class="rc-ic"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="4"/><circle cx="17" cy="17" r="4"/><path d="M3 17V9l4-6h10l4 6v8"/></svg></div><div class="rc-nm">Brake Service</div><div class="rc-pr">Free Inspection</div></div><div class="rc"><div class="rc-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div><div class="rc-nm">Diagnostics</div><div class="rc-pr">Same Day</div></div><div class="rc"><div class="rc-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></div><div class="rc-nm">New Tires</div><div class="rc-pr">All Sizes</div></div><div class="rc"><div class="rc-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg></div><div class="rc-nm">Transmission</div><div class="rc-pr">All Types</div></div><div class="rc"><div class="rc-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2z"/><path d="M12 6v6l4 2"/></svg></div><div class="rc-nm">A/C Repair</div><div class="rc-pr">Full Service</div></div><div class="rc"><div class="rc-ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><div class="rc-nm">Suspension</div><div class="rc-pr">Free Check</div></div><div class="rc"><div class="rc-ic"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><div class="rc-nm">Electrical</div><div class="rc-pr">Diagnostics</div></div></div></div>
+<section class="abt" id="about"><div class="abt-grid"><div class="abt-img rl"><img src="https://images.unsplash.com/photo-1625047509252-ab38fb5c7343?w=1000&q=80" alt="Metro Auto Shop"/></div><div class="abt-cnt rr"><div class="stag">About Metro Auto</div><h2 class="sh" style="margin-bottom:14px;">Eastpointe's Most<br>Trusted Mechanic</h2><p style="font-size:14px;color:var(--muted);line-height:1.8;">We're not a chain. We're your neighbors — local Eastpointe mechanics who treat every car like our own and every customer like family. No runaround, no upsells, just honest work at a fair price.</p><div class="abt-pts"><div class="abt-pt">Upfront estimates before any work begins</div><div class="abt-pt">We explain everything in plain language</div><div class="abt-pt">Fair pricing that beats the dealerships</div><div class="abt-pt">Most repairs completed same or next day</div><div class="abt-pt">$55 full synthetic oil change special</div></div><a href="booking.html" class="bp" style="width:fit-content;">Book a Service</a><div class="ranked"><div class="ranked-n">#1</div><div class="ranked-t"><strong>Ranked Best Mechanic</strong>Eastpointe MI · BusinessRate January 2026</div></div></div></div></section>
+<section class="sec proc-sec" id="process"><div class="proc-layout"><div class="proc-left reveal"><div class="stag">How It Works</div><h2 class="sh" style="font-size:clamp(52px,7vw,80px);">HOW<br>WE<br>WORK</h2><p class="proc-sub">Five steps. No BS. Just great service every time you come in.</p><div class="proc-img"><img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=700&q=80" alt="Mechanic"/></div></div><div class="psteps" id="psteps"><div class="ps"><div class="ps-num">01</div><div class="ps-ic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81"/></svg></div><div><div class="ps-title">Call or Drop In</div><div class="ps-desc">Give us a call or bring your car by. We get you booked fast — usually same or next day. No appointment always necessary.</div></div></div><div class="ps"><div class="ps-num">02</div><div class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div><div class="ps-title">Free Inspection</div><div class="ps-desc">Our techs do a thorough inspection and tell you exactly what's going on. We diagnose everything before touching anything.</div></div></div><div class="ps"><div class="ps-num">03</div><div class="ps-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div><div><div class="ps-title">Honest Quote</div><div class="ps-desc">Clear upfront estimate. Nothing starts until you say go. Zero pressure, zero surprises. We beat any written estimate.</div></div></div><div class="ps"><div class="ps-num">04</div><div class="ps-ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><div><div class="ps-title">We Fix It Right</div><div class="ps-desc">Certified technicians fix your vehicle using quality parts. We stand behind every single repair we make.</div></div></div><div class="ps"><div class="ps-num">05</div><div class="ps-ic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="ps-title">Back on the Road</div><div class="ps-desc">Most repairs done same day. We call when ready and walk you through exactly what we did. No mystery charges, ever.</div></div></div></div></div></section>
+<div class="promo reveal"><div><div class="promo-price">$55</div><div class="promo-title">Full Synthetic Oil Change</div><div class="promo-sub">5 Quarts + Oil Filter Included · All Makes & Models</div></div><div><a href="booking.html" class="bds">BOOK NOW →</a></div></div>
+<div class="mosaic"><div class="mc tall"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=80" alt=""/><div class="mc-ov"></div></div><div class="mc"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt=""/><div class="mc-ov"></div></div><div class="mc"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600&q=80" alt=""/><div class="mc-ov"></div></div><div class="mc"><img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=600&q=80" alt=""/><div class="mc-ov"></div></div><div class="mc"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80" alt=""/><div class="mc-ov"></div></div></div>
+<section class="sec rv-sec" id="reviews"><div class="rv-top reveal"><div><div class="stag">Customer Reviews</div><h2 class="sh">What Detroit Says</h2></div><div class="rv-rating"><div class="rstars">★★★★★</div><div class="rcount">5.0 · 27 Verified Google Reviews</div></div></div><div class="slider reveal"><div class="slider-track" id="sliderTrack"><div class="rcard"><div class="rcard-stars">★★★★★</div><p class="rcard-text">"They diagnosed and fixed my brakes the same day. Honest pricing, no surprises. Best mechanic I've been to in all of Metro Detroit."</p><div class="rcard-auth">— Jessica M., Eastpointe</div></div><div class="rcard"><div class="rcard-stars">★★★★★</div><p class="rcard-text">"Brought in my Corvette and they treated it like their own. Professional, fast, and fair. Won't go anywhere else ever again."</p><div class="rcard-auth">— Marcus T., Detroit</div></div><div class="rcard"><div class="rcard-stars">★★★★★</div><p class="rcard-text">"Oil change was $55 and done in under 30 minutes. Staff walked me through everything. Clean shop, real professionals."</p><div class="rcard-auth">— Diane R., St. Clair Shores</div></div><div class="rcard"><div class="rcard-stars">★★★★★</div><p class="rcard-text">"Fixed my transmission when two other shops turned it away. Ranked #1 for a reason. These guys know what they're doing."</p><div class="rcard-auth">— Kevin B., Warren</div></div><div class="rcard"><div class="rcard-stars">★★★★★</div><p class="rcard-text">"Best shop on Gratiot. Always honest, always on time. My whole family brings their cars here now and won't go anywhere else."</p><div class="rcard-auth">— Sandra L., Roseville</div></div></div></div><div class="sl-ctrl"><button class="sl-btn" onclick="slide(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button><div class="sdots" id="sdots"></div><button class="sl-btn" onclick="slide(1)"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button></div><div class="rv-cta"><a href="https://www.google.com/maps/search/?api=1&query=Metro+Auto+Service+Eastpointe+MI" target="_blank" class="bo" style="display:inline-block;font-family:var(--fd);font-size:15px;letter-spacing:1px;">Leave Us a Review →</a></div></section>
+<section class="sec seo-sec"><div class="reveal"><div class="stag">Full Service Auto Repair</div><h2 class="sh">Complete Auto Repair<br>in Eastpointe, MI</h2><p class="seo-body">Metro Auto Service is Eastpointe's #1 rated mechanic shop at 24637 Gratiot Ave. We serve Metro Detroit drivers with honest, affordable repairs — oil changes from $55, brake service, engine diagnostics, new and used tires, transmission repair, and A/C service. Voted #1 by BusinessRate in January 2026. Call (586) 855-8338.</p></div><div class="seo-grid"><div class="seo-card reveal"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Brake Repair</h3><p>Complete brake inspection, pad replacement, and rotor resurfacing. Free inspection on every visit.</p></div><div class="seo-card reveal" style="transition-delay:.1s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div><h3>Oil Change Service</h3><p>Full synthetic oil changes from $55. 5 quarts + filter included. In and out in 30 minutes.</p></div><div class="seo-card reveal" style="transition-delay:.2s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Tires — New & Used</h3><p>Large inventory of all sizes. Michelin, Goodyear, and more. Same-day installation available.</p></div><div class="seo-card reveal" style="transition-delay:.3s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div><h3>Engine Diagnostics</h3><p>Full system scan, root cause diagnosis, plain-language explanation before any work starts.</p></div><div class="seo-card reveal" style="transition-delay:.4s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>Transmission Repair</h3><p>Fluid flushes and full rebuilds. Automatic and manual. We handle what others turn away.</p></div><div class="seo-card reveal" style="transition-delay:.5s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2z"/><path d="M12 6v6l4 2"/></svg></div><h3>A/C & Heating</h3><p>Recharge, repair, and replace A/C and heating systems. Michigan weather demands reliability.</p></div></div></section>
+<section class="em-sec"><div class="em-card reveal"><div class="stag" style="text-align:center;">Stay Connected</div><h3 class="sh" style="font-size:32px;margin-bottom:8px;">Join the Metro Family</h3><p class="sb" style="text-align:center;margin:0 auto 24px;font-size:13px;">Exclusive deals, service reminders, and maintenance tips.</p><div id="emWrap"><div class="em-form"><input type="email" class="em-in" id="emIn" placeholder="Your email address"/><button class="em-sub" onclick="doEmail()">SIGN UP</button></div></div><div class="em-ok" id="emOk"><h4>You're in!</h4><p>Thanks for joining. One more thing — we'd love your Google review.</p><a href="https://www.google.com/maps/search/?api=1&query=Metro+Auto+Service+Eastpointe+MI" target="_blank" class="bp" style="display:inline-block;">Leave a Google Review →</a></div></div></section>
+<section class="sec ct-sec" id="contact"><div class="ct-grid"><div class="rl"><div class="stag">Get In Touch</div><h2 class="sh" style="margin-bottom:8px;">Ready to Book?<br>Give Us a Call.</h2><div class="ct-rows"><div class="crow"><div class="crow-ic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.06 1.25 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg></div><div><div class="crow-lbl">Phone</div><div class="crow-val"><a href="tel:5868558338">(586) 855-8338</a></div></div></div><div class="crow"><div class="crow-ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="crow-lbl">Location</div><div class="crow-val"><a href="https://maps.google.com/?q=24637+Gratiot+Ave+Eastpointe+MI" target="_blank">24637 Gratiot Ave, Eastpointe, MI 48021</a></div></div></div><div class="crow"><div class="crow-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="crow-lbl">Hours</div><div class="crow-val"><table class="hrs"><tr><td>Mon–Fri</td><td>8:00 AM – 6:00 PM</td></tr><tr><td>Saturday</td><td>8:00 AM – 6:00 PM</td></tr><tr><td>Sunday</td><td>9:00 AM – 2:00 PM</td></tr></table></div></div></div></div></div><div class="rr"><div class="map-box"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2940!2d-82.9513!3d42.4667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s24637%20Gratiot%20Ave%2C%20Eastpointe%2C%20MI!5e0!3m2!1sen!2sus" allowfullscreen loading="lazy"></iframe></div><a href="tel:5868558338" class="cta-call">CALL NOW · (586) 855-8338</a></div></div></section>
+<div class="fcta"><div class="fcta-bg"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80" alt=""/></div><div class="fcta-body reveal"><h2 class="fcta-t">DON'T WAIT.<br><span>CALL METRO TODAY.</span></h2><a href="tel:5868558338" class="bp" style="font-size:19px;padding:16px 44px;">(586) 855-8338</a></div></div>
+<footer><div class="ft-top"><div><div class="ft-logo">METRO <em>AUTO</em></div><p class="ft-tag">Eastpointe's #1 rated mechanic. Honest work, fair prices, same-day service at 24637 Gratiot Ave.</p><div class="ft-socs"><a href="https://instagram.com/metroautoservices" target="_blank" class="ft-soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="ft-soc"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a><a href="https://maps.google.com/?q=Metro+Auto+Eastpointe" target="_blank" class="ft-soc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></a></div></div><div><div class="ft-lbl">Navigation</div><ul class="ft-links"><li><a href="#">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul></div><div><div class="ft-lbl">Services</div><ul class="ft-links"><li><a href="#services">Brakes</a></li><li><a href="#services">Oil Changes</a></li><li><a href="#services">Diagnostics</a></li><li><a href="#services">Tires</a></li><li><a href="#services">Transmission</a></li><li><a href="#services">A/C & Heating</a></li></ul></div><div><div class="ft-lbl">Contact</div><div class="ft-crows"><div class="ft-crow"><div class="ft-cic"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07"/></svg></div><div class="ft-cv"><a href="tel:5868558338">(586) 855-8338</a></div></div><div class="ft-crow"><div class="ft-cic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="ft-cv"><a href="https://maps.google.com/?q=24637+Gratiot+Eastpointe" target="_blank">24637 Gratiot Ave, Eastpointe MI</a></div></div><div class="ft-crow"><div class="ft-cic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="ft-cv">Mon–Sat 8AM–6PM · Sun 9AM–2PM</div></div></div></div></div><div class="ft-bot"><div class="ft-meta"><p class="ft-copy">© 2025 Metro Auto Service · All Rights Reserved</p><a href="#" class="admin-link" onclick="event.preventDefault();showPage('admin');">Admin Login</a></div><div class="ft-cred" onclick="window.open('https://frameworksstudio.net','_blank')">Designed by <span>FrameWorks Studio</span></div></div></footer>
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>40);});
+function showSvc(i){document.querySelectorAll('.svc-tab').forEach((t,j)=>t.classList.toggle('act',j===i));document.querySelectorAll('.svc-panel').forEach((p,j)=>p.classList.toggle('act',j===i));}
+function showPage(name){if(name==='admin')window.location.href='admin.html';}
+const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');obs.unobserve(en.target);}});},{threshold:.1});document.querySelectorAll('.reveal,.rl,.rr').forEach(el=>obs.observe(el));
+const pobs=new IntersectionObserver(e=>{e.forEach(en=>en.target.classList.toggle('on',en.isIntersecting));},{threshold:.4,rootMargin:'-5% 0px -5% 0px'});document.querySelectorAll('.ps').forEach(s=>pobs.observe(s));
+let cur=0;const vis=()=>window.innerWidth<600?1:3,dotsEl=document.getElementById('sdots'),total=5;const makeDots=()=>{dotsEl.innerHTML='';for(let i=0;i<total-(vis()-1);i++){const d=document.createElement('div');d.className='sdot'+(i===0?' on':'');d.onclick=()=>goTo(i);dotsEl.appendChild(d);}};makeDots();
+function goTo(i){cur=Math.max(0,Math.min(i,total-vis()));const w=document.querySelector('.rcard').offsetWidth+18;document.getElementById('sliderTrack').style.transform=`translateX(-${cur*w}px)`;document.querySelectorAll('.sdot').forEach((d,j)=>d.classList.toggle('on',j===cur));}
+function slide(d){goTo(cur+d);}setInterval(()=>goTo(cur>=total-vis()?0:cur+1),4500);window.addEventListener('resize',()=>{makeDots();goTo(0);});
+function doEmail(){const v=document.getElementById('emIn').value;if(!v||!v.includes('@'))return;const s=JSON.parse(localStorage.getItem('subs')||'[]');s.push({email:v,ts:new Date().toISOString()});localStorage.setItem('subs',JSON.stringify(s));document.getElementById('emWrap').style.display='none';document.getElementById('emOk').style.display='block';}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+</script>
+</body>
+</html>

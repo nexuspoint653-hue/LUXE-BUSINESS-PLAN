@@ -1,0 +1,539 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an Appointment | Metro Auto Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{--red:#C8111A;--red2:#E01820;--black:#080808;--s1:#0F0F0F;--s2:#161616;--s3:#1E1E1E;--white:#F0F0F0;--muted:#666;--gold:#F5A623;--fd:'Bebas Neue',sans-serif;--fb:'Barlow',sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:var(--fb);min-height:100vh;}
+a{text-decoration:none;color:inherit;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:#000;}::-webkit-scrollbar-thumb{background:var(--red);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;background:rgba(8,8,8,.96);backdrop-filter:blur(24px);border-bottom:1px solid rgba(200,17,26,.2);}
+.nav-logo{font-family:var(--fd);font-size:24px;letter-spacing:4px;}
+.nav-logo em{color:var(--red);font-style:normal;}
+.nav-back{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);transition:color .3s;}
+.nav-back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.nav-back:hover{color:var(--white);}
+.nav-tel{font-family:var(--fd);font-size:16px;letter-spacing:1px;color:var(--red);}
+
+/* HERO STRIP */
+.book-hero{padding:120px 52px 60px;text-align:center;position:relative;overflow:hidden;}
+.book-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 100%,rgba(200,17,26,.08) 0%,transparent 70%);}
+.book-hero-tag{font-size:10px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.book-hero-title{font-family:var(--fd);font-size:clamp(52px,7vw,88px);line-height:.92;text-transform:uppercase;margin-bottom:16px;}
+.book-hero-title span{color:var(--red);}
+.book-hero-sub{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* PROGRESS */
+.progress-wrap{max-width:680px;margin:48px auto 0;padding:0 24px;}
+.progress-bar{display:flex;align-items:center;gap:0;}
+.progress-step{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;position:relative;}
+.progress-step:not(:last-child)::after{content:'';position:absolute;top:18px;left:calc(50% + 18px);right:calc(-50% + 18px);height:1px;background:rgba(255,255,255,.1);z-index:0;}
+.progress-step.done:not(:last-child)::after,.progress-step.active:not(:last-child)::after{background:rgba(200,17,26,.4);}
+.ps-circle{width:36px;height:36px;border-radius:50%;background:var(--s2);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:16px;color:var(--muted);transition:all .4s;position:relative;z-index:1;}
+.progress-step.active .ps-circle{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 20px rgba(200,17,26,.4);}
+.progress-step.done .ps-circle{background:rgba(200,17,26,.2);border-color:var(--red);color:var(--red);}
+.ps-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.progress-step.active .ps-label{color:var(--white);}
+
+/* MAIN BOOKING AREA */
+.book-main{max-width:1100px;margin:0 auto;padding:52px 24px 100px;}
+
+/* STEP CONTAINERS */
+.step{display:none;}
+.step.active{display:block;}
+
+/* STEP 1 — SERVICE SELECT */
+.step-title{font-family:var(--fd);font-size:clamp(32px,4vw,48px);text-transform:uppercase;margin-bottom:8px;}
+.step-sub{font-size:13px;color:var(--muted);margin-bottom:36px;}
+.svc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.svc-card{background:var(--s2);border-radius:12px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:all .3s;position:relative;}
+.svc-card:hover{border-color:rgba(200,17,26,.4);transform:translateY(-3px);}
+.svc-card.selected{border-color:var(--red);box-shadow:0 0 28px rgba(200,17,26,.2);}
+.svc-card-img{height:160px;background-size:cover;background-position:center;position:relative;}
+.svc-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.9) 0%,transparent 60%);}
+.svc-card-body{padding:18px 20px 20px;}
+.svc-card-name{font-family:var(--fd);font-size:22px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.svc-card-desc{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+.svc-card-price{font-family:var(--fd);font-size:18px;color:var(--red);letter-spacing:1px;}
+.svc-card-time{font-size:11px;color:rgba(255,255,255,.3);margin-top:3px;}
+.svc-card-check{position:absolute;top:12px;right:12px;width:28px;height:28px;background:var(--red);border-radius:50%;display:none;align-items:center;justify-content:center;z-index:2;}
+.svc-card-check svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+.svc-card.selected .svc-card-check{display:flex;}
+
+/* STEP 2 — CALENDAR */
+.cal-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.cal-wrap{background:var(--s2);border-radius:14px;padding:28px;border:1px solid rgba(255,255,255,.05);}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.cal-month{font-family:var(--fd);font-size:22px;letter-spacing:2px;text-transform:uppercase;}
+.cal-nav-btn{width:34px;height:34px;background:var(--s3);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;border:1px solid rgba(255,255,255,.06);}
+.cal-nav-btn:hover{background:var(--red);border-color:var(--red);}
+.cal-nav-btn svg{width:16px;height:16px;stroke:var(--white);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.cal-days-header{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:8px;}
+.cal-day-name{text-align:center;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);padding:6px 0;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:all .3s;border:1px solid transparent;}
+.cal-day.empty{pointer-events:none;}
+.cal-day.past{color:rgba(255,255,255,.15);pointer-events:none;}
+.cal-day.today{border-color:rgba(200,17,26,.3);color:var(--red);}
+.cal-day.available:hover{background:rgba(200,17,26,.12);border-color:rgba(200,17,26,.3);}
+.cal-day.selected{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 4px 14px rgba(200,17,26,.35);}
+/* TIME SLOTS */
+.time-wrap{background:var(--s2);border-radius:14px;padding:28px;border:1px solid rgba(255,255,255,.05);}
+.time-title{font-family:var(--fd);font-size:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;color:rgba(255,255,255,.6);}
+.time-title.has-date{color:var(--white);}
+.time-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.time-slot{background:var(--s3);border-radius:8px;padding:12px 16px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.04);transition:all .3s;font-size:13px;font-weight:500;}
+.time-slot:hover{border-color:rgba(200,17,26,.35);background:rgba(200,17,26,.05);}
+.time-slot.selected{background:var(--red);border-color:var(--red);color:#fff;}
+.time-slot.booked{opacity:.3;pointer-events:none;text-decoration:line-through;}
+
+/* STEP 3 — DETAILS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.form-grid.full{grid-template-columns:1fr;}
+.form-field{position:relative;margin-bottom:4px;}
+.form-field input,.form-field textarea,.form-field select{width:100%;background:var(--s2);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:18px 16px 8px;font-family:var(--fb);font-size:14px;color:var(--white);outline:none;transition:border-color .3s;-webkit-appearance:none;}
+.form-field select option{background:var(--s2);}
+.form-field textarea{height:100px;resize:none;padding-top:18px;}
+.form-field label{position:absolute;top:50%;left:16px;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none;transition:all .25s;background:transparent;}
+.form-field textarea ~ label{top:16px;transform:none;}
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus{border-color:var(--red);}
+.form-field input:focus ~ label,.form-field input:not(:placeholder-shown) ~ label,
+.form-field textarea:focus ~ label,.form-field textarea:not(:placeholder-shown) ~ label,
+.form-field select:focus ~ label,.form-field.has-val label{top:10px;transform:none;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--red);}
+.form-field input::placeholder,.form-field textarea::placeholder{color:transparent;}
+.phone-note{font-size:11px;color:var(--muted);margin-top:6px;}
+
+/* STEP 4 — CONFIRM */
+.confirm-card{background:var(--s2);border-radius:16px;border:1px solid rgba(255,255,255,.06);padding:40px;max-width:600px;margin:0 auto;}
+.confirm-title{font-family:var(--fd);font-size:36px;text-transform:uppercase;margin-bottom:6px;}
+.confirm-sub{font-size:13px;color:var(--muted);margin-bottom:28px;}
+.confirm-rows{display:flex;flex-direction:column;gap:0;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.05);margin-bottom:28px;}
+.confirm-row{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.04);}
+.confirm-row:last-child{border-bottom:none;}
+.cr-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+.cr-val{font-size:14px;font-weight:600;color:var(--white);}
+.cr-val.red{color:var(--red);}
+
+/* SUCCESS STATE */
+.success-state{display:none;text-align:center;padding:40px 0;}
+.success-icon{width:80px;height:80px;background:rgba(200,17,26,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;animation:popIn .5s cubic-bezier(.16,1,.3,1);}
+.success-icon svg{width:36px;height:36px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+@keyframes popIn{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.success-title{font-family:var(--fd);font-size:48px;text-transform:uppercase;margin-bottom:10px;}
+.success-title span{color:var(--red);}
+.success-id{display:inline-block;background:var(--s2);border:1px solid rgba(200,17,26,.3);border-radius:8px;padding:10px 20px;font-family:var(--fd);font-size:22px;letter-spacing:3px;color:var(--red);margin-bottom:20px;}
+.success-sub{font-size:14px;color:var(--muted);line-height:1.7;max-width:400px;margin:0 auto 32px;}
+
+/* BOTTOM NAV */
+.step-nav{display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding-top:32px;border-top:1px solid rgba(255,255,255,.06);}
+.btn-next{background:var(--red);color:#fff;padding:14px 36px;border-radius:6px;font-family:var(--fd);font-size:18px;letter-spacing:1px;cursor:pointer;border:none;transition:all .3s;display:flex;align-items:center;gap:10px;}
+.btn-next:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(200,17,26,.3);}
+.btn-next:disabled{opacity:.35;pointer-events:none;}
+.btn-next svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.btn-back{background:transparent;color:var(--muted);padding:14px 24px;border-radius:6px;font-family:var(--fd);font-size:16px;letter-spacing:1px;cursor:pointer;border:1px solid rgba(255,255,255,.08);transition:all .3s;display:flex;align-items:center;gap:8px;}
+.btn-back:hover{color:var(--white);border-color:rgba(255,255,255,.2);}
+.btn-back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+
+/* SIDEBAR SUMMARY */
+.book-layout{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start;}
+.book-sidebar{background:var(--s2);border-radius:14px;padding:28px;border:1px solid rgba(255,255,255,.05);position:sticky;top:100px;}
+.sidebar-title{font-family:var(--fd);font-size:20px;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.06);}
+.sidebar-empty{font-size:13px;color:var(--muted);line-height:1.6;}
+.sidebar-rows{display:flex;flex-direction:column;gap:12px;}
+.sidebar-row{display:flex;flex-direction:column;gap:3px;}
+.sr-lbl{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);}
+.sr-val{font-size:14px;font-weight:500;color:var(--white);}
+.sr-val.red{color:var(--red);font-family:var(--fd);font-size:18px;letter-spacing:1px;}
+.sidebar-cta{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06);}
+.sidebar-cta a{display:block;text-align:center;background:rgba(200,17,26,.1);border:1px solid rgba(200,17,26,.25);border-radius:6px;padding:12px;font-family:var(--fd);font-size:16px;letter-spacing:1px;color:var(--red);transition:all .3s;}
+.sidebar-cta a:hover{background:rgba(200,17,26,.2);}
+
+@media(max-width:900px){
+  nav{padding:0 24px;}
+  .book-hero{padding:100px 24px 40px;}
+  .book-layout{grid-template-columns:1fr;}
+  .book-sidebar{display:none;}
+  .svc-cards{grid-template-columns:1fr 1fr;}
+  .cal-layout{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .step-nav{flex-direction:column-reverse;gap:12px;}
+  .btn-next,.btn-back{width:100%;justify-content:center;}
+}
+@media(max-width:580px){
+  .svc-cards{grid-template-columns:1fr;}
+  .progress-wrap{padding:0 12px;}
+  .ps-label{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><a href="index.html">METRO <em>AUTO</em></a></div>
+  <a href="index.html" class="nav-back"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back to Home</a>
+  <a href="tel:5868558338" class="nav-tel">(586) 855-8338</a>
+</nav>
+
+<div class="book-hero">
+  <div class="book-hero-tag">Eastpointe's #1 Mechanic</div>
+  <h1 class="book-hero-title">Book Your<br><span>Appointment</span></h1>
+  <p class="book-hero-sub">Same-day and next-day appointments available · Most repairs done in one visit</p>
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-step active" id="prog0"><div class="ps-circle">1</div><div class="ps-label">Service</div></div>
+      <div class="progress-step" id="prog1"><div class="ps-circle">2</div><div class="ps-label">Date & Time</div></div>
+      <div class="progress-step" id="prog2"><div class="ps-circle">3</div><div class="ps-label">Your Details</div></div>
+      <div class="progress-step" id="prog3"><div class="ps-circle">4</div><div class="ps-label">Confirm</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="book-main">
+  <div class="book-layout">
+    <div>
+      <!-- STEP 1 -->
+      <div class="step active" id="step0">
+        <h2 class="step-title">Select a Service</h2>
+        <p class="step-sub">Choose what you need — we'll take care of the rest.</p>
+        <div class="svc-cards">
+          <div class="svc-card" onclick="selectSvc(this,'Brake Service','Free Inspection · Pads from $89','45–90 min')" style="">
+            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80')"></div>
+            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-card-body">
+              <div class="svc-card-name">Brake Service</div>
+              <div class="svc-card-desc">Inspection, pads, rotors & caliper service</div>
+              <div class="svc-card-price">Free Inspection</div>
+              <div class="svc-card-time">⏱ 45–90 min</div>
+            </div>
+          </div>
+          <div class="svc-card" onclick="selectSvc(this,'Oil Change','From $55 Full Synthetic','20–30 min')">
+            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1632823471565-1ecdf5c6da36?w=600&q=80')"></div>
+            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-card-body">
+              <div class="svc-card-name">Oil Change</div>
+              <div class="svc-card-desc">Full synthetic, 5 quarts + filter included</div>
+              <div class="svc-card-price">From $55</div>
+              <div class="svc-card-time">⏱ 20–30 min</div>
+            </div>
+          </div>
+          <div class="svc-card" onclick="selectSvc(this,'Engine Diagnostics','From $49','30–60 min')">
+            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600&q=80')"></div>
+            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-card-body">
+              <div class="svc-card-name">Engine Diagnostics</div>
+              <div class="svc-card-desc">Full system scan, plain-language explanation</div>
+              <div class="svc-card-price">From $49</div>
+              <div class="svc-card-time">⏱ 30–60 min</div>
+            </div>
+          </div>
+          <div class="svc-card" onclick="selectSvc(this,'Tire Service','From $89 each','30–60 min')">
+            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=600&q=80')"></div>
+            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-card-body">
+              <div class="svc-card-name">Tire Service</div>
+              <div class="svc-card-desc">New & used tires, all sizes in stock</div>
+              <div class="svc-card-price">From $89 each</div>
+              <div class="svc-card-time">⏱ 30–60 min</div>
+            </div>
+          </div>
+          <div class="svc-card" onclick="selectSvc(this,'Transmission Service','From $149','60–120 min')">
+            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?w=600&q=80')"></div>
+            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-card-body">
+              <div class="svc-card-name">Transmission</div>
+              <div class="svc-card-desc">Flush, filter, rebuild — all types</div>
+              <div class="svc-card-price">From $149</div>
+              <div class="svc-card-time">⏱ 60–120 min</div>
+            </div>
+          </div>
+          <div class="svc-card" onclick="selectSvc(this,'A/C & Heating','From $79','45–90 min')">
+            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80')"></div>
+            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-card-body">
+              <div class="svc-card-name">A/C & Heating</div>
+              <div class="svc-card-desc">Recharge, repair & full climate service</div>
+              <div class="svc-card-price">From $79</div>
+              <div class="svc-card-time">⏱ 45–90 min</div>
+            </div>
+          </div>
+        </div>
+        <div class="step-nav">
+          <div></div>
+          <button class="btn-next" id="next0" onclick="goStep(1)" disabled>Next: Pick a Date <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" id="step1">
+        <h2 class="step-title">Pick Your Date & Time</h2>
+        <p class="step-sub">Select an available date and your preferred time slot.</p>
+        <div class="cal-layout">
+          <div class="cal-wrap">
+            <div class="cal-header">
+              <button class="cal-nav-btn" onclick="changeMonth(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+              <div class="cal-month" id="calMonth"></div>
+              <button class="cal-nav-btn" onclick="changeMonth(1)"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+            <div class="cal-days-header">
+              <div class="cal-day-name">Su</div><div class="cal-day-name">Mo</div><div class="cal-day-name">Tu</div>
+              <div class="cal-day-name">We</div><div class="cal-day-name">Th</div><div class="cal-day-name">Fr</div><div class="cal-day-name">Sa</div>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="time-wrap">
+            <div class="time-title" id="timeTitle">Select a date first</div>
+            <div class="time-grid" id="timeGrid"></div>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="goStep(0)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+          <button class="btn-next" id="next1" onclick="goStep(2)" disabled>Next: Your Details <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="step" id="step2">
+        <h2 class="step-title">Your Details</h2>
+        <p class="step-sub">Tell us about yourself and your vehicle so we're ready when you arrive.</p>
+        <div class="form-grid" style="margin-bottom:20px;">
+          <div class="form-field">
+            <input type="text" id="fname" placeholder=" " oninput="validateStep3()"/>
+            <label>First Name</label>
+          </div>
+          <div class="form-field">
+            <input type="text" id="lname" placeholder=" " oninput="validateStep3()"/>
+            <label>Last Name</label>
+          </div>
+          <div class="form-field">
+            <input type="tel" id="phone" placeholder=" " oninput="formatPhone(this);validateStep3()"/>
+            <label>Phone Number</label>
+          </div>
+          <div class="form-field">
+            <input type="email" id="email" placeholder=" " oninput="validateStep3()"/>
+            <label>Email Address</label>
+          </div>
+          <div class="form-field">
+            <input type="text" id="vyear" placeholder=" " maxlength="4" oninput="validateStep3()"/>
+            <label>Vehicle Year</label>
+          </div>
+          <div class="form-field">
+            <input type="text" id="vmake" placeholder=" " oninput="validateStep3()"/>
+            <label>Vehicle Make (e.g. Ford)</label>
+          </div>
+          <div class="form-field">
+            <input type="text" id="vmodel" placeholder=" " oninput="validateStep3()"/>
+            <label>Vehicle Model (e.g. F-150)</label>
+          </div>
+          <div class="form-field">
+            <input type="text" id="vmiles" placeholder=" "/>
+            <label>Mileage (optional)</label>
+          </div>
+        </div>
+        <div class="form-grid full">
+          <div class="form-field">
+            <textarea id="notes" placeholder=" "></textarea>
+            <label>Describe your issue or any notes for us</label>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="goStep(1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Back</button>
+          <button class="btn-next" id="next2" onclick="goStep(3)" disabled>Review Booking <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" id="step3">
+        <div class="confirm-card" id="confirmCard">
+          <h2 class="confirm-title">Confirm Your<br>Booking</h2>
+          <p class="confirm-sub">Review your appointment details below.</p>
+          <div class="confirm-rows" id="confirmRows"></div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:24px;line-height:1.6;">We'll call to confirm your appointment within 1 hour. A confirmation email will be sent to the address you provided.</p>
+          <div class="step-nav" style="border:none;padding:0;margin:0;">
+            <button class="btn-back" onclick="goStep(2)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Edit</button>
+            <button class="btn-next" onclick="confirmBooking()">Confirm Booking <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="success-state" id="successState">
+          <div class="success-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h2 class="success-title">You're <span>Booked!</span></h2>
+          <div class="success-id" id="bookingId">MAS-000000</div>
+          <p class="success-sub">Your appointment has been submitted. We'll call to confirm within 1 hour. See you soon at 24637 Gratiot Ave, Eastpointe!</p>
+          <a href="index.html" style="display:inline-block;background:var(--red);color:#fff;padding:14px 32px;border-radius:6px;font-family:var(--fd);font-size:18px;letter-spacing:1px;transition:all .3s;">Back to Home</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="book-sidebar">
+      <div class="sidebar-title">Your Appointment</div>
+      <div id="sidebarEmpty" class="sidebar-empty">Select a service to begin building your appointment summary.</div>
+      <div id="sidebarRows" class="sidebar-rows" style="display:none;"></div>
+      <div class="sidebar-cta" id="sidebarCta" style="display:none;">
+        <a href="tel:5868558338">📞 Prefer to call? (586) 855-8338</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// BOOKING STATE
+const booking = {service:'',price:'',time:'',date:'',fname:'',lname:'',phone:'',email:'',vehicle:'',notes:''};
+let calDate = new Date();
+
+// SERVICE SELECT
+function selectSvc(card, name, price, time) {
+  document.querySelectorAll('.svc-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  booking.service = name; booking.price = price; booking.time = time;
+  document.getElementById('next0').disabled = false;
+  updateSidebar();
+}
+
+// STEP NAVIGATION
+function goStep(n) {
+  document.querySelectorAll('.step').forEach((s,i) => s.classList.toggle('active', i === n));
+  document.querySelectorAll('.progress-step').forEach((p,i) => {
+    p.classList.toggle('active', i === n);
+    p.classList.toggle('done', i < n);
+  });
+  if(n === 3) buildConfirm();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// CALENDAR
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function renderCal() {
+  const y = calDate.getFullYear(), m = calDate.getMonth();
+  document.getElementById('calMonth').textContent = months[m] + ' ' + y;
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  const first = new Date(y, m, 1).getDay();
+  const days = new Date(y, m+1, 0).getDate();
+  const today = new Date();
+  for(let i=0;i<first;i++){const d=document.createElement('div');d.className='cal-day empty';grid.appendChild(d);}
+  for(let d=1;d<=days;d++){
+    const el=document.createElement('div');
+    const date=new Date(y,m,d);
+    const isPast=date<new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    const isSun=date.getDay()===0;
+    el.className='cal-day'+(isPast?' past':' available')+(date.toDateString()===today.toDateString()?' today':'');
+    el.textContent=d;
+    if(!isPast && !isSun){
+      el.onclick=()=>selectDate(date,el);
+    } else if(isSun) {
+      el.style.color='rgba(255,255,255,.2)';el.style.pointerEvents='none';
+    }
+    grid.appendChild(el);
+  }
+}
+function changeMonth(d){calDate.setMonth(calDate.getMonth()+d);renderCal();}
+function selectDate(date, el) {
+  document.querySelectorAll('.cal-day').forEach(d=>d.classList.remove('selected'));
+  el.classList.add('selected');
+  booking.date = date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const title = document.getElementById('timeTitle');
+  title.textContent = date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  title.className='time-title has-date';
+  renderTimes(date);
+  updateSidebar();
+  checkStep2();
+}
+const allTimes=['8:00 AM','9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+function renderTimes(date){
+  const grid=document.getElementById('timeGrid');grid.innerHTML='';
+  booking.selectedTime='';
+  document.getElementById('next1').disabled=true;
+  allTimes.forEach(t=>{
+    const el=document.createElement('div');
+    el.className='time-slot';el.textContent=t;
+    el.onclick=()=>{
+      document.querySelectorAll('.time-slot').forEach(s=>s.classList.remove('selected'));
+      el.classList.add('selected');
+      booking.selectedTime=t;
+      updateSidebar();checkStep2();
+    };
+    grid.appendChild(el);
+  });
+}
+function checkStep2(){document.getElementById('next1').disabled=!(booking.date&&booking.selectedTime);}
+
+// STEP 3 VALIDATION
+function validateStep3(){
+  const f=document.getElementById('fname').value;
+  const l=document.getElementById('lname').value;
+  const p=document.getElementById('phone').value;
+  const e=document.getElementById('email').value;
+  const vy=document.getElementById('vyear').value;
+  const vm=document.getElementById('vmake').value;
+  const vmo=document.getElementById('vmodel').value;
+  document.getElementById('next2').disabled=!(f&&l&&p.length>=14&&e.includes('@')&&vy.length===4&&vm&&vmo);
+}
+function formatPhone(el){
+  let v=el.value.replace(/\D/g,'');
+  if(v.length>=10)v=v.substring(0,10);
+  if(v.length>6)el.value='('+v.substring(0,3)+') '+v.substring(3,6)+'-'+v.substring(6);
+  else if(v.length>3)el.value='('+v.substring(0,3)+') '+v.substring(3);
+  else if(v.length>0)el.value='('+v;
+}
+
+// BUILD CONFIRM
+function buildConfirm(){
+  booking.fname=document.getElementById('fname').value;
+  booking.lname=document.getElementById('lname').value;
+  booking.phone=document.getElementById('phone').value;
+  booking.email=document.getElementById('email').value;
+  booking.vehicle=document.getElementById('vyear').value+' '+document.getElementById('vmake').value+' '+document.getElementById('vmodel').value;
+  booking.notes=document.getElementById('notes').value;
+  const rows=[
+    {l:'Service',v:booking.service,r:true},
+    {l:'Price',v:booking.price},
+    {l:'Date',v:booking.date},
+    {l:'Time',v:booking.selectedTime},
+    {l:'Name',v:booking.fname+' '+booking.lname},
+    {l:'Phone',v:booking.phone},
+    {l:'Vehicle',v:booking.vehicle},
+  ];
+  if(booking.notes)rows.push({l:'Notes',v:booking.notes});
+  const html=rows.map(r=>`<div class="confirm-row"><div class="cr-label">${r.l}</div><div class="cr-val${r.r?' red':''}">${r.v}</div></div>`).join('');
+  document.getElementById('confirmRows').innerHTML=html;
+  updateSidebar();
+}
+
+// CONFIRM BOOKING
+function confirmBooking(){
+  const id='MAS-'+Math.random().toString(36).substring(2,8).toUpperCase();
+  const data={...booking,id,timestamp:new Date().toISOString()};
+  const bookings=JSON.parse(localStorage.getItem('bookings')||'[]');
+  bookings.push(data);localStorage.setItem('bookings',JSON.stringify(bookings));
+  document.getElementById('confirmCard').style.display='none';
+  document.getElementById('successState').style.display='block';
+  document.getElementById('bookingId').textContent=id;
+}
+
+// SIDEBAR
+function updateSidebar(){
+  const rows=[];
+  if(booking.service)rows.push({l:'Service',v:booking.service,r:true});
+  if(booking.price)rows.push({l:'Est. Price',v:booking.price});
+  if(booking.date)rows.push({l:'Date',v:booking.date});
+  if(booking.selectedTime)rows.push({l:'Time',v:booking.selectedTime});
+  if(rows.length){
+    document.getElementById('sidebarEmpty').style.display='none';
+    document.getElementById('sidebarRows').style.display='flex';
+    document.getElementById('sidebarCta').style.display='block';
+    document.getElementById('sidebarRows').innerHTML=rows.map(r=>`<div class="sidebar-row"><div class="sr-lbl">${r.l}</div><div class="sr-val${r.r?' red':''}">${r.v}</div></div>`).join('');
+  }
+}
+
+// INIT
+renderCal();
+</script>
+</body>
+</html>
