@@ -1,0 +1,3 @@
+# Static site: everything at repo root is published as-is.
+[build]
+  publish = "."
