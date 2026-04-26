@@ -3,375 +3,989 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard | Metro Auto Service</title>
+<title>Admin CRM | Metro Auto Service</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{--red:#C8111A;--red2:#E01820;--black:#080808;--s1:#0F0F0F;--s2:#161616;--s3:#1E1E1E;--s4:#252525;--white:#F0F0F0;--muted:#666;--gold:#F5A623;--green:#22C55E;--yellow:#EAB308;--fd:'Bebas Neue',sans-serif;--fb:'Barlow',sans-serif;}
+:root{
+  --red:#C8111A;--red2:#E01820;--black:#080808;--s1:#0F0F0F;--s2:#161616;--s3:#1E1E1E;--white:#F0F0F0;--muted:#666;
+  --green:#22C55E;--yellow:#EAB308;--fd:'Bebas Neue',sans-serif;--fb:'Barlow',sans-serif;
+}
 body{background:var(--black);color:var(--white);font-family:var(--fb);min-height:100vh;}
 a{text-decoration:none;color:inherit;}
-::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:#000;}::-webkit-scrollbar-thumb{background:var(--red);}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:#0a0a0a;}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
 
-/* LOGIN */
-.login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;background:var(--black);position:relative;}
-.login-page::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 50%,rgba(200,17,26,.06) 0%,transparent 70%);}
-.login-card{background:var(--s2);border-radius:16px;border:1px solid rgba(255,255,255,.06);padding:48px;width:100%;max-width:420px;position:relative;z-index:1;}
-.login-logo{font-family:var(--fd);font-size:28px;letter-spacing:4px;text-align:center;margin-bottom:6px;}
+.login-page{display:none;align-items:center;justify-content:center;min-height:100vh;padding:24px;background:var(--black);position:relative;}
+.login-page.show{display:flex;}
+.login-page::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 40%,rgba(200,17,26,.07) 0%,transparent 65%);}
+.login-card{background:var(--s2);border-radius:14px;border:1px solid rgba(255,255,255,.05);padding:44px;width:100%;max-width:420px;position:relative;z-index:1;}
+.login-logo{font-family:var(--fd);font-size:28px;letter-spacing:4px;text-align:center;}
 .login-logo em{color:var(--red);font-style:normal;}
-.login-sub{text-align:center;font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:36px;}
-.login-field{position:relative;margin-bottom:16px;}
-.login-field input{width:100%;background:var(--s3);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:16px 16px 6px;font-family:var(--fb);font-size:14px;color:var(--white);outline:none;transition:border-color .3s;}
-.login-field input:focus{border-color:var(--red);}
-.login-field label{position:absolute;top:50%;left:16px;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none;transition:all .25s;}
-.login-field input:focus ~ label,.login-field input:not(:placeholder-shown) ~ label{top:10px;transform:none;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--red);}
+.login-sub{text-align:center;font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin:8px 0 32px;}
+.login-field{position:relative;margin-bottom:14px;}
+.login-field input{width:100%;background:var(--s3);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:16px 16px 6px;font-size:14px;color:var(--white);outline:none;transition:border-color .25s;}
+.login-field input:focus{border-color:rgba(200,17,26,.5);}
+.login-field label{position:absolute;top:50%;left:16px;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none;transition:all .2s;}
+.login-field input:focus~label,.login-field input:not(:placeholder-shown)~label{top:10px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--red);}
 .login-field input::placeholder{color:transparent;}
-.login-btn{width:100%;background:var(--red);color:#fff;border:none;border-radius:8px;padding:15px;font-family:var(--fd);font-size:18px;letter-spacing:1.5px;cursor:pointer;transition:all .3s;margin-top:8px;}
-.login-btn:hover{background:var(--red2);box-shadow:0 8px 24px rgba(200,17,26,.3);}
-.login-error{display:none;background:rgba(200,17,26,.1);border:1px solid rgba(200,17,26,.3);border-radius:6px;padding:10px 14px;font-size:12px;color:#ff6b6b;margin-bottom:14px;text-align:center;}
-.login-hint{text-align:center;font-size:11px;color:rgba(255,255,255,.15);margin-top:20px;line-height:1.6;}
+.login-btn{width:100%;background:var(--red);color:#fff;border:none;border-radius:8px;padding:15px;font-family:var(--fd);font-size:18px;letter-spacing:1.5px;margin-top:8px;transition:all .3s;}
+.login-btn:hover{background:var(--red2);box-shadow:0 8px 28px rgba(200,17,26,.28);}
+.login-error{display:none;background:rgba(200,17,26,.1);border:1px solid rgba(200,17,26,.35);border-radius:8px;padding:10px 14px;font-size:12px;color:#ff7a7a;margin-bottom:14px;text-align:center;}
+.login-hint{text-align:center;font-size:11px;color:rgba(255,255,255,.14);margin-top:18px;line-height:1.65;}
 
-/* DASHBOARD */
-.dashboard{display:none;}
-.dash-sidebar{position:fixed;top:0;left:0;bottom:0;width:240px;background:var(--s1);border-right:1px solid rgba(255,255,255,.05);z-index:100;display:flex;flex-direction:column;}
-.dash-brand{padding:28px 24px 24px;border-bottom:1px solid rgba(255,255,255,.05);}
-.dash-brand-logo{font-family:var(--fd);font-size:20px;letter-spacing:3px;}
-.dash-brand-logo em{color:var(--red);font-style:normal;}
-.dash-brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:3px;}
-.dash-nav{padding:16px 0;flex:1;}
-.dash-nav-item{display:flex;align-items:center;gap:12px;padding:12px 24px;cursor:pointer;transition:all .3s;border-left:2px solid transparent;color:var(--muted);font-size:13px;font-weight:500;}
-.dash-nav-item:hover{color:var(--white);background:rgba(255,255,255,.02);}
-.dash-nav-item.active{color:var(--white);background:rgba(200,17,26,.06);border-left-color:var(--red);}
-.dash-nav-item svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
-.dash-footer{padding:20px 24px;border-top:1px solid rgba(255,255,255,.05);}
-.dash-logout{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);cursor:pointer;transition:color .3s;}
-.dash-logout:hover{color:var(--red);}
-.dash-logout svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.app{display:none;min-height:100vh;}
+.app.show{display:block;}
 
-.dash-main{margin-left:240px;min-height:100vh;padding:0;}
-.dash-topbar{background:var(--s1);border-bottom:1px solid rgba(255,255,255,.05);padding:20px 36px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
-.dash-topbar-title{font-family:var(--fd);font-size:24px;letter-spacing:2px;text-transform:uppercase;}
-.dash-topbar-right{display:flex;align-items:center;gap:16px;}
-.dash-date{font-size:12px;color:var(--muted);}
-.dash-admin-badge{display:flex;align-items:center;gap:8px;background:var(--s2);border-radius:20px;padding:6px 14px 6px 8px;border:1px solid rgba(255,255,255,.05);}
-.dash-admin-dot{width:8px;height:8px;background:var(--green);border-radius:50%;}
-.dash-admin-name{font-size:12px;font-weight:600;}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:260px;background:var(--s1);border-right:1px solid rgba(255,255,255,.05);z-index:200;display:flex;flex-direction:column;}
+.sidebar-brand{padding:26px 22px 22px;border-bottom:1px solid rgba(255,255,255,.05);}
+.sidebar-logo{font-family:var(--fd);font-size:22px;letter-spacing:3px;line-height:1.1;}
+.sidebar-logo em{color:var(--red);font-style:normal;}
+.sidebar-tag{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:6px;}
+.nav-wrap{flex:1;padding:14px 0;overflow-y:auto;}
+.nav-section-label{font-size:9px;font-weight:700;letter-spacing:2.5px;color:rgba(255,255,255,.22);padding:12px 22px 8px;text-transform:uppercase;}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 22px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-left:3px solid transparent;transition:background .2s,color .2s,border-color .2s;}
+.nav-item svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.nav-item:hover{color:var(--white);background:rgba(255,255,255,.03);}
+.nav-item.active{color:var(--white);background:rgba(200,17,26,.08);border-left-color:var(--red);}
+.sidebar-user{margin-top:auto;border-top:1px solid rgba(255,255,255,.05);padding:18px 22px;}
+.sidebar-user-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.sidebar-avatar{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--red),#7a0d12);font-family:var(--fd);font-size:16px;letter-spacing:1px;display:flex;align-items:center;justify-content:center;color:#fff;}
+.sidebar-user-meta{flex:1;min-width:0;}
+.sidebar-user-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sidebar-user-email{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.btn-logout{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:transparent;color:var(--muted);font-size:12px;font-weight:600;transition:all .25s;}
+.btn-logout svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5;}
+.btn-logout:hover{border-color:rgba(200,17,26,.35);color:var(--red);background:rgba(200,17,26,.06);}
 
-.dash-content{padding:36px;}
+.main{margin-left:260px;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(15,15,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.05);padding:14px 28px;display:grid;grid-template-columns:1fr minmax(200px,420px) 1fr;align-items:center;gap:20px;}
+.topbar-title{font-family:var(--fd);font-size:26px;letter-spacing:2px;text-transform:uppercase;line-height:1;}
+.search-wrap{position:relative;max-width:420px;width:100%;justify-self:center;}
+.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.5;pointer-events:none;}
+.search-input{width:100%;background:var(--s2);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:11px 14px 11px 42px;font-size:13px;color:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;}
+.search-input:focus{border-color:rgba(200,17,26,.35);box-shadow:0 0 0 3px rgba(200,17,26,.08);}
+.search-dd{position:absolute;top:calc(100%+6px);left:0;right:0;background:var(--s2);border:1px solid rgba(255,255,255,.08);border-radius:10px;max-height:280px;overflow-y:auto;display:none;z-index:300;box-shadow:0 16px 48px rgba(0,0,0,.5);}
+.search-dd.open{display:block;}
+.search-dd-item{padding:10px 14px;font-size:12px;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;}
+.search-dd-item:hover{background:rgba(255,255,255,.04);}
+.search-dd-item small{color:var(--muted);}
+.search-dd-empty{padding:16px;text-align:center;color:var(--muted);font-size:12px;}
+.topbar-right{display:flex;align-items:center;gap:16px;justify-self:end;}
+.btn-bell{position:relative;width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:var(--s2);display:flex;align-items:center;justify-content:center;transition:all .25s;}
+.btn-bell:hover{border-color:rgba(200,17,26,.3);}
+.btn-bell svg{width:18px;height:18px;stroke:var(--white);fill:none;stroke-width:1.5;}
+.bell-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.topbar-date{font-size:12px;color:var(--muted);white-space:nowrap;}
+.avatar-chip{width:40px;height:40px;border-radius:10px;background:var(--s2);border:1px solid rgba(255,255,255,.08);font-family:var(--fd);font-size:14px;letter-spacing:1px;display:flex;align-items:center;justify-content:center;}
 
-/* STAT CARDS */
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
-.stat-card{background:var(--s2);border-radius:12px;padding:24px;border:1px solid rgba(255,255,255,.05);transition:all .3s;}
-.stat-card:hover{border-color:rgba(200,17,26,.2);transform:translateY(-2px);}
-.stat-card-label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
-.stat-card-label svg{width:14px;height:14px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-.stat-card-num{font-family:var(--fd);font-size:44px;line-height:1;color:var(--white);margin-bottom:4px;}
-.stat-card-change{font-size:11px;color:var(--green);}
+.content{padding:28px 32px 48px;flex:1;}
 
-/* SECTION HEADER */
-.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
-.section-title{font-family:var(--fd);font-size:22px;letter-spacing:2px;text-transform:uppercase;}
-.section-actions{display:flex;gap:10px;}
-.filter-input{background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:8px 14px;font-family:var(--fb);font-size:12px;color:var(--white);outline:none;transition:border-color .3s;width:200px;}
-.filter-input:focus{border-color:rgba(200,17,26,.4);}
-.filter-input::placeholder{color:var(--muted);}
-.filter-select{background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:8px 12px;font-family:var(--fb);font-size:12px;color:var(--white);outline:none;cursor:pointer;-webkit-appearance:none;}
-.filter-select option{background:var(--s2);}
+.page{display:none;}
+.page.active{display:block;}
 
-/* TABLE */
-.table-wrap{background:var(--s2);border-radius:12px;border:1px solid rgba(255,255,255,.05);overflow:hidden;margin-bottom:32px;}
-table{width:100%;border-collapse:collapse;}
-thead tr{background:var(--s3);border-bottom:1px solid rgba(255,255,255,.05);}
-thead th{padding:12px 16px;text-align:left;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
-tbody tr{border-bottom:1px solid rgba(255,255,255,.03);transition:background .2s;}
-tbody tr:last-child{border-bottom:none;}
-tbody tr:hover{background:rgba(255,255,255,.015);}
-tbody td{padding:14px 16px;font-size:13px;vertical-align:middle;}
-.td-id{font-family:var(--fd);font-size:14px;letter-spacing:1px;color:var(--muted);}
-.td-name{font-weight:600;}
-.td-service{color:rgba(255,255,255,.7);}
-.td-date{color:var(--muted);font-size:12px;}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
-.badge-pending{background:rgba(234,179,8,.12);color:var(--yellow);border:1px solid rgba(234,179,8,.25);}
-.badge-confirmed{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.2);}
-.badge-completed{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid rgba(255,255,255,.08);}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;}
+@media(max-width:1200px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:720px){.stats-grid{grid-template-columns:1fr;}.topbar{grid-template-columns:1fr;}.search-wrap{max-width:none;justify-self:stretch;}.topbar-right{justify-self:stretch;justify-content:space-between;}}
+.card{background:var(--s2);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:22px 24px;transition:transform .25s,border-color .25s,box-shadow .25s;}
+.card:hover{transform:translateY(-2px);border-color:rgba(200,17,26,.35);box-shadow:0 8px 32px rgba(200,17,26,.12);}
+.stat-card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.stat-card-head svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.stat-trend{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;margin-top:8px;}
+.stat-trend.up{color:var(--green);}
+.stat-trend.down{color:#f87171;}
+.stat-trend svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;}
+.stat-num{font-family:var(--fd);font-size:42px;line-height:1;color:var(--white);}
+.stat-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px;}
+@media(max-width:960px){.grid-2{grid-template-columns:1fr;}}
+
+.section-title{font-family:var(--fd);font-size:22px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
+.mini-table{width:100%;border-collapse:collapse;font-size:13px;}
+.mini-table th{text-align:left;padding:10px 12px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.06);}
+.mini-table td{padding:12px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle;}
+.mini-table tr:last-child td{border-bottom:none;}
+.mini-table tr:hover td{background:rgba(255,255,255,.02);}
+.todo-preview-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;}
+.todo-preview-item:last-child{border-bottom:none;}
+.todo-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.todo-dot.h{background:var(--red);}.todo-dot.m{background:var(--yellow);}.todo-dot.l{background:var(--muted);}
+.quick-add{display:flex;gap:10px;margin-top:14px;}
+.quick-add input{flex:1;background:var(--s3);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--white);outline:none;}
+.quick-add input:focus{border-color:rgba(200,17,26,.35);}
+.btn-primary{background:var(--red);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-family:var(--fd);font-size:14px;letter-spacing:1px;transition:all .25s;}
+.btn-primary:hover{background:var(--red2);box-shadow:0 6px 20px rgba(200,17,26,.25);}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.1);color:var(--muted);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;transition:all .2s;}
+.btn-ghost:hover{border-color:rgba(255,255,255,.2);color:var(--white);}
+
+.chart-card{margin-top:0;}
+.chart-title{font-family:var(--fd);font-size:20px;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;}
+.bar-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:200px;padding:16px 8px 0;border-top:1px solid rgba(255,255,255,.05);}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:10px;height:100%;}
+.bar-fill{width:100%;max-width:48px;background:linear-gradient(180deg,rgba(200,17,26,.85),rgba(200,17,26,.25));border-radius:6px 6px 0 0;min-height:4px;transition:height .4s cubic-bezier(.16,1,.3,1);}
+.bar-label{font-size:10px;font-weight:600;letter-spacing:1px;color:var(--muted);text-transform:uppercase;}
+.bar-count{font-size:11px;color:var(--muted);}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px;}
+.toolbar .grow{flex:1;min-width:120px;}
+.input{background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:9px 14px;font-size:13px;color:var(--white);outline:none;}
+.input:focus{border-color:rgba(200,17,26,.35);}
+.select{background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--white);outline:none;cursor:pointer;}
+
+.table-wrap{border:1px solid rgba(255,255,255,.05);border-radius:12px;overflow:hidden;background:var(--s2);}
+table.data{width:100%;border-collapse:collapse;}
+table.data thead{background:var(--s3);}
+table.data th{text-align:left;padding:12px 14px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.06);}
+table.data td{padding:14px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle;}
+table.data tbody tr{cursor:pointer;transition:background .15s;}
+table.data tbody tr:hover{background:rgba(255,255,255,.02);}
+table.data tbody tr.expanded{background:rgba(200,17,26,.04);}
+.row-detail td{background:var(--s3);padding:0!important;border-bottom:1px solid rgba(255,255,255,.06);}
+.row-detail-inner{padding:18px 20px;font-size:13px;line-height:1.65;color:rgba(255,255,255,.75);}
+.row-detail-inner strong{color:var(--white);}
+.expand-ico{display:inline-block;transition:transform .2s;}
+tr.expanded .expand-ico{transform:rotate(90deg);}
+
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;}
+.badge-pending{background:rgba(234,179,8,.12);color:var(--yellow);border:1px solid rgba(234,179,8,.28);}
+.badge-confirmed{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.28);}
+.badge-completed{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid rgba(255,255,255,.1);}
+.badge-cancelled{background:transparent;color:#f87171;border:1px solid rgba(248,113,113,.45);}
 .badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor;}
-.td-actions{display:flex;gap:6px;flex-wrap:wrap;}
-.action-btn{padding:5px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;transition:all .3s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
-.action-btn svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.abtn-confirm{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.2);}
-.abtn-confirm:hover{background:rgba(34,197,94,.2);}
-.abtn-call{background:rgba(200,17,26,.1);color:#ff6b6b;border:1px solid rgba(200,17,26,.2);}
-.abtn-call:hover{background:rgba(200,17,26,.2);}
-.abtn-delete{background:rgba(255,255,255,.04);color:var(--muted);border:1px solid rgba(255,255,255,.06);}
-.abtn-delete:hover{background:rgba(200,17,26,.08);color:#ff6b6b;border-color:rgba(200,17,26,.2);}
-.empty-state{padding:52px;text-align:center;color:var(--muted);}
-.empty-state svg{width:40px;height:40px;stroke:rgba(255,255,255,.1);fill:none;stroke-width:1;margin-bottom:12px;}
-.empty-state p{font-size:13px;}
 
-/* PANEL TABS */
-.panel-tabs{display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:24px;}
-.panel-tab{padding:12px 20px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .3s;border-bottom:2px solid transparent;margin-bottom:-1px;}
-.panel-tab:hover{color:var(--white);}
-.panel-tab.active{color:var(--white);border-bottom-color:var(--red);}
-.panel{display:none;}
-.panel.active{display:block;}
+.actions{display:flex;flex-wrap:wrap;gap:6px;}
+.actions button,.actions a.btn-mini{padding:6px 10px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border:none;display:inline-flex;align-items:center;gap:5px;}
+.actions svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;}
+.btn-cf{background:rgba(34,197,94,.12);color:var(--green);border:1px solid rgba(34,197,94,.25);}
+.btn-cf:hover{background:rgba(34,197,94,.2);}
+.btn-cl{background:rgba(200,17,26,.12);color:#ff8a8a;border:1px solid rgba(200,17,26,.25);}
+.btn-cl:hover{background:rgba(200,17,26,.2);}
+.btn-dn{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid rgba(255,255,255,.08);}
+.btn-dn:hover{color:#ff9f9f;border-color:rgba(200,17,26,.25);}
+.btn-ok{background:rgba(255,255,255,.06);color:var(--white);border:1px solid rgba(255,255,255,.1);}
+.btn-ok:hover{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.3);color:var(--green);}
 
-/* EMAIL TABLE */
-.email-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.03);}
+.customer-panel{margin-top:20px;padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:var(--s3);display:none;}
+.customer-panel.show{display:block;}
+
+.email-list{border:1px solid rgba(255,255,255,.05);border-radius:12px;overflow:hidden;}
+.email-row{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.04);font-size:13px;}
 .email-row:last-child{border-bottom:none;}
-.email-addr{font-size:13px;font-weight:500;}
-.email-ts{font-size:11px;color:var(--muted);}
+.email-row:hover{background:rgba(255,255,255,.02);}
 
-/* QUICK STATS BAR */
-.quick-bar{background:var(--s2);border-radius:10px;padding:16px 20px;border:1px solid rgba(255,255,255,.05);margin-bottom:24px;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
-.quick-bar strong{color:var(--white);}
-.qb-sep{width:1px;height:14px;background:rgba(255,255,255,.08);margin:0 10px;}
+.notif-list{display:flex;flex-direction:column;gap:10px;}
+.notif-item{display:flex;gap:14px;padding:16px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.05);background:var(--s2);transition:all .25s;}
+.notif-item:hover{transform:translateY(-2px);border-color:rgba(200,17,26,.3);box-shadow:0 8px 28px rgba(200,17,26,.1);}
+.notif-item.unread{border-left:3px solid var(--red);}
+.notif-ic{width:40px;height:40px;border-radius:10px;background:var(--s3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.notif-ic svg{width:18px;height:18px;stroke:var(--red);fill:none;stroke-width:1.5;}
+.notif-body{flex:1;min-width:0;}
+.notif-msg{font-size:13px;line-height:1.5;margin-bottom:6px;}
+.notif-time{font-size:11px;color:var(--muted);}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px;}
+.notif-dot.read{background:transparent;}
+
+.todo-filters{display:flex;gap:8px;margin-bottom:18px;}
+.todo-filters button{padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:transparent;color:var(--muted);font-size:12px;font-weight:600;}
+.todo-filters button.active{background:rgba(200,17,26,.12);border-color:rgba(200,17,26,.35);color:var(--white);}
+.todo-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.05);border-radius:10px;margin-bottom:10px;background:var(--s2);cursor:grab;transition:all .25s;}
+.todo-row:hover{transform:translateY(-2px);border-color:rgba(200,17,26,.3);box-shadow:0 6px 24px rgba(200,17,26,.08);}
+.todo-row.dragging{opacity:.6;}
+.todo-row.done{opacity:.55;}
+.todo-row.done .todo-text{text-decoration:line-through;color:var(--muted);}
+.pri{display:inline-block;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.pri-h{background:rgba(200,17,26,.15);color:#ff8a8a;}
+.pri-m{background:rgba(234,179,8,.12);color:var(--yellow);}
+.pri-l{background:rgba(255,255,255,.06);color:var(--muted);}
+.add-task-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;align-items:center;}
+.add-task-bar input[type=text]{flex:1;min-width:200px;background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:11px 14px;font-size:13px;color:var(--white);outline:none;}
+
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+@media(max-width:900px){.settings-grid{grid-template-columns:1fr;}}
+.settings-block{padding:22px;}
+.settings-block h3{font-family:var(--fd);font-size:20px;letter-spacing:2px;margin-bottom:14px;}
+.settings-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;}
+.settings-row:last-child{border-bottom:none;}
+.toggle{width:44px;height:24px;border-radius:999px;background:var(--s3);border:1px solid rgba(255,255,255,.1);position:relative;cursor:pointer;transition:background .2s;}
+.toggle.on{background:rgba(34,197,94,.25);border-color:rgba(34,197,94,.4);}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:var(--white);top:2px;left:3px;transition:transform .2s;}
+.toggle.on::after{transform:translateX(18px);}
+
+.empty{padding:48px;text-align:center;color:var(--muted);font-size:14px;}
+.hint{font-size:12px;color:var(--muted);margin-top:8px;}
+.msg-ok{font-size:12px;color:var(--green);margin-top:8px;display:none;}
+.msg-err{font-size:12px;color:#f87171;margin-top:8px;display:none;}
 </style>
 </head>
 <body>
 
-<!-- LOGIN PAGE -->
-<div class="login-page" id="loginPage">
+<!-- LOGIN -->
+<div class="login-page show" id="loginPage">
   <div class="login-card">
     <div class="login-logo">METRO <em>AUTO</em></div>
-    <div class="login-sub">Admin Dashboard</div>
-    <div class="login-error" id="loginError">Invalid email or password. Please try again.</div>
+    <div class="login-sub">Admin CRM</div>
+    <div class="login-error" id="loginError">Invalid email or password.</div>
     <div class="login-field">
-      <input type="email" id="loginEmail" placeholder=" " onkeydown="if(event.key==='Enter')doLogin()"/>
+      <input type="email" id="loginEmail" placeholder=" " autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()"/>
       <label>Email Address</label>
     </div>
     <div class="login-field">
-      <input type="password" id="loginPass" placeholder=" " onkeydown="if(event.key==='Enter')doLogin()"/>
+      <input type="password" id="loginPass" placeholder=" " autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"/>
       <label>Password</label>
     </div>
-    <button class="login-btn" onclick="doLogin()">LOGIN TO DASHBOARD</button>
-    <div class="login-hint">Demo credentials:<br>admin@metroauto.com · metro2026</div>
+    <button class="login-btn" type="button" onclick="doLogin()">LOGIN</button>
+    <div class="login-hint">Demo: admin@metroauto.com · metro2026</div>
   </div>
 </div>
 
-<!-- DASHBOARD -->
-<div class="dashboard" id="dashboard">
-  <!-- SIDEBAR -->
-  <div class="dash-sidebar">
-    <div class="dash-brand">
-      <div class="dash-brand-logo">METRO <em>AUTO</em></div>
-      <div class="dash-brand-sub">Admin Dashboard</div>
+<!-- APP -->
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">METRO <em>AUTO</em></div>
+      <div class="sidebar-tag">Service CRM</div>
     </div>
-    <div class="dash-nav">
-      <div class="dash-nav-item active" onclick="showPanel('bookings',this)">
+    <nav class="nav-wrap">
+      <div class="nav-section-label">Menu</div>
+      <div class="nav-item active" data-page="dashboard" onclick="goPage('dashboard',this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" data-page="bookings" onclick="goPage('bookings',this)">
         <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         Bookings
       </div>
-      <div class="dash-nav-item" onclick="showPanel('emails',this)">
+      <div class="nav-item" data-page="customers" onclick="goPage('customers',this)">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        Customers
+      </div>
+      <div class="nav-item" data-page="emails" onclick="goPage('emails',this)">
         <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         Email Signups
       </div>
-      <div class="dash-nav-item" onclick="window.open('index.html','_blank')">
-        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        View Website
+      <div class="nav-item" data-page="notifications" onclick="goPage('notifications',this)">
+        <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        Notifications
       </div>
-      <div class="dash-nav-item" onclick="window.open('booking.html','_blank')">
-        <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        Booking Page
+      <div class="nav-item" data-page="todos" onclick="goPage('todos',this)">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        To-Do List
       </div>
-    </div>
-    <div class="dash-footer">
-      <div class="dash-logout" onclick="doLogout()">
+      <div class="nav-item" data-page="settings" onclick="goPage('settings',this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        Settings
+      </div>
+    </nav>
+    <div class="sidebar-user">
+      <div class="sidebar-user-row">
+        <div class="sidebar-avatar" id="sidebarInitials">AD</div>
+        <div class="sidebar-user-meta">
+          <div class="sidebar-user-name" id="sidebarName">Admin</div>
+          <div class="sidebar-user-email" id="sidebarEmail">admin@metroauto.com</div>
+        </div>
+      </div>
+      <button type="button" class="btn-logout" onclick="doLogout()">
         <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         Logout
-      </div>
+      </button>
     </div>
-  </div>
+  </aside>
 
-  <!-- MAIN -->
-  <div class="dash-main">
-    <div class="dash-topbar">
-      <div class="dash-topbar-title" id="pageTitle">Bookings</div>
-      <div class="dash-topbar-right">
-        <div class="dash-date" id="dashDate"></div>
-        <div class="dash-admin-badge"><div class="dash-admin-dot"></div><div class="dash-admin-name">Admin</div></div>
+  <div class="main">
+    <header class="topbar">
+      <h1 class="topbar-title" id="pageTitle">Dashboard</h1>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" class="search-input" id="globalSearch" placeholder="Search bookings & customers..." autocomplete="off" oninput="onGlobalSearch()" onfocus="onSearchFocus()" onblur="onSearchBlur()"/>
+        <div class="search-dd" id="searchDd"></div>
       </div>
-    </div>
-    <div class="dash-content">
-      <!-- STATS -->
-      <div class="stats-grid" id="statsGrid"></div>
+      <div class="topbar-right">
+        <button type="button" class="btn-bell" onclick="goPage('notifications',document.querySelector('[data-page=notifications]'))" title="Notifications">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="bell-badge" id="bellBadge" style="display:none;">0</span>
+        </button>
+        <span class="topbar-date" id="topbarDate"></span>
+        <div class="avatar-chip" id="topbarInitials">AD</div>
+      </div>
+    </header>
 
-      <!-- BOOKINGS PANEL -->
-      <div class="panel active" id="panel-bookings">
-        <div class="section-header">
-          <div class="section-title">All Bookings</div>
-          <div class="section-actions">
-            <input type="text" class="filter-input" id="searchInput" placeholder="Search name or phone..." oninput="renderBookings()"/>
-            <select class="filter-select" id="statusFilter" onchange="renderBookings()">
-              <option value="">All Status</option>
-              <option value="pending">Pending</option>
-              <option value="confirmed">Confirmed</option>
-              <option value="completed">Completed</option>
-            </select>
+    <main class="content">
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="stats-grid" id="dashStats"></div>
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="section-title">Recent Bookings</h2>
+            <table class="mini-table">
+              <thead><tr><th>ID</th><th>Customer</th><th>Service</th><th>Status</th></tr></thead>
+              <tbody id="dashRecent"></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h2 class="section-title">To-Do Preview</h2>
+            <div id="dashTodos"></div>
+            <div class="quick-add">
+              <input type="text" id="dashQuickTask" placeholder="Quick add task…"/>
+              <button type="button" class="btn-primary" onclick="quickAddTask()">Add</button>
+            </div>
           </div>
         </div>
+        <div class="card chart-card">
+          <h2 class="section-title chart-title">Bookings by Day of Week</h2>
+          <div class="bar-chart" id="weekChart"></div>
+        </div>
+      </section>
+
+      <!-- BOOKINGS -->
+      <section class="page" id="page-bookings">
+        <div class="toolbar">
+          <input type="search" class="input grow" id="bkSearch" placeholder="Search bookings…" oninput="renderBookings()"/>
+          <select class="select" id="bkStatus" onchange="renderBookings()">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <input type="date" class="input" id="bkDateFrom" onchange="renderBookings()"/>
+          <input type="date" class="input" id="bkDateTo" onchange="renderBookings()"/>
+          <button type="button" class="btn-primary" onclick="exportBookingsCsv()">Export CSV</button>
+        </div>
         <div class="table-wrap">
-          <table>
-            <thead><tr>
-              <th>Booking ID</th><th>Customer</th><th>Phone</th><th>Service</th>
-              <th>Date</th><th>Time</th><th>Vehicle</th><th>Status</th><th>Actions</th>
-            </tr></thead>
+          <table class="data">
+            <thead>
+              <tr>
+                <th></th><th>Booking ID</th><th>Customer</th><th>Phone</th><th>Service</th><th>Date</th><th>Time</th><th>Vehicle</th><th>Notes</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
             <tbody id="bookingsBody"></tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      <!-- EMAILS PANEL -->
-      <div class="panel" id="panel-emails">
-        <div class="section-header">
-          <div class="section-title">Email Signups</div>
-          <div class="section-actions">
-            <span style="font-size:12px;color:var(--muted);" id="emailCount">0 subscribers</span>
+      <!-- CUSTOMERS -->
+      <section class="page" id="page-customers">
+        <p class="hint" style="margin-bottom:16px;">Customers are derived from booking records (unique phone numbers).</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>Name</th><th>Phone</th><th>Email</th><th>Vehicle</th><th>Visits</th><th>Last Visit</th><th>Total Services</th></tr>
+            </thead>
+            <tbody id="customersBody"></tbody>
+          </table>
+        </div>
+        <div class="customer-panel" id="customerPanel">
+          <h3 class="section-title" style="font-size:18px;margin-bottom:12px;">Booking history</h3>
+          <div id="customerBookings"></div>
+        </div>
+      </section>
+
+      <!-- EMAILS -->
+      <section class="page" id="page-emails">
+        <div class="toolbar">
+          <span style="font-family:var(--fd);font-size:22px;letter-spacing:2px;" id="emailTotalHead">0 subscribers</span>
+        </div>
+        <div class="email-list" id="emailList"></div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="page" id="page-notifications">
+        <div class="toolbar">
+          <button type="button" class="btn-primary" onclick="markAllNotifRead()">Mark all as read</button>
+        </div>
+        <div class="notif-list" id="notifList"></div>
+      </section>
+
+      <!-- TODOS -->
+      <section class="page" id="page-todos">
+        <div class="add-task-bar">
+          <input type="text" id="newTaskText" placeholder="New task…"/>
+          <select class="select" id="newTaskPri">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <input type="date" class="input" id="newTaskDue"/>
+          <button type="button" class="btn-primary" onclick="addTaskFull()">Add task</button>
+        </div>
+        <div class="todo-filters" id="todoFilters">
+          <button type="button" class="active" data-filter="all" onclick="setTodoFilter('all',this)">All</button>
+          <button type="button" data-filter="active" onclick="setTodoFilter('active',this)">Active</button>
+          <button type="button" data-filter="completed" onclick="setTodoFilter('completed',this)">Completed</button>
+        </div>
+        <div id="todoList"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="settings-grid">
+          <div class="card settings-block">
+            <h3>Business info</h3>
+            <div class="settings-row"><span>Business</span><strong>Metro Auto Service</strong></div>
+            <div class="settings-row"><span>Phone</span><strong>(586) 855-8338</strong></div>
+            <div class="settings-row"><span>Address</span><strong>24637 Gratiot Ave, Eastpointe, MI</strong></div>
+            <div class="settings-row"><span>Hours</span><strong>Mon–Sat 8–6 · Sun 9–2</strong></div>
+          </div>
+          <div class="card settings-block">
+            <h3>Change password</h3>
+            <div class="login-field" style="margin-top:8px;">
+              <input type="password" id="pwCurrent" placeholder=" "/>
+              <label>Current password</label>
+            </div>
+            <div class="login-field">
+              <input type="password" id="pwNew" placeholder=" "/>
+              <label>New password</label>
+            </div>
+            <div class="login-field">
+              <input type="password" id="pwNew2" placeholder=" "/>
+              <label>Confirm new password</label>
+            </div>
+            <button type="button" class="btn-primary" onclick="savePassword()">Update password</button>
+            <p class="msg-ok" id="pwOk">Password updated.</p>
+            <p class="msg-err" id="pwErr"></p>
+          </div>
+          <div class="card settings-block" style="grid-column:1/-1;">
+            <h3>Notification preferences</h3>
+            <div class="settings-row"><span>Email notifications</span><div class="toggle" id="togEmail" onclick="togglePref(this,'emailNotif')"></div></div>
+            <div class="settings-row"><span>SMS notifications</span><div class="toggle" id="togSms" onclick="togglePref(this,'smsNotif')"></div></div>
+            <div class="settings-row"><span>New booking alert</span><div class="toggle" id="togBook" onclick="togglePref(this,'newBooking')"></div></div>
+            <div class="settings-row"><span>Daily summary</span><div class="toggle" id="togSum" onclick="togglePref(this,'dailySummary')"></div></div>
           </div>
         </div>
-        <div class="table-wrap" id="emailsList"></div>
-      </div>
-    </div>
+      </section>
+    </main>
   </div>
 </div>
 
 <script>
-// AUTH
-const CREDS = {email:'admin@metroauto.com', pass:'metro2026'};
+const DEFAULT_EMAIL='admin@metroauto.com';
+const DEFAULT_PASS='metro2026';
+
+function getLoginEmail(){return localStorage.getItem('adminEmail')||DEFAULT_EMAIL;}
+function getLoginPass(){return localStorage.getItem('adminPassword')||DEFAULT_PASS;}
 
 function doLogin(){
-  const e=document.getElementById('loginEmail').value;
+  const e=document.getElementById('loginEmail').value.trim();
   const p=document.getElementById('loginPass').value;
-  if(e===CREDS.email && p===CREDS.pass){
-    localStorage.setItem('adminAuth','true');
-    document.getElementById('loginPage').style.display='none';
-    document.getElementById('dashboard').style.display='block';
-    initDashboard();
-  } else {
-    document.getElementById('loginError').style.display='block';
-  }
+  const ok=e===getLoginEmail()&&p===getLoginPass();
+  document.getElementById('loginError').style.display=ok?'none':'block';
+  if(!ok)return;
+  localStorage.setItem('adminAuth','true');
+  document.getElementById('loginPage').classList.remove('show');
+  document.getElementById('app').classList.add('show');
+  bootstrapData();
+  initApp();
 }
 
 function doLogout(){
   localStorage.removeItem('adminAuth');
-  document.getElementById('dashboard').style.display='none';
-  document.getElementById('loginPage').style.display='flex';
+  document.getElementById('app').classList.remove('show');
+  document.getElementById('loginPage').classList.add('show');
   document.getElementById('loginEmail').value='';
   document.getElementById('loginPass').value='';
 }
 
-// AUTO-LOGIN IF SESSION EXISTS
-if(localStorage.getItem('adminAuth')==='true'){
-  document.getElementById('loginPage').style.display='none';
-  document.getElementById('dashboard').style.display='block';
-  initDashboard();
-}
-
-function initDashboard(){
-  // Date
-  document.getElementById('dashDate').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-  // Seed demo data if empty
-  if(!localStorage.getItem('bookings')){
-    const demo=[
-      {id:'MAS-A1B2C3',fname:'Jessica',lname:'M.',phone:'(313) 555-0101',service:'Brake Service',price:'Free Inspection',date:'Wednesday, April 30, 2025',selectedTime:'10:00 AM',vehicle:'2019 Honda Accord',notes:'Grinding noise when braking',email:'jessica@email.com',status:'pending',timestamp:new Date().toISOString()},
-      {id:'MAS-D4E5F6',fname:'Marcus',lname:'T.',phone:'(586) 555-0202',service:'Oil Change',price:'From $55',date:'Thursday, May 1, 2025',selectedTime:'9:00 AM',vehicle:'2021 Chevy Silverado',notes:'',email:'marcus@email.com',status:'confirmed',timestamp:new Date().toISOString()},
-      {id:'MAS-G7H8I9',fname:'Diane',lname:'R.',phone:'(248) 555-0303',service:'Engine Diagnostics',price:'From $49',date:'Thursday, May 1, 2025',selectedTime:'2:00 PM',vehicle:'2017 Toyota Camry',notes:'Check engine light on',email:'diane@email.com',status:'pending',timestamp:new Date().toISOString()},
-      {id:'MAS-J1K2L3',fname:'Kevin',lname:'B.',phone:'(313) 555-0404',service:'Transmission Service',price:'From $149',date:'Friday, May 2, 2025',selectedTime:'11:00 AM',vehicle:'2015 Ford Explorer',notes:'',email:'kevin@email.com',status:'completed',timestamp:new Date().toISOString()},
-    ];
-    localStorage.setItem('bookings',JSON.stringify(demo));
+function normalizeBooking(b){
+  if(!b.dateIso){
+    if(b.date){
+      const tryD=Date.parse(b.date);
+      if(!isNaN(tryD))b.dateIso=new Date(tryD).toISOString().slice(0,10);
+    }
+    if(!b.dateIso&&b.timestamp)b.dateIso=new Date(b.timestamp).toISOString().slice(0,10);
+    if(!b.dateIso)b.dateIso=new Date().toISOString().slice(0,10);
   }
-  renderStats();
-  renderBookings();
-  renderEmails();
+  return b;
 }
 
-// STATS
-function renderStats(){
-  const bookings=JSON.parse(localStorage.getItem('bookings')||'[]');
-  const today=new Date().toDateString();
-  const todayCount=bookings.filter(b=>new Date(b.timestamp).toDateString()===today).length;
-  const pending=bookings.filter(b=>!b.status||b.status==='pending').length;
-  const week=bookings.filter(b=>{const d=new Date(b.timestamp);const now=new Date();return(now-d)/(1000*60*60*24)<=7;}).length;
-  const s=[
-    {label:'Total Bookings',icon:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',num:bookings.length,change:'All time'},
-    {label:"Today's Appts",icon:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',num:todayCount,change:'Scheduled today'},
-    {label:'Pending',icon:'<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>',num:pending,change:'Needs confirmation'},
-    {label:'This Week',icon:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',num:week,change:'Last 7 days'},
+function bootstrapData(){
+  if(localStorage.getItem('metroCrmV1'))return;
+  const now=new Date();
+  const iso=d=>d.toISOString().slice(0,10);
+  const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
+  const monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));
+  const demos=[
+    {id:'MAS-2401',fname:'Jessica',lname:'Martinez',phone:'(313) 555-0101',email:'jessica.m@email.com',service:'Brake Service',dateIso:iso(addDays(monday,1)),date:'Tuesday — service',selectedTime:'10:00 AM',vehicle:'2019 Honda Accord',notes:'Grinding when braking; quote pads & rotors.',status:'pending',timestamp:new Date().toISOString()},
+    {id:'MAS-2402',fname:'Marcus',lname:'Thompson',phone:'(586) 555-0202',email:'marcus.t@email.com',service:'Full Synthetic Oil Change',dateIso:iso(now),date:'Today',selectedTime:'9:00 AM',vehicle:'2021 Chevy Silverado',notes:'Fleet account.',status:'confirmed',timestamp:new Date().toISOString()},
+    {id:'MAS-2403',fname:'Diane',lname:'Reyes',phone:'(248) 555-0303',email:'diane.r@email.com',service:'Engine Diagnostics',dateIso:iso(addDays(monday,2)),date:'Wed appointment',selectedTime:'2:00 PM',vehicle:'2017 Toyota Camry',notes:'CEL P0420.',status:'pending',timestamp:new Date().toISOString()},
+    {id:'MAS-2404',fname:'Kevin',lname:'Brooks',phone:'(313) 555-0404',email:'kevin.b@email.com',service:'Transmission Fluid Service',dateIso:iso(addDays(monday,3)),date:'Thu',selectedTime:'11:00 AM',vehicle:'2015 Ford Explorer',notes:'',status:'confirmed',timestamp:new Date().toISOString()},
+    {id:'MAS-2405',fname:'Sandra',lname:'Lopez',phone:'(586) 555-0505',email:'sandra.l@email.com',service:'New Tires (4)',dateIso:iso(addDays(monday,4)),date:'Fri',selectedTime:'8:30 AM',vehicle:'2020 Subaru Outback',notes:'Michelin preferred.',status:'pending',timestamp:new Date().toISOString()},
+    {id:'MAS-2406',fname:'Tyrell',lname:'James',phone:'(734) 555-0606',email:'tyrell.j@email.com',service:'A/C Recharge',dateIso:iso(addDays(monday,5)),date:'Sat',selectedTime:'1:00 PM',vehicle:'2018 Jeep Grand Cherokee',notes:'Weak cooling.',status:'cancelled',timestamp:new Date().toISOString()},
+    {id:'MAS-2407',fname:'Amanda',lname:'Cho',phone:'(248) 555-0707',email:'amanda.c@email.com',service:'Brake Service',dateIso:iso(addDays(monday,0)),date:'Mon',selectedTime:'3:30 PM',vehicle:'2016 BMW 328i',notes:'Rear squeal.',status:'completed',timestamp:new Date().toISOString()},
+    {id:'MAS-2408',fname:'Chris',lname:'Okafor',phone:'(313) 555-0808',email:'chris.o@email.com',service:'Suspension / Alignment',dateIso:iso(addDays(monday,2)),date:'Wed',selectedTime:'10:30 AM',vehicle:'2014 Nissan Altima',notes:'Pulls left.',status:'confirmed',timestamp:new Date().toISOString()},
+    {id:'MAS-2409',fname:'Elena',lname:'Vargas',phone:'(586) 555-0909',email:'elena.v@email.com',service:'Electrical Diagnostics',dateIso:iso(addDays(monday,6)),date:'Sun',selectedTime:'11:00 AM',vehicle:'2019 VW Jetta',notes:'Intermittent no-start.',status:'pending',timestamp:new Date().toISOString()},
+    {id:'MAS-2410',fname:'Jordan',lname:'Parks',phone:'(810) 555-1010',email:'jordan.p@email.com',service:'State Inspection',dateIso:iso(addDays(monday,4)),date:'Fri',selectedTime:'4:00 PM',vehicle:'2012 Honda Civic',notes:'',status:'completed',timestamp:new Date().toISOString()}
   ];
-  document.getElementById('statsGrid').innerHTML=s.map(s=>`
-    <div class="stat-card">
-      <div class="stat-card-label"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;">${s.icon}</svg>${s.label}</div>
-      <div class="stat-card-num">${s.num}</div>
-      <div class="stat-card-change">${s.change}</div>
-    </div>
-  `).join('');
+  let curBk=JSON.parse(localStorage.getItem('bookings')||'[]');
+  if(!curBk.length){
+    localStorage.setItem('bookings',JSON.stringify(demos));
+    curBk=demos;
+  }else{
+    curBk=curBk.map(normalizeBooking);
+    localStorage.setItem('bookings',JSON.stringify(curBk));
+  }
+  const demoSubs=[
+    {email:'jessica.m@email.com',ts:new Date(Date.now()-864e5*5).toISOString()},
+    {email:'fleet@eastpointeauto.net',ts:new Date(Date.now()-864e5*4).toISOString()},
+    {email:'diane.r@email.com',ts:new Date(Date.now()-864e5*3).toISOString()},
+    {email:'promo.test@mail.com',ts:new Date(Date.now()-864e5*2).toISOString()},
+    {email:'kevin.b@email.com',ts:new Date(Date.now()-864e5*2).toISOString()},
+    {email:'sandra.l@email.com',ts:new Date(Date.now()-864e5*1).toISOString()},
+    {email:'newsletter+1@example.com',ts:new Date(Date.now()-36e5*8).toISOString()},
+    {email:'tyrell.j@email.com',ts:new Date(Date.now()-36e5*2).toISOString()}
+  ];
+  const existing=JSON.parse(localStorage.getItem('subs')||'[]');
+  const have=new Set(existing.map(s=>s.email.toLowerCase()));
+  demoSubs.forEach(s=>{if(!have.has(s.email.toLowerCase()))existing.push(s);});
+  localStorage.setItem('subs',JSON.stringify(existing));
+  const tasks=[
+    {id:uid(),text:'Call back Jessica M. re: brake quote',priority:'high',dueDate:iso(addDays(now,1)),completed:false,order:0},
+    {id:uid(),text:'Order Bosch brake pads for Friday appointments',priority:'high',dueDate:iso(addDays(now,2)),completed:false,order:1},
+    {id:uid(),text:'Follow up on transmission job from last week',priority:'medium',dueDate:'',completed:false,order:2},
+    {id:uid(),text:'Update Google Business hours for Sunday',priority:'medium',dueDate:iso(now),completed:false,order:3},
+    {id:uid(),text:'Send oil change promo email to subscribers',priority:'low',dueDate:iso(addDays(now,3)),completed:false,order:4},
+    {id:uid(),text:'Review and respond to latest Google reviews',priority:'medium',dueDate:'',completed:true,order:5}
+  ];
+  if(!localStorage.getItem('adminTasks'))localStorage.setItem('adminTasks',JSON.stringify(tasks));
+  const notifs=[
+    {id:uid(),msg:'New booking received from Jessica Martinez',ts:new Date(Date.now()-36e5*6).toISOString(),read:false},
+    {id:uid(),msg:'Booking MAS-2402 confirmed',ts:new Date(Date.now()-36e5*4).toISOString(),read:false},
+    {id:uid(),msg:'Booking MAS-2410 marked complete',ts:new Date(Date.now()-36e5*2).toISOString(),read:true},
+    {id:uid(),msg:'Booking MAS-2407 marked complete',ts:new Date(Date.now()-36e5*1).toISOString(),read:true}
+  ];
+  if(!localStorage.getItem('adminNotifications'))localStorage.setItem('adminNotifications',JSON.stringify(notifs));
+  if(!localStorage.getItem('adminPrefs'))localStorage.setItem('adminPrefs',JSON.stringify({emailNotif:true,smsNotif:false,newBooking:true,dailySummary:false}));
+  localStorage.setItem('metroCrmV1','1');
 }
 
-// BOOKINGS TABLE
-function renderBookings(){
-  const bookings=JSON.parse(localStorage.getItem('bookings')||'[]');
-  const search=(document.getElementById('searchInput')?.value||'').toLowerCase();
-  const statusF=document.getElementById('statusFilter')?.value||'';
-  let filtered=bookings.filter(b=>{
-    const matchSearch=!search||(b.fname+' '+b.lname).toLowerCase().includes(search)||b.phone.includes(search);
-    const matchStatus=!statusF||(b.status||'pending')===statusF;
-    return matchSearch&&matchStatus;
+function uid(){return 'n'+Math.random().toString(36).slice(2)+Date.now().toString(36);}
+
+function pushNotification(msg){
+  const arr=JSON.parse(localStorage.getItem('adminNotifications')||'[]');
+  arr.unshift({id:uid(),msg,ts:new Date().toISOString(),read:false});
+  localStorage.setItem('adminNotifications',JSON.stringify(arr));
+  refreshBell();
+}
+
+function getBookings(){return JSON.parse(localStorage.getItem('bookings')||'[]').map(normalizeBooking);}
+function saveBookings(b){localStorage.setItem('bookings',JSON.stringify(b.map(normalizeBooking)));}
+
+function initApp(){
+  const em=getLoginEmail();
+  document.getElementById('sidebarEmail').textContent=em;
+  const ini=em.split('@')[0].split(/[._]/).filter(Boolean).map(s=>s[0]).join('').toUpperCase().slice(0,2)||'AD';
+  document.getElementById('sidebarInitials').textContent=ini;
+  document.getElementById('topbarInitials').textContent=ini;
+  document.getElementById('sidebarName').textContent='Administrator';
+  document.getElementById('topbarDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  loadPrefsUi();
+  refreshBell();
+  goPage('dashboard',document.querySelector('[data-page=dashboard]'));
+}
+
+function goPage(name,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page=document.getElementById('page-'+name);
+  if(page)page.classList.add('active');
+  if(el){document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));el.classList.add('active');}
+  const titles={dashboard:'Dashboard',bookings:'Bookings',customers:'Customers',emails:'Email Signups',notifications:'Notifications',todos:'To-Do List',settings:'Settings'};
+  document.getElementById('pageTitle').textContent=titles[name]||name;
+  if(name==='dashboard')renderDashboard();
+  if(name==='bookings')renderBookings();
+  if(name==='customers'){selectedCustomerPhone=null;document.getElementById('customerPanel').classList.remove('show');renderCustomers();}
+  if(name==='emails')renderEmails();
+  if(name==='notifications')renderNotifications();
+  if(name==='todos')renderTodos();
+  if(name==='settings')loadPrefsUi();
+  refreshBell();
+}
+
+let searchBlurT=null;
+function onSearchFocus(){document.getElementById('searchDd').classList.add('open');onGlobalSearch();}
+function onSearchBlur(){searchBlurT=setTimeout(()=>document.getElementById('searchDd').classList.remove('open'),180);}
+function onGlobalSearch(){
+  clearTimeout(searchBlurT);
+  const q=document.getElementById('globalSearch').value.trim().toLowerCase();
+  const dd=document.getElementById('searchDd');
+  if(!q){dd.innerHTML='<div class="search-dd-empty">Type to search bookings & customers</div>';return;}
+  const bookings=getBookings();
+  const custMap=buildCustomerMap();
+  const out=[];
+  bookings.forEach(b=>{
+    const name=(b.fname+' '+b.lname).toLowerCase();
+    if(name.includes(q)||(b.phone||'').includes(q)||(b.id||'').toLowerCase().includes(q)||(b.service||'').toLowerCase().includes(q))
+      out.push({type:'booking',label:b.id+' — '+b.fname+' '+b.lname,sub:b.service,action:()=>{document.getElementById('globalSearch').value='';dd.classList.remove('open');goPage('bookings',document.querySelector('[data-page=bookings]'));}});
   });
-  const tbody=document.getElementById('bookingsBody');
-  if(!filtered.length){
-    tbody.innerHTML=`<tr><td colspan="9"><div class="empty-state"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg><p>No bookings found</p></div></td></tr>`;
-    return;
-  }
-  tbody.innerHTML=filtered.reverse().map(b=>{
-    const status=b.status||'pending';
-    const badge=status==='confirmed'?'badge-confirmed':status==='completed'?'badge-completed':'badge-pending';
-    return `<tr>
-      <td class="td-id">${b.id||'—'}</td>
-      <td class="td-name">${b.fname} ${b.lname}</td>
-      <td><a href="tel:${b.phone.replace(/\D/g,'')}" style="color:var(--red);">${b.phone}</a></td>
-      <td class="td-service">${b.service}</td>
-      <td class="td-date">${b.date||'—'}</td>
-      <td class="td-date">${b.selectedTime||'—'}</td>
-      <td class="td-date">${b.vehicle||'—'}</td>
-      <td><span class="badge ${badge}"><span class="badge-dot"></span>${status.charAt(0).toUpperCase()+status.slice(1)}</span></td>
-      <td class="td-actions">
-        ${status!=='confirmed'&&status!=='completed'?`<button class="action-btn abtn-confirm" onclick="updateStatus('${b.id}','confirmed')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Confirm</button>`:''}
-        <button class="action-btn abtn-call" onclick="window.open('tel:${b.phone.replace(/\D/g,'')}')"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81"/></svg>Call</button>
-        ${status!=='completed'?`<button class="action-btn abtn-delete" onclick="updateStatus('${b.id}','completed')">Done</button>`:''}
-        <button class="action-btn abtn-delete" onclick="deleteBooking('${b.id}')"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+  Object.values(custMap).forEach(c=>{
+    const hay=(c.name+' '+c.phone+' '+(c.email||'')).toLowerCase();
+    if(hay.includes(q))out.push({type:'customer',label:c.name,sub:c.phone,action:()=>{document.getElementById('globalSearch').value='';dd.classList.remove('open');goPage('customers',document.querySelector('[data-page=customers]'));selectCustomer(c.phone);}});
+  });
+  dd.innerHTML=out.slice(0,12).map((o,i)=>`<div class="search-dd-item" data-i="${i}"><span>${o.label}<br><small>${o.sub}</small></span><small>${o.type}</small></div>`).join('')||(out.length?'':'<div class="search-dd-empty">No results</div>');
+  if(!out.length)dd.innerHTML='<div class="search-dd-empty">No results</div>';
+  dd.querySelectorAll('.search-dd-item').forEach((el,idx)=>{el.onmousedown=e=>e.preventDefault();el.onclick=()=>out[idx]&&out[idx].action();});
+}
+
+function refreshBell(){
+  const arr=JSON.parse(localStorage.getItem('adminNotifications')||'[]');
+  const n=arr.filter(x=>!x.read).length;
+  const b=document.getElementById('bellBadge');
+  b.style.display=n? 'flex':'none';
+  b.textContent=n>99?'99+':String(n);
+}
+
+function renderDashboard(){
+  const bookings=getBookings();
+  const todayIso=new Date().toISOString().slice(0,10);
+  const pending=bookings.filter(b=>b.status==='pending').length;
+  const confirmed=bookings.filter(b=>b.status==='confirmed');
+  const weekStart=new Date();weekStart.setDate(weekStart.getDate()-weekStart.getDay());
+  const weekIso=weekStart.toISOString().slice(0,10);
+  const thisWeek=bookings.filter(b=>b.dateIso>=weekIso).length;
+  const todayAppts=bookings.filter(b=>b.dateIso===todayIso&&(b.status==='pending'||b.status==='confirmed')).length;
+  const completed=bookings.filter(b=>b.status==='completed').length;
+  const subs=JSON.parse(localStorage.getItem('subs')||'[]').length;
+  const stats=[
+    {label:'Total Bookings',num:bookings.length,trend:'up',tr:8,icon:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>'},
+    {label:"Today's Appointments",num:todayAppts,trend:'up',tr:12,icon:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'},
+    {label:'Pending Confirmation',num:pending,trend:pending>3?'down':'up',tr:5,icon:'<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'},
+    {label:'This Week',num:thisWeek,trend:'up',tr:15,icon:'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'},
+    {label:'Total Email Subscribers',num:subs,trend:'up',tr:6,icon:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>'},
+    {label:'Completed Jobs',num:completed,trend:'up',tr:9,icon:'<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'}
+  ];
+  document.getElementById('dashStats').innerHTML=stats.map(s=>`
+    <div class="card stat-card">
+      <div class="stat-card-head">
+        <svg viewBox="0 0 24 24">${s.icon}</svg>
+      </div>
+      <div class="stat-num">${s.num}</div>
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-trend ${s.trend}"><svg viewBox="0 0 24 24"><polyline points="${s.trend==='up'?'18 15 12 9 6 15':'6 9 12 15 18 9'}"/></svg> ${s.tr}% vs last period</div>
+    </div>`).join('');
+  const recent=[...bookings].sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp)).slice(0,5);
+  document.getElementById('dashRecent').innerHTML=recent.length?recent.map(b=>`<tr><td class="td-id">${b.id}</td><td>${b.fname} ${b.lname}</td><td>${b.service}</td><td>${badgeHtml(b.status)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No bookings</td></tr>';
+  const tasks=JSON.parse(localStorage.getItem('adminTasks')||'[]').filter(t=>!t.completed).sort((a,b)=>a.order-b.order).slice(0,3);
+  document.getElementById('dashTodos').innerHTML=tasks.length?tasks.map(t=>`<div class="todo-preview-item"><span class="todo-dot ${t.priority==='high'?'h':t.priority==='medium'?'m':'l'}"></span><span>${esc(t.text)}</span></div>`).join(''):'<p class="empty" style="padding:20px 0;">No open tasks</p>';
+  renderWeekChart(bookings);
+}
+
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+
+function badgeHtml(status){
+  const st=status||'pending';
+  const cls=st==='confirmed'?'badge-confirmed':st==='completed'?'badge-completed':st==='cancelled'?'badge-cancelled':'badge-pending';
+  const label=st.charAt(0).toUpperCase()+st.slice(1);
+  return `<span class="badge ${cls}"><span class="badge-dot"></span>${label}</span>`;
+}
+
+function renderWeekChart(bookings){
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const counts=[0,0,0,0,0,0,0];
+  bookings.forEach(b=>{
+    if(!b.dateIso)return;
+    const d=new Date(b.dateIso+'T12:00:00');
+    let i=d.getDay();i=i===0?6:i-1;
+    counts[i]++;
+  });
+  const max=Math.max(1,...counts);
+  document.getElementById('weekChart').innerHTML=days.map((d,i)=>`
+    <div class="bar-col">
+      <div class="bar-fill" style="height:${(counts[i]/max)*72}%"></div>
+      <span class="bar-count">${counts[i]}</span>
+      <span class="bar-label">${d}</span>
+    </div>`).join('');
+}
+
+let expandedId=null;
+function renderBookings(){
+  const bookings=getBookings();
+  const q=(document.getElementById('bkSearch').value||'').toLowerCase();
+  const st=document.getElementById('bkStatus').value;
+  const df=document.getElementById('bkDateFrom').value;
+  const dt=document.getElementById('bkDateTo').value;
+  let rows=bookings.filter(b=>{
+    const name=((b.fname||'')+' '+(b.lname||'')).toLowerCase();
+    const matchQ=!q||name.includes(q)||(b.phone||'').toLowerCase().includes(q)||(b.id||'').toLowerCase().includes(q)||(b.service||'').toLowerCase().includes(q);
+    const matchS=!st||(b.status||'pending')===st;
+    const di=b.dateIso||'';
+    const matchFrom=!df||di>=df;
+    const matchTo=!dt||di<=dt;
+    return matchQ&&matchS&&matchFrom&&matchTo;
+  });
+  rows.sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+  const tb=document.getElementById('bookingsBody');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="11" class="empty">No bookings match filters.</td></tr>';return;}
+  tb.innerHTML=rows.map(b=>{
+    const st=b.status||'pending';
+    const exp=expandedId===b.id;
+    const noteShort=(b.notes||'').length>24?(b.notes||'').slice(0,24)+'…':(b.notes||'—');
+    return `<tr class="${exp?'expanded':''}" onclick="toggleRow('${b.id}',event)">
+      <td><span class="expand-ico">▸</span></td>
+      <td class="td-id">${b.id}</td>
+      <td><strong>${b.fname} ${b.lname}</strong></td>
+      <td>${b.phone}</td>
+      <td>${b.service}</td>
+      <td>${fmtDate(b.dateIso)}</td>
+      <td>${b.selectedTime||'—'}</td>
+      <td>${b.vehicle||'—'}</td>
+      <td style="max-width:140px;color:var(--muted);">${noteShort}</td>
+      <td onclick="event.stopPropagation()">${badgeHtml(st)}</td>
+      <td class="actions" onclick="event.stopPropagation()">
+        ${st==='pending'?`<button type="button" class="btn-mini btn-cf" onclick="confirmBk('${b.id}')"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Confirm</button>`:''}
+        <a class="btn-mini btn-cl" href="tel:${digits(b.phone)}"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07"/></svg>Call</a>
+        ${st!=='completed'&&st!=='cancelled'?`<button type="button" class="btn-mini btn-ok" onclick="completeBk('${b.id}')">Complete</button>`:''}
+        <button type="button" class="btn-mini btn-dn" onclick="deleteBk('${b.id}')"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14H5V6"/></svg>Delete</button>
       </td>
-    </tr>`;
+    </tr>
+    ${exp?`<tr class="row-detail"><td colspan="11"><div class="row-detail-inner"><strong>Notes:</strong> ${esc(b.notes||'—')}<br><strong>Vehicle:</strong> ${esc(b.vehicle||'—')}<br><strong>Email:</strong> ${esc(b.email||'—')}</div></td></tr>`:''}`;
   }).join('');
 }
 
-function updateStatus(id, status){
-  const bookings=JSON.parse(localStorage.getItem('bookings')||'[]');
-  const i=bookings.findIndex(b=>b.id===id);
-  if(i>-1){bookings[i].status=status;localStorage.setItem('bookings',JSON.stringify(bookings));renderBookings();renderStats();}
+function fmtDate(iso){if(!iso)return'—';try{return new Date(iso+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}catch(e){return iso;}}
+
+function toggleRow(id,ev){
+  if(ev.target.closest('.actions')||ev.target.closest('a')||ev.target.closest('button'))return;
+  expandedId=expandedId===id?null:id;
+  renderBookings();
 }
-function deleteBooking(id){
+
+function digits(p){return String(p||'').replace(/\D/g,'');}
+
+function confirmBk(id){
+  const b=getBookings();const x=b.find(o=>o.id===id);if(!x)return;
+  x.status='confirmed';saveBookings(b);pushNotification(`Booking ${id} confirmed`);renderBookings();renderDashboardIfActive();
+}
+function completeBk(id){
+  const b=getBookings();const x=b.find(o=>o.id===id);if(!x)return;
+  x.status='completed';saveBookings(b);pushNotification(`Booking ${id} marked complete`);renderBookings();renderDashboardIfActive();
+}
+function deleteBk(id){
   if(!confirm('Delete this booking?'))return;
-  const bookings=JSON.parse(localStorage.getItem('bookings')||'[]').filter(b=>b.id!==id);
-  localStorage.setItem('bookings',JSON.stringify(bookings));renderBookings();renderStats();
+  saveBookings(getBookings().filter(o=>o.id!==id));expandedId=null;renderBookings();renderDashboardIfActive();
 }
 
-// EMAIL SIGNUPS
+function renderDashboardIfActive(){
+  if(document.getElementById('page-dashboard').classList.contains('active'))renderDashboard();
+}
+
+function exportBookingsCsv(){
+  const rows=getBookings();
+  const cols=['id','fname','lname','phone','email','service','dateIso','selectedTime','vehicle','notes','status','timestamp'];
+  const escCsv=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  let csv=cols.join(',')+'\n';
+  rows.forEach(r=>{csv+=cols.map(c=>escCsv(r[c])).join(',')+'\n';});
+  const blob=new Blob([csv],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='metro-bookings.csv';a.click();URL.revokeObjectURL(a.href);
+}
+
+function buildCustomerMap(){
+  const bookings=getBookings();
+  const map={};
+  bookings.forEach(b=>{
+    const ph=digits(b.phone);
+    if(!ph)return;
+    if(!map[ph])map[ph]={phone:b.phone,name:`${b.fname} ${b.lname}`,email:b.email||'',vehicle:b.vehicle||'',visits:0,lastIso:'',services:new Set()};
+    map[ph].visits++;
+    const iso=b.dateIso||'';
+    if(iso>map[ph].lastIso)map[ph].lastIso=iso;
+    map[ph].services.add(b.service);
+    if(b.email)map[ph].email=b.email;
+  });
+  return map;
+}
+
+let selectedCustomerPhone=null;
+function escAttr(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function selectCustomerFromRow(tr){selectCustomer(tr.getAttribute('data-phone'));}
+function renderCustomers(){
+  const map=buildCustomerMap();
+  const list=Object.values(map).sort((a,b)=>b.lastIso.localeCompare(a.lastIso));
+  document.getElementById('customersBody').innerHTML=list.length?list.map(c=>`
+    <tr data-phone="${escAttr(c.phone)}" onclick="selectCustomerFromRow(this)">
+      <td><strong>${esc(c.name)}</strong></td>
+      <td>${esc(c.phone)}</td>
+      <td>${esc(c.email)||'—'}</td>
+      <td>${esc(c.vehicle)||'—'}</td>
+      <td>${c.visits}</td>
+      <td>${fmtDate(c.lastIso)}</td>
+      <td>${c.services.size}</td>
+    </tr>`).join(''):'<tr><td colspan="7" class="empty">No customers yet.</td></tr>';
+  if(selectedCustomerPhone)selectCustomer(selectedCustomerPhone);
+}
+
+function selectCustomer(phone){
+  selectedCustomerPhone=phone;
+  const panel=document.getElementById('customerPanel');
+  const subs=getBookings().filter(b=>digits(b.phone)===digits(phone)).sort((a,b)=>new Date(b.timestamp)-new Date(a.timestamp));
+  panel.classList.add('show');
+  document.getElementById('customerBookings').innerHTML=subs.length?`<table class="mini-table"><thead><tr><th>ID</th><th>Service</th><th>Date</th><th>Status</th></tr></thead><tbody>
+    ${subs.map(b=>`<tr><td>${b.id}</td><td>${esc(b.service)}</td><td>${fmtDate(b.dateIso)}</td><td>${badgeHtml(b.status)}</td></tr>`).join('')}
+  </tbody></table>`:'<p class="empty">No bookings</p>';
+}
+
 function renderEmails(){
-  const subs=JSON.parse(localStorage.getItem('subs')||'[]');
-  document.getElementById('emailCount').textContent=subs.length+' subscriber'+(subs.length!==1?'s':'');
-  const el=document.getElementById('emailsList');
-  if(!subs.length){el.innerHTML='<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><p>No email signups yet</p></div>';return;}
-  el.innerHTML=subs.reverse().map(s=>`<div class="email-row"><div class="email-addr">${s.email}</div><div class="email-ts">${new Date(s.ts).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})}</div></div>`).join('');
+  let subs=JSON.parse(localStorage.getItem('subs')||'[]');
+  subs=[...subs].sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  document.getElementById('emailTotalHead').textContent=subs.length+' subscriber'+(subs.length!==1?'s':'');
+  document.getElementById('emailList').innerHTML=subs.length?subs.map((s,i)=>`
+    <div class="email-row">
+      <span>${esc(s.email)}</span>
+      <span style="color:var(--muted);font-size:12px;">${new Date(s.ts).toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'})}</span>
+      <span style="display:flex;gap:8px;">
+        <button type="button" class="btn-ghost" onclick="mailtoFollowup(${i})">Send Follow-up</button>
+        <button type="button" class="btn-ghost" onclick="deleteSubIx(${i})" style="color:#f87171;">Delete</button>
+      </span>
+    </div>`).join(''):'<div class="empty">No subscribers.</div>';
+  window._emailListSorted=subs;
 }
 
-// PANEL SWITCHER
-function showPanel(name, el){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.dash-nav-item').forEach(n=>n.classList.remove('active'));
-  const p=document.getElementById('panel-'+name);
-  if(p){p.classList.add('active');el.classList.add('active');}
-  document.getElementById('pageTitle').textContent=el.textContent.trim();
-  if(name==='emails')renderEmails();
+function mailtoFollowup(ix){
+  const s=window._emailListSorted&&window._emailListSorted[ix];if(!s)return;
+  window.location.href='mailto:'+s.email+'?subject='+encodeURIComponent('Metro Auto Service follow-up');
+}
+function deleteSubIx(ix){
+  const sorted=[...JSON.parse(localStorage.getItem('subs')||'[]')].sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  const rem=sorted[ix];if(!rem)return;
+  const subs=JSON.parse(localStorage.getItem('subs')||'[]');
+  const j=subs.findIndex(s=>s.email===rem.email&&s.ts===rem.ts);
+  if(j>=0)subs.splice(j,1);
+  localStorage.setItem('subs',JSON.stringify(subs));renderEmails();
+}
+
+function renderNotifications(){
+  const arr=JSON.parse(localStorage.getItem('adminNotifications')||'[]').sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  document.getElementById('notifList').innerHTML=arr.length?arr.map(n=>`
+    <div class="notif-item ${n.read?'':'unread'}">
+      <div class="notif-ic"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+      <div class="notif-body">
+        <div class="notif-msg">${esc(n.msg)}</div>
+        <div class="notif-time">${new Date(n.ts).toLocaleString('en-US',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+      </div>
+      ${n.read?'':'<div class="notif-dot"></div>'}
+      <button type="button" class="btn-ghost" onclick="markNotifRead('${n.id}')">Mark read</button>
+    </div>`).join(''):'<div class="empty">No notifications.</div>';
+  refreshBell();
+}
+
+function markNotifRead(id){
+  const arr=JSON.parse(localStorage.getItem('adminNotifications')||'[]');
+  const n=arr.find(x=>x.id===id);if(n)n.read=true;
+  localStorage.setItem('adminNotifications',JSON.stringify(arr));renderNotifications();
+}
+function markAllNotifRead(){
+  const arr=JSON.parse(localStorage.getItem('adminNotifications')||'[]');
+  arr.forEach(n=>n.read=true);
+  localStorage.setItem('adminNotifications',JSON.stringify(arr));renderNotifications();
+}
+
+let todoFilter='all';
+function setTodoFilter(f,btn){
+  todoFilter=f;
+  document.querySelectorAll('#todoFilters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderTodos();
+}
+
+function getTasks(){return JSON.parse(localStorage.getItem('adminTasks')||'[]');}
+function saveTasks(t){localStorage.setItem('adminTasks',JSON.stringify(t));}
+
+function quickAddTask(){
+  const v=document.getElementById('dashQuickTask').value.trim();
+  if(!v)return;
+  const t=getTasks();
+  const maxO=t.reduce((m,x)=>Math.max(m,x.order),-1);
+  t.push({id:uid(),text:v,priority:'medium',dueDate:'',completed:false,order:maxO+1});
+  saveTasks(t);document.getElementById('dashQuickTask').value='';renderDashboard();renderTodosIfActive();
+}
+function renderTodosIfActive(){if(document.getElementById('page-todos').classList.contains('active'))renderTodos();}
+
+function addTaskFull(){
+  const text=document.getElementById('newTaskText').value.trim();
+  if(!text)return;
+  const priority=document.getElementById('newTaskPri').value;
+  const due=document.getElementById('newTaskDue').value;
+  const t=getTasks();
+  const maxO=t.reduce((m,x)=>Math.max(m,x.order),-1);
+  t.push({id:uid(),text,priority,dueDate:due,completed:false,order:maxO+1});
+  saveTasks(t);
+  document.getElementById('newTaskText').value='';
+  document.getElementById('newTaskDue').value='';
+  renderTodos();renderDashboardIfActive();
+}
+
+function renderTodos(){
+  let t=getTasks().sort((a,b)=>a.order-b.order);
+  if(todoFilter==='active')t=t.filter(x=>!x.completed);
+  if(todoFilter==='completed')t=t.filter(x=>x.completed);
+  document.getElementById('todoList').innerHTML=t.length?t.map(x=>`
+    <div class="todo-row ${x.completed?'done':''}" draggable="true" data-id="${x.id}" ondragstart="dragTask(event)" ondragover="dragOver(event)" ondrop="dropTask(event)" ondragend="dragEnd(event)">
+      <input type="checkbox" ${x.completed?'checked':''} onchange="toggleTask('${x.id}',this.checked)"/>
+      <span class="todo-text" style="flex:1;">${esc(x.text)}</span>
+      <span class="pri pri-${x.priority==='high'?'h':x.priority==='medium'?'m':'l'}">${x.priority}</span>
+      <span style="font-size:12px;color:var(--muted);width:100px;">${x.dueDate?fmtDate(x.dueDate):'—'}</span>
+      <button type="button" class="btn-ghost" onclick="deleteTask('${x.id}')">Delete</button>
+    </div>`).join(''):'<div class="empty">No tasks in this view.</div>';
+}
+
+let dragId=null;
+function dragTask(e){dragId=e.currentTarget.dataset.id;e.dataTransfer.effectAllowed='move';}
+function dragOver(e){e.preventDefault();e.dataTransfer.dropEffect='move';}
+function dropTask(e){
+  e.preventDefault();
+  const toId=e.currentTarget.dataset.id;
+  if(!dragId||dragId===toId)return;
+  const list=getTasks();
+  const a=list.findIndex(x=>x.id===dragId);
+  const b=list.findIndex(x=>x.id===toId);
+  if(a<0||b<0)return;
+  const [mv]=list.splice(a,1);
+  list.splice(b,0,mv);
+  list.forEach((t,i)=>t.order=i);
+  saveTasks(list);renderTodos();
+}
+function dragEnd(){dragId=null;}
+
+function toggleTask(id,done){
+  const t=getTasks();const x=t.find(o=>o.id===id);if(x)x.completed=done;
+  saveTasks(t);renderTodos();renderDashboardIfActive();
+}
+function deleteTask(id){saveTasks(getTasks().filter(o=>o.id!==id));renderTodos();renderDashboardIfActive();}
+
+function loadPrefsUi(){
+  const p=JSON.parse(localStorage.getItem('adminPrefs')||'{}');
+  const set=(id,key)=>{const el=document.getElementById(id);if(el)el.classList.toggle('on',!!p[key]);};
+  set('togEmail','emailNotif');set('togSms','smsNotif');set('togBook','newBooking');set('togSum','dailySummary');
+}
+
+function togglePref(el,key){
+  const p=JSON.parse(localStorage.getItem('adminPrefs')||'{}');
+  p[key]=!p[key];localStorage.setItem('adminPrefs',JSON.stringify(p));
+  el.classList.toggle('on',p[key]);
+}
+
+function savePassword(){
+  const cur=document.getElementById('pwCurrent').value;
+  const n1=document.getElementById('pwNew').value;
+  const n2=document.getElementById('pwNew2').value;
+  const ok=document.getElementById('pwOk');
+  const er=document.getElementById('pwErr');
+  ok.style.display='none';er.style.display='none';
+  if(cur!==getLoginPass()){er.textContent='Current password is incorrect.';er.style.display='block';return;}
+  if(n1.length<4){er.textContent='New password must be at least 4 characters.';er.style.display='block';return;}
+  if(n1!==n2){er.textContent='New passwords do not match.';er.style.display='block';return;}
+  localStorage.setItem('adminPassword',n1);
+  document.getElementById('pwCurrent').value='';
+  document.getElementById('pwNew').value='';
+  document.getElementById('pwNew2').value='';
+  ok.style.display='block';
+}
+
+if(localStorage.getItem('adminAuth')==='true'){
+  document.getElementById('loginPage').classList.remove('show');
+  document.getElementById('app').classList.add('show');
+  bootstrapData();
+  initApp();
 }
 </script>
 </body>
