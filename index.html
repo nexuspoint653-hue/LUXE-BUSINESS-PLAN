@@ -72,10 +72,32 @@ h1.hh .l3{display:block;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .46
 .brands-track{display:flex;align-items:center;gap:16px;width:max-content;animation:ticker 30s linear infinite;}
 .brands-slider-wrap:hover .brands-track{animation-play-state:paused;}
 .brand-item{flex-shrink:0;background:var(--s2);border-radius:10px;padding:16px 28px;display:flex;align-items:center;justify-content:center;height:72px;min-width:160px;box-sizing:border-box;}
-.brand-item img{max-height:36px;max-width:120px;width:auto;height:auto;object-fit:contain;filter:brightness(0) invert(1) opacity(0.4);transition:filter .25s ease;}
-.brand-item:hover img{filter:brightness(0) invert(1);}
-.brand-fallback{display:none;font-family:var(--fd);font-size:18px;color:var(--white);opacity:.4;text-align:center;white-space:nowrap;transition:opacity .25s ease;}
-.brand-item:hover .brand-fallback{opacity:1;}
+.brand-logo{font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);transition:color .3s;white-space:nowrap;font-family:var(--fb);}
+.brand-item:hover .brand-logo{color:rgba(255,255,255,.7);}
+.brand-logo.goodyear{color:rgba(255,210,0,.3);font-style:italic;}
+.brand-item:hover .brand-logo.goodyear{color:#FFD200;}
+.brand-logo.michelin{color:rgba(0,100,189,.35);}
+.brand-item:hover .brand-logo.michelin{color:#0064BD;}
+.brand-logo.valvoline{color:rgba(255,103,0,.3);}
+.brand-item:hover .brand-logo.valvoline{color:#FF6700;}
+.brand-logo.mobil{color:rgba(200,17,26,.35);font-style:italic;text-transform:none;letter-spacing:1px;}
+.brand-item:hover .brand-logo.mobil{color:#C8111A;}
+.brand-logo.bosch{color:rgba(220,0,0,.3);}
+.brand-item:hover .brand-logo.bosch{color:#DC0000;}
+.brand-logo.monroe{color:rgba(227,24,55,.35);}
+.brand-item:hover .brand-logo.monroe{color:#E31837;}
+.brand-logo.acdelco{color:rgba(0,61,130,.35);text-transform:none;}
+.brand-item:hover .brand-logo.acdelco{color:#003D82;}
+.brand-logo.brembo{color:rgba(200,17,26,.3);font-style:italic;letter-spacing:1px;text-transform:none;}
+.brand-item:hover .brand-logo.brembo{color:#C8111A;}
+.brand-logo.castrol{color:rgba(0,163,79,.3);}
+.brand-item:hover .brand-logo.castrol{color:#00A34F;}
+.brand-logo.ngk{color:rgba(255,255,255,.25);font-size:20px;letter-spacing:4px;}
+.brand-item:hover .brand-logo.ngk{color:rgba(255,255,255,.8);}
+.brand-logo.bilstein{color:rgba(255,210,0,.3);}
+.brand-item:hover .brand-logo.bilstein{color:#FFD200;}
+.brand-logo.pennzoil{color:rgba(255,210,0,.3);}
+.brand-item:hover .brand-logo.pennzoil{color:#FFD200;}
 .sec{padding:110px 52px;}
 .stag{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
 .sh{font-family:var(--fd);font-size:clamp(42px,5vw,60px);line-height:1;text-transform:uppercase;}
@@ -348,26 +370,30 @@ footer{background:#000;padding:70px 52px 0;}
   <div class="brands-label">Trusted Parts &amp; Brands We Use</div>
   <div class="brands-slider-wrap">
     <div class="brands-track" id="brandsTrack">
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Goodyear_tire_logo.svg/320px-Goodyear_tire_logo.svg.png" alt="Goodyear" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Goodyear</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Michelin_logo.svg/320px-Michelin_logo.svg.png" alt="Michelin" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Michelin</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Valvoline_logo.svg/320px-Valvoline_logo.svg.png" alt="Valvoline" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Valvoline</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Mobil_1_logo.svg/320px-Mobil_1_logo.svg.png" alt="Mobil 1" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Mobil 1</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Bosch-logo.svg/320px-Bosch-logo.svg.png" alt="Bosch" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Bosch</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Monroe_logo.svg/320px-Monroe_logo.svg.png" alt="Monroe" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Monroe</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/ACDelco_logo.svg/320px-ACDelco_logo.svg.png" alt="ACDelco" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">ACDelco</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Castrol_logo.svg/320px-Castrol_logo.svg.png" alt="Castrol" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Castrol</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/NGK_logo.svg/320px-NGK_logo.svg.png" alt="NGK" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">NGK</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Brembo_logo.svg/320px-Brembo_logo.svg.png" alt="Brembo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Brembo</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Goodyear_tire_logo.svg/320px-Goodyear_tire_logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Goodyear</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Michelin_logo.svg/320px-Michelin_logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Michelin</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Valvoline_logo.svg/320px-Valvoline_logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Valvoline</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Mobil_1_logo.svg/320px-Mobil_1_logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Mobil 1</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Bosch-logo.svg/320px-Bosch-logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Bosch</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Monroe_logo.svg/320px-Monroe_logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Monroe</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/ACDelco_logo.svg/320px-ACDelco_logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">ACDelco</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Castrol_logo.svg/320px-Castrol_logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Castrol</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/NGK_logo.svg/320px-NGK_logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">NGK</span></div>
-      <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Brembo_logo.svg/320px-Brembo_logo.svg.png" alt="" aria-hidden="true" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="brand-fallback">Brembo</span></div>
+      <div class="brand-item"><span class="brand-logo goodyear">GOODYEAR</span></div>
+      <div class="brand-item"><span class="brand-logo michelin">MICHELIN</span></div>
+      <div class="brand-item"><span class="brand-logo valvoline">VALVOLINE</span></div>
+      <div class="brand-item"><span class="brand-logo mobil">Mobil 1</span></div>
+      <div class="brand-item"><span class="brand-logo bosch">BOSCH</span></div>
+      <div class="brand-item"><span class="brand-logo monroe">MONROE</span></div>
+      <div class="brand-item"><span class="brand-logo acdelco">ACDelco</span></div>
+      <div class="brand-item"><span class="brand-logo castrol">CASTROL</span></div>
+      <div class="brand-item"><span class="brand-logo ngk">NGK</span></div>
+      <div class="brand-item"><span class="brand-logo brembo">Brembo</span></div>
+      <div class="brand-item"><span class="brand-logo bilstein">BILSTEIN</span></div>
+      <div class="brand-item"><span class="brand-logo pennzoil">PENNZOIL</span></div>
+      <div class="brand-item"><span class="brand-logo goodyear">GOODYEAR</span></div>
+      <div class="brand-item"><span class="brand-logo michelin">MICHELIN</span></div>
+      <div class="brand-item"><span class="brand-logo valvoline">VALVOLINE</span></div>
+      <div class="brand-item"><span class="brand-logo mobil">Mobil 1</span></div>
+      <div class="brand-item"><span class="brand-logo bosch">BOSCH</span></div>
+      <div class="brand-item"><span class="brand-logo monroe">MONROE</span></div>
+      <div class="brand-item"><span class="brand-logo acdelco">ACDelco</span></div>
+      <div class="brand-item"><span class="brand-logo castrol">CASTROL</span></div>
+      <div class="brand-item"><span class="brand-logo ngk">NGK</span></div>
+      <div class="brand-item"><span class="brand-logo brembo">Brembo</span></div>
+      <div class="brand-item"><span class="brand-logo bilstein">BILSTEIN</span></div>
+      <div class="brand-item"><span class="brand-logo pennzoil">PENNZOIL</span></div>
     </div>
   </div>
 </div>
