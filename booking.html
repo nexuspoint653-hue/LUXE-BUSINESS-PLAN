@@ -53,7 +53,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:66px;display:flex;ali
 /* STEP 1 — SERVICE SELECT */
 .step-title{font-family:var(--fd);font-size:clamp(32px,4vw,48px);text-transform:uppercase;margin-bottom:8px;}
 .step-sub{font-size:13px;color:var(--muted);margin-bottom:36px;}
-.svc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.svc-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
 .svc-card{background:var(--s2);border-radius:12px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:all .3s;position:relative;}
 .svc-card:hover{border-color:rgba(200,17,26,.4);transform:translateY(-3px);}
 .svc-card.selected{border-color:var(--red);box-shadow:0 0 28px rgba(200,17,26,.2);}
@@ -205,64 +205,84 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:66px;display:flex;ali
         <h2 class="step-title">Select a Service</h2>
         <p class="step-sub">Choose what you need — we'll take care of the rest.</p>
         <div class="svc-cards">
-          <div class="svc-card" onclick="selectSvc(this,'Brake Service','Free Inspection · Pads from $89','45–90 min')" style="">
-            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80')"></div>
-            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-            <div class="svc-card-body">
-              <div class="svc-card-name">Brake Service</div>
-              <div class="svc-card-desc">Inspection, pads, rotors & caliper service</div>
-              <div class="svc-card-price">Free Inspection</div>
-              <div class="svc-card-time">⏱ 45–90 min</div>
-            </div>
-          </div>
-          <div class="svc-card" onclick="selectSvc(this,'Oil Change','From $55 Full Synthetic','20–30 min')">
+          <div class="svc-card" data-preset="oil" onclick="selectSvc(this,'Oil Change','From $55 Full Synthetic','20–30 min')">
             <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1771340742493-52fbd5476ccb?w=600&q=80')"></div>
             <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
             <div class="svc-card-body">
               <div class="svc-card-name">Oil Change</div>
-              <div class="svc-card-desc">Full synthetic, 5 quarts + filter included</div>
+              <div class="svc-card-desc">Full synthetic, 5 quarts + filter</div>
               <div class="svc-card-price">From $55</div>
               <div class="svc-card-time">⏱ 20–30 min</div>
             </div>
           </div>
-          <div class="svc-card" onclick="selectSvc(this,'Engine Diagnostics','From $49','30–60 min')">
+          <div class="svc-card" data-preset="brakes" onclick="selectSvc(this,'Brake Service','Free Inspection','45–90 min')">
+            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80')"></div>
+            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-card-body">
+              <div class="svc-card-name">Brake Service</div>
+              <div class="svc-card-desc">Pads, rotors & caliper service</div>
+              <div class="svc-card-price">Free Inspection</div>
+              <div class="svc-card-time">⏱ 45–90 min</div>
+            </div>
+          </div>
+          <div class="svc-card" data-preset="diag" onclick="selectSvc(this,'Engine Diagnostics','From $49','30–60 min')">
             <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600&q=80')"></div>
             <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
             <div class="svc-card-body">
               <div class="svc-card-name">Engine Diagnostics</div>
-              <div class="svc-card-desc">Full system scan, plain-language explanation</div>
+              <div class="svc-card-desc">Full system scan, same day</div>
               <div class="svc-card-price">From $49</div>
               <div class="svc-card-time">⏱ 30–60 min</div>
             </div>
           </div>
-          <div class="svc-card" onclick="selectSvc(this,'Tire Service','From $89 each','30–60 min')">
+          <div class="svc-card" data-preset="tires" onclick="selectSvc(this,'Tires','From $89','30–60 min')">
             <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1683295713523-5fc85f5205f3?w=600&q=80')"></div>
             <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
             <div class="svc-card-body">
-              <div class="svc-card-name">Tire Service</div>
-              <div class="svc-card-desc">New & used tires, all sizes in stock</div>
-              <div class="svc-card-price">From $89 each</div>
+              <div class="svc-card-name">Tires</div>
+              <div class="svc-card-desc">New & used, all sizes in stock</div>
+              <div class="svc-card-price">From $89</div>
               <div class="svc-card-time">⏱ 30–60 min</div>
             </div>
           </div>
-          <div class="svc-card" onclick="selectSvc(this,'Transmission Service','From $149','60–120 min')">
+          <div class="svc-card" data-preset="trans" onclick="selectSvc(this,'Transmission','From $149','60–120 min')">
             <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1711199694531-e982a79ea381?w=600&q=80')"></div>
             <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
             <div class="svc-card-body">
               <div class="svc-card-name">Transmission</div>
-              <div class="svc-card-desc">Flush, filter, rebuild — all types</div>
+              <div class="svc-card-desc">Flush, rebuild, all types</div>
               <div class="svc-card-price">From $149</div>
               <div class="svc-card-time">⏱ 60–120 min</div>
             </div>
           </div>
-          <div class="svc-card" onclick="selectSvc(this,'A/C & Heating','From $79','45–90 min')">
+          <div class="svc-card" data-preset="ac" onclick="selectSvc(this,'A/C & Heating','From $79','45–90 min')">
             <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80')"></div>
             <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
             <div class="svc-card-body">
               <div class="svc-card-name">A/C & Heating</div>
-              <div class="svc-card-desc">Recharge, repair & full climate service</div>
+              <div class="svc-card-desc">Recharge, repair, full service</div>
               <div class="svc-card-price">From $79</div>
               <div class="svc-card-time">⏱ 45–90 min</div>
+            </div>
+          </div>
+          <div class="svc-card" data-preset="suspension" onclick="selectSvc(this,'Suspension','Free Check','45–90 min')">
+            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1489823486646-f0e14a3bdb64?w=600&q=80')"></div>
+            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-card-body">
+              <div class="svc-card-name">Suspension</div>
+              <div class="svc-card-desc">Full inspection & repair</div>
+              <div class="svc-card-price">Free Check</div>
+              <div class="svc-card-time">⏱ 45–90 min</div>
+            </div>
+          </div>
+          <div class="svc-card" data-preset="electrical" onclick="selectSvc(this,'Electrical','From $59','30–60 min')">
+            <div class="svc-card-img" style="background-image:url('https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=600&q=80')"></div>
+            <div class="svc-card-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="svc-card-body">
+              <div class="svc-card-name">Electrical</div>
+              <div class="svc-card-desc">Diagnostics & repair</div>
+              <div class="svc-card-price">From $59</div>
+              <div class="svc-card-time">⏱ 30–60 min</div>
             </div>
           </div>
         </div>
@@ -536,6 +556,12 @@ function updateSidebar(){
 
 // INIT
 renderCal();
+(function(){
+  const slug=new URLSearchParams(location.search).get('svc');
+  if(!slug)return;
+  const card=document.querySelector('.svc-card[data-preset="'+slug+'"]');
+  if(card)card.click();
+})();
 </script>
 </body>
 </html>
