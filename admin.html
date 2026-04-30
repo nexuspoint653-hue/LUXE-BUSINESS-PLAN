@@ -11,7 +11,7 @@
   --red:#C8111A;--red2:#E01820;--black:#080808;--s1:#0F0F0F;--s2:#161616;--s3:#1E1E1E;--white:#F0F0F0;--muted:#666;
   --green:#22C55E;--yellow:#EAB308;--fd:'Bebas Neue',sans-serif;--fb:'Barlow',sans-serif;
 }
-body{background:var(--black);color:var(--white);font-family:var(--fb);min-height:100vh;}
+body{background:var(--black);color:var(--white);font-family:var(--fb);min-height:100vh;overflow-x:hidden;}
 a{text-decoration:none;color:inherit;}
 button{font-family:inherit;cursor:pointer;}
 input,select,textarea{font-family:inherit;}
@@ -89,7 +89,8 @@ input,select,textarea{font-family:inherit;}
 
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;}
 @media(max-width:1200px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:720px){.stats-grid{grid-template-columns:1fr;}.topbar{grid-template-columns:1fr;}.search-wrap{max-width:none;justify-self:stretch;}.topbar-right{justify-self:stretch;justify-content:space-between;}}
+@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:14px;}.topbar{grid-template-columns:1fr;}.search-wrap{max-width:none;justify-self:stretch;}.topbar-right{justify-self:stretch;justify-content:space-between;}}
+@media(max-width:480px){.stats-grid{grid-template-columns:1fr;}}
 .card{background:var(--s2);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:22px 24px;transition:transform .25s,border-color .25s,box-shadow .25s;}
 .card:hover{transform:translateY(-2px);border-color:rgba(200,17,26,.35);box-shadow:0 8px 32px rgba(200,17,26,.12);}
 .stat-card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
@@ -136,8 +137,8 @@ input,select,textarea{font-family:inherit;}
 .input:focus{border-color:rgba(200,17,26,.35);}
 .select{background:var(--s2);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--white);outline:none;cursor:pointer;}
 
-.table-wrap{border:1px solid rgba(255,255,255,.05);border-radius:12px;overflow:hidden;background:var(--s2);}
-table.data{width:100%;border-collapse:collapse;}
+.table-wrap{border:1px solid rgba(255,255,255,.05);border-radius:12px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;background:var(--s2);}
+table.data{width:100%;border-collapse:collapse;min-width:800px;}
 table.data thead{background:var(--s3);}
 table.data th{text-align:left;padding:12px 14px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.06);}
 table.data td{padding:14px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle;}
@@ -219,6 +220,27 @@ tr.expanded .expand-ico{transform:rotate(90deg);}
 .hint{font-size:12px;color:var(--muted);margin-top:8px;}
 .msg-ok{font-size:12px;color:var(--green);margin-top:8px;display:none;}
 .msg-err{font-size:12px;color:#f87171;margin-top:8px;display:none;}
+
+.sidebar-scrim{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:190;opacity:0;transition:opacity .25s ease;pointer-events:none;}
+.sidebar-scrim.is-open{display:block;opacity:1;pointer-events:auto;}
+.sidebar-close-btn{display:none;border:0;background:transparent;color:var(--muted);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px;font-family:var(--fd);}
+.mobile-app-bar{display:none;align-items:center;gap:14px;padding:12px 16px;background:rgba(12,12,12,.96);border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:180;}
+.mob-sidebar-toggle{border:1px solid rgba(255,255,255,.12);background:var(--s2);color:var(--white);border-radius:8px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.mob-sidebar-toggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.mobile-app-title{font-family:var(--fd);font-size:22px;letter-spacing:2px;text-transform:uppercase;}
+@media(max-width:768px){
+  .sidebar-close-btn{display:block;}
+  .sidebar-brand{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+  .sidebar{transform:translateX(-100%);transition:transform .3s var(--ease-page, ease);width:min(280px,88vw);}
+  .sidebar.is-open{transform:translateX(0);}
+  .main{margin-left:0!important;}
+  .mobile-app-bar{display:flex;}
+  table.data td,table.data th{font-size:12px;padding:10px 8px;}
+  .actions{flex-direction:column;align-items:stretch;}
+  .actions button,.actions a.btn-mini{width:100%;justify-content:center;}
+  .login-field input{min-height:48px;font-size:16px;}
+  .login-btn{min-height:48px;font-size:16px;}
+}
 </style>
 </head>
 <body>
@@ -244,10 +266,14 @@ tr.expanded .expand-ico{transform:rotate(90deg);}
 
 <!-- APP -->
 <div class="app" id="app">
-  <aside class="sidebar">
+  <div class="sidebar-scrim" id="sidebarScrim" onclick="closeMobileSidebar()" aria-hidden="true"></div>
+  <aside class="sidebar" id="appSidebar">
     <div class="sidebar-brand">
-      <div class="sidebar-logo">METRO <em>AUTO</em></div>
-      <div class="sidebar-tag">Service CRM</div>
+      <div>
+        <div class="sidebar-logo">METRO <em>AUTO</em></div>
+        <div class="sidebar-tag">Service CRM</div>
+      </div>
+      <button type="button" class="sidebar-close-btn" id="sidebarCloseBtn" onclick="closeMobileSidebar()" aria-label="Close menu">×</button>
     </div>
     <nav class="nav-wrap">
       <div class="nav-section-label">Menu</div>
@@ -296,6 +322,12 @@ tr.expanded .expand-ico{transform:rotate(90deg);}
   </aside>
 
   <div class="main">
+    <div class="mobile-app-bar">
+      <button type="button" class="mob-sidebar-toggle" id="mobSidebarToggle" onclick="toggleMobileSidebar()" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="mobile-app-title">Metro Admin</span>
+    </div>
     <header class="topbar">
       <h1 class="topbar-title" id="pageTitle">Dashboard</h1>
       <div class="search-wrap">
@@ -573,6 +605,15 @@ function pushNotification(msg){
 function getBookings(){return JSON.parse(localStorage.getItem('bookings')||'[]').map(normalizeBooking);}
 function saveBookings(b){localStorage.setItem('bookings',JSON.stringify(b.map(normalizeBooking)));}
 
+function toggleMobileSidebar(){
+  document.getElementById('appSidebar')?.classList.toggle('is-open');
+  document.getElementById('sidebarScrim')?.classList.toggle('is-open');
+}
+function closeMobileSidebar(){
+  document.getElementById('appSidebar')?.classList.remove('is-open');
+  document.getElementById('sidebarScrim')?.classList.remove('is-open');
+}
+
 function initApp(){
   const em=getLoginEmail();
   document.getElementById('sidebarEmail').textContent=em;
@@ -587,6 +628,7 @@ function initApp(){
 }
 
 function goPage(name,el){
+  closeMobileSidebar();
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const page=document.getElementById('page-'+name);
   if(page)page.classList.add('active');
