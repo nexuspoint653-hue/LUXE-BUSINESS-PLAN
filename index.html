@@ -1,544 +1,839 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Metro Auto Service | #1 Mechanic in Eastpointe MI | (586) 855-8338</title>
-<meta name="description" content="Metro Auto Service — Eastpointe's #1 rated mechanic. Oil changes from $55, brakes, tires, engine repair. 24637 Gratiot Ave. Call (586) 855-8338.">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<title>LUME Vending LLC — Business Growth Plan 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --red:#C8111A;--red2:#E01820;--black:#080808;--s1:#0F0F0F;
-  --s2:#161616;--s3:#1E1E1E;--white:#F0F0F0;--muted:#666;--gold:#F5A623;
-  --r:10px;--rpill:999px;--fd:'Bebas Neue',sans-serif;--fb:'Barlow',sans-serif;
-}
-html{scroll-behavior:smooth;overflow-x:hidden;}
-body{background:var(--black);color:var(--white);font-family:var(--fb);overflow-x:hidden;font-size:16px;}
-section,footer,.brands-section,.mosaic,.promo,.fcta,.svc-sec,.gr-sec,.em-sec,.ct-sec,.seo-sec,.proc-sec,.abt{overflow-x:hidden;}
-a{text-decoration:none;color:inherit;}
-::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:#000;}::-webkit-scrollbar-thumb{background:var(--red);}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 52px;transition:all .4s;gap:16px;}
-nav.scrolled{background:rgba(8,8,8,.96);backdrop-filter:blur(24px);border-bottom:1px solid rgba(200,17,26,.2);}
-.nav-logo{font-family:var(--fd);font-size:24px;letter-spacing:4px;cursor:pointer;}
-.nav-logo em{color:var(--red);font-style:normal;}
-.nav-links{display:flex;gap:40px;list-style:none;}
-.nav-links a{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);transition:color .3s;position:relative;padding-bottom:3px;}
-.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--red);transition:width .3s;}
-.nav-links a:hover{color:var(--white);}
-.nav-links a:hover::after{width:100%;}
-.nav-btn{background:var(--red);color:#fff;padding:9px 22px;border-radius:3px;font-family:var(--fd);font-size:15px;letter-spacing:1.5px;transition:all .3s;min-height:48px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;}
-.nav-btn:hover{background:var(--red2);box-shadow:0 6px 20px rgba(200,17,26,.35);}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
-.hamburger span{width:22px;height:2px;background:var(--white);display:block;}
-.mob-menu{display:none;position:fixed;inset:0;background:rgba(8,8,8,.98);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:24px;}
-.mob-menu.open{display:flex;}
-.mob-menu a{font-family:var(--fd);font-size:44px;letter-spacing:3px;color:var(--muted);transition:color .3s;text-align:center;max-width:100%;word-break:break-word;}
-.mob-menu a:hover{color:var(--white);}
-.mob-close{position:absolute;top:28px;right:32px;font-size:28px;cursor:pointer;color:var(--muted);font-family:var(--fd);}
-.hero{position:relative;min-height:100svh;min-height:100vh;display:flex;align-items:center;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.32);}
-.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,8,8,.98) 38%,rgba(8,8,8,.15) 100%);}
-.hero-content{position:relative;z-index:2;padding:0 52px;max-width:900px;margin:0 auto;text-align:center;width:100%;}
-.hero-ey{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px;opacity:0;animation:up .7s cubic-bezier(.16,1,.3,1) .1s forwards;}
-.hero-ey-bar{width:28px;height:2px;background:var(--red);}
-.hero-ey-txt{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);}
-h1.hh{font-family:var(--fd);font-size:clamp(52px,12vw,96px);line-height:.9;text-transform:uppercase;letter-spacing:1px;margin-bottom:28px;word-wrap:break-word;}
-h1.hh .l1{display:block;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .22s forwards;}
-h1.hh .l2{display:block;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .34s forwards;}
-h1.hh .l3{display:block;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .46s forwards;color:var(--red);}
-.hero-body{font-size:16px;color:rgba(255,255,255,.5);line-height:1.75;max-width:520px;margin:0 auto 36px;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .6s forwards;}
-.hero-acts{display:flex;gap:14px;margin-bottom:44px;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .72s forwards;justify-content:center;flex-wrap:wrap;}
-.bp{background:var(--red);color:#fff;padding:14px 30px;border-radius:3px;font-family:var(--fd);font-size:17px;letter-spacing:1.5px;transition:all .3s;display:inline-flex;align-items:center;justify-content:center;min-height:48px;}
-.bp:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,17,26,.3);}
-.bo{border:1px solid rgba(255,255,255,.2);color:var(--white);padding:14px 30px;border-radius:3px;font-family:var(--fd);font-size:17px;letter-spacing:1.5px;transition:all .3s;display:inline-flex;align-items:center;justify-content:center;min-height:48px;}
-.bo:hover{border-color:rgba(255,255,255,.55);transform:translateY(-2px);}
-.hero-tel{display:flex;align-items:center;gap:12px;opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) .84s forwards;justify-content:center;}
-.hti{width:38px;height:38px;background:var(--red);border-radius:4px;display:flex;align-items:center;justify-content:center;}
-.hti svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-.htl{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
-.htn{font-family:var(--fd);font-size:20px;letter-spacing:2px;}
-.hero-stats{position:absolute;bottom:0;left:0;right:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);opacity:0;animation:up .75s cubic-bezier(.16,1,.3,1) 1s forwards;}
-.hst{padding:22px 40px;border-top:1px solid rgba(255,255,255,.06);border-right:1px solid rgba(255,255,255,.06);background:rgba(8,8,8,.7);backdrop-filter:blur(16px);transition:background .3s;}
-.hst:last-child{border-right:none;}
-.hst:hover{background:rgba(20,20,20,.9);}
-.hsn{font-family:var(--fd);font-size:38px;color:var(--red);line-height:1;}
-.hsl{font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:3px;}
-@keyframes up{from{opacity:0;transform:translateY(32px);}to{opacity:1;transform:translateY(0);}}
-@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-.brands-section{background:var(--s1);border-top:1px solid rgba(200,17,26,.2);border-bottom:1px solid rgba(200,17,26,.2);padding:18px 0 22px;}
-.brands-label{text-align:center;margin:0 0 14px;padding:0 52px;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
-.brands-slider-wrap{overflow:hidden;}
-.brands-track{display:flex;align-items:center;gap:16px;width:max-content;animation:ticker 30s linear infinite;}
-.brands-slider-wrap:hover .brands-track{animation-play-state:paused;}
-.brand-item{flex-shrink:0;background:var(--s2);border-radius:10px;padding:16px 28px;display:flex;align-items:center;justify-content:center;height:72px;min-width:160px;box-sizing:border-box;}
-.brand-logo{font-size:15px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.25);transition:color .3s;white-space:nowrap;font-family:var(--fb);}
-.brand-item:hover .brand-logo{color:rgba(255,255,255,.7);}
-.brand-logo.goodyear{color:rgba(255,210,0,.3);font-style:italic;}
-.brand-item:hover .brand-logo.goodyear{color:#FFD200;}
-.brand-logo.michelin{color:rgba(0,100,189,.35);}
-.brand-item:hover .brand-logo.michelin{color:#0064BD;}
-.brand-logo.valvoline{color:rgba(255,103,0,.3);}
-.brand-item:hover .brand-logo.valvoline{color:#FF6700;}
-.brand-logo.mobil{color:rgba(200,17,26,.35);font-style:italic;text-transform:none;letter-spacing:1px;}
-.brand-item:hover .brand-logo.mobil{color:#C8111A;}
-.brand-logo.bosch{color:rgba(220,0,0,.3);}
-.brand-item:hover .brand-logo.bosch{color:#DC0000;}
-.brand-logo.monroe{color:rgba(227,24,55,.35);}
-.brand-item:hover .brand-logo.monroe{color:#E31837;}
-.brand-logo.acdelco{color:rgba(0,61,130,.35);text-transform:none;}
-.brand-item:hover .brand-logo.acdelco{color:#003D82;}
-.brand-logo.brembo{color:rgba(200,17,26,.3);font-style:italic;letter-spacing:1px;text-transform:none;}
-.brand-item:hover .brand-logo.brembo{color:#C8111A;}
-.brand-logo.castrol{color:rgba(0,163,79,.3);}
-.brand-item:hover .brand-logo.castrol{color:#00A34F;}
-.brand-logo.ngk{color:rgba(255,255,255,.25);font-size:20px;letter-spacing:4px;}
-.brand-item:hover .brand-logo.ngk{color:rgba(255,255,255,.8);}
-.brand-logo.bilstein{color:rgba(255,210,0,.3);}
-.brand-item:hover .brand-logo.bilstein{color:#FFD200;}
-.brand-logo.pennzoil{color:rgba(255,210,0,.3);}
-.brand-item:hover .brand-logo.pennzoil{color:#FFD200;}
-.sec{padding:110px 52px;}
-.stag{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
-.sh{font-family:var(--fd);font-size:clamp(36px,8vw,60px);line-height:1;text-transform:uppercase;word-wrap:break-word;}
-.sb{font-size:14px;color:var(--muted);line-height:1.75;max-width:500px;}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
-.reveal.on{opacity:1;transform:translateY(0);}
-.rl{opacity:0;transform:translateX(-44px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
-.rl.on{opacity:1;transform:translateX(0);}
-.rr{opacity:0;transform:translateX(44px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1);}
-.rr.on{opacity:1;transform:translateX(0);}
-.svc-sec{background:var(--black);padding:0;}
-.svc-hdr{padding:90px 52px 52px;text-align:center;}
-.svc-hdr .sb{margin:12px auto 0;}
-.svc-layout{display:grid;grid-template-columns:320px 1fr;min-height:560px;}
-.svc-tabs{background:var(--s1);border-right:1px solid rgba(255,255,255,.04);}
-.svc-tab{display:flex;align-items:center;gap:18px;padding:24px 32px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);transition:all .3s;position:relative;}
-.svc-tab::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);transition:width .25s;}
-.svc-tab:hover::before,.svc-tab.act::before{width:3px;}
-.svc-tab:hover,.svc-tab.act{background:rgba(200,17,26,.06);}
-.svc-tab-ic{width:38px;height:38px;border-radius:6px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .3s;}
-.svc-tab.act .svc-tab-ic{background:rgba(200,17,26,.15);}
-.svc-tab-ic svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s;}
-.svc-tab.act .svc-tab-ic svg,.svc-tab:hover .svc-tab-ic svg{stroke:var(--red);}
-.svc-tab-nm{font-family:var(--fd);font-size:19px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45);transition:color .3s;}
-.svc-tab.act .svc-tab-nm,.svc-tab:hover .svc-tab-nm{color:var(--white);}
-.svc-tab-arr{margin-left:auto;color:var(--muted);opacity:0;transition:all .3s;transform:translateX(-6px);}
-.svc-tab.act .svc-tab-arr,.svc-tab:hover .svc-tab-arr{opacity:1;transform:translateX(0);}
-.svc-tab-arr svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.svc-panels{position:relative;overflow:hidden;}
-.svc-panel{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none;}
-.svc-panel.act{opacity:1;pointer-events:all;}
-.sp-img{position:absolute;inset:0;}
-.sp-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.4);}
-.sp-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.9) 0%,rgba(8,8,8,.15) 100%);}
-.sp-body{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:52px;}
-.sp-tag{font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
-.sp-title{font-family:var(--fd);font-size:50px;text-transform:uppercase;line-height:1;margin-bottom:14px;}
-.sp-desc{font-size:13px;color:rgba(255,255,255,.6);line-height:1.75;max-width:360px;margin-bottom:24px;}
-.sp-price{font-family:var(--fd);font-size:24px;color:var(--red);margin-bottom:24px;letter-spacing:1px;}
-.svc-offer-sec{background:var(--s1);padding:80px 0;}
-.svc-offer-inner{max-width:1220px;margin:0 auto;padding:0 52px;}
-.svc-offer-head{text-align:center;max-width:640px;margin:0 auto 44px;}
-.svc-offer-tag{margin:0 0 12px;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--red);}
-.svc-offer-title{margin:0 0 12px;font-family:var(--fd);font-size:56px;line-height:1;color:var(--white);}
-.svc-offer-sub{margin:0;font-size:14px;color:var(--muted);line-height:1.65;}
-.svc-offer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
-.svc-offer-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--s2);border-radius:12px;border:1px solid rgba(255,255,255,.05);padding:32px 28px;min-height:300px;cursor:pointer;color:inherit;overflow:hidden;transition:background .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease;}
-.svc-offer-card::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left center;transition:transform .3s ease;}
-a.svc-offer-card{text-decoration:none;}
-.svc-offer-card:hover{background:var(--s3);border-color:var(--red);box-shadow:0 0 32px rgba(200,17,26,.15);transform:translateY(-6px);}
-.svc-offer-card:hover::after{transform:scaleX(1);}
-.svc-offer-ic{width:48px;height:48px;border-radius:10px;background:rgba(200,17,26,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .3s ease;}
-.svc-offer-card:hover .svc-offer-ic{background:rgba(200,17,26,.2);}
-.svc-offer-ic-inner{display:flex;align-items:center;justify-content:center;}
-.svc-offer-ic-inner svg{width:26px;height:26px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transform-origin:center;}
-.svc-offer-card:hover .svc-offer-ic-inner svg{animation:iconPulse .9s ease infinite;}
-@keyframes iconPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
-.svc-offer-name{margin:16px 0 0;font-family:var(--fd);font-size:24px;line-height:1.1;color:var(--white);transition:color .3s ease;}
-.svc-offer-card:hover .svc-offer-name{color:var(--red);}
-.svc-offer-desc{margin:10px 0 0;font-family:var(--fb);font-size:13px;color:var(--muted);line-height:1.55;}
-.svc-offer-price{margin-top:auto;padding-top:20px;font-family:var(--fd);font-size:18px;color:var(--red);letter-spacing:.5px;}
-.svc-offer-cta{display:block;margin-top:10px;font-family:var(--fb);font-size:13px;font-weight:600;color:var(--white);opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .3s ease;}
-.svc-offer-card:hover .svc-offer-cta{opacity:1;transform:translateY(0);}
-.abt{padding:0;}
-.abt-grid{display:grid;grid-template-columns:1fr 1fr;min-height:620px;}
-.abt-img{position:relative;overflow:hidden;}
-.abt-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:transform 8s ease;}
-.abt-img:hover img{transform:scale(1.03);}
-.abt-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--black));}
-.abt-cnt{background:var(--black);padding:80px 60px;display:flex;flex-direction:column;justify-content:center;}
-.abt-pts{display:flex;flex-direction:column;gap:13px;margin:22px 0 30px;}
-.abt-pt{display:flex;align-items:center;gap:13px;font-size:14px;color:rgba(255,255,255,.6);transition:all .3s;}
-.abt-pt:hover{color:var(--white);}
-.abt-pt::before{content:'';width:5px;height:5px;background:var(--red);border-radius:1px;flex-shrink:0;transition:transform .3s;}
-.abt-pt:hover::before{transform:scale(1.6);}
-.ranked{display:inline-flex;align-items:center;gap:16px;background:rgba(200,17,26,.08);border:1px solid rgba(200,17,26,.2);border-radius:var(--r);padding:16px 20px;margin-top:26px;}
-.ranked-n{font-family:var(--fd);font-size:38px;color:var(--red);line-height:1;}
-.ranked-t{font-size:11px;color:var(--muted);line-height:1.5;}
-.ranked-t strong{display:block;color:var(--white);font-size:12px;font-weight:600;}
-.proc-sec{background:var(--s1);min-height:100vh;}
-.proc-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start;}
-.proc-left{position:sticky;top:100px;align-self:start;}
-.proc-left .sh{font-size:clamp(56px,7vw,82px);}
-.proc-sub{font-size:14px;color:var(--muted);line-height:1.75;margin:14px 0 30px;}
-.proc-img{border-radius:var(--r);overflow:hidden;}
-.proc-img img{width:100%;display:block;filter:brightness(.6);}
-.psteps{display:flex;flex-direction:column;}
-.ps{display:flex;gap:20px;align-items:flex-start;padding:80px 0 80px 18px;border-bottom:1px solid rgba(255,255,255,.05);border-left:3px solid transparent;opacity:.2;transform:translateX(16px);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1),border-color .45s cubic-bezier(.16,1,.3,1);}
-.ps.on{opacity:1;transform:translateX(0);border-left-color:var(--red);}
-.ps-num{font-family:var(--fd);font-size:42px;color:rgba(255,255,255,.05);line-height:1;min-width:54px;transition:color .4s;}
-.ps.on .ps-num{color:rgba(200,17,26,.15);}
-.ps-ic{width:40px;height:40px;background:rgba(200,17,26,.07);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:background .4s;}
-.ps.on .ps-ic{background:rgba(200,17,26,.18);}
-.ps-ic svg{width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s;}
-.ps.on .ps-ic svg{stroke:var(--red);}
-.ps-title{font-family:var(--fd);font-size:21px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
-.ps-desc{font-size:13px;color:var(--muted);line-height:1.65;}
-.promo{background:var(--red);padding:56px 52px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;position:relative;overflow:hidden;}
-.promo::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 10px,rgba(0,0,0,.04) 10px,rgba(0,0,0,.04) 11px);}
-.promo::after{content:'';position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.04);}
-.promo-price{font-family:var(--fd);font-size:clamp(88px,11vw,136px);line-height:.85;color:#fff;position:relative;z-index:1;}
-.promo-title{font-family:var(--fd);font-size:clamp(22px,3vw,32px);color:rgba(255,255,255,.9);letter-spacing:2px;text-transform:uppercase;margin-top:6px;position:relative;z-index:1;}
-.promo-sub{font-size:13px;color:rgba(255,255,255,.55);margin-top:5px;position:relative;z-index:1;}
-.bds{background:rgba(0,0,0,.3);color:#fff;padding:15px 32px;border-radius:3px;font-family:var(--fd);font-size:18px;letter-spacing:1px;border:1px solid rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;min-height:48px;transition:all .3s;position:relative;z-index:1;box-sizing:border-box;}
-.bds:hover{background:rgba(0,0,0,.55);transform:translateY(-2px);}
-.mosaic{display:grid;grid-template-columns:2.2fr 1fr 1fr;grid-template-rows:300px 300px;gap:3px;}
-.mc{overflow:hidden;position:relative;cursor:pointer;}
-.mc.tall{grid-row:span 2;}
-.mc img{width:100%;height:100%;object-fit:cover;filter:brightness(.5);transition:all .6s cubic-bezier(.16,1,.3,1);}
-.mc:hover img{filter:brightness(.72);transform:scale(1.04);}
-.mc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.75) 0%,transparent 55%);pointer-events:none;}
-.gr-sec{background:var(--black);padding:110px 0 96px;overflow:hidden;}
-.gr-sec:hover .gr-track--left,.gr-sec:hover .gr-track--right{animation-play-state:paused;}
-.gr-head{text-align:center;margin-bottom:44px;padding:0 52px;}
-.gr-head-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 18px;}
-.gr-head .g-svg--lg{width:40px;height:40px;flex-shrink:0;}
-.gr-score{font-family:var(--fd);font-size:52px;line-height:1;color:var(--white);letter-spacing:.5px;}
-.gr-stars-head{color:#F5A623;font-size:26px;letter-spacing:5px;line-height:1;}
-.gr-on{color:var(--muted);font-size:15px;font-weight:500;}
-.gr-sub{margin-top:12px;font-size:13px;color:var(--muted);}
-.gr-marquee-wrap{display:flex;flex-direction:column;gap:20px;}
-.gr-row{overflow:hidden;width:100%;margin:0 calc(-1 * 52px);padding:0 52px;box-sizing:content-box;}
-.gr-track{display:flex;gap:20px;width:max-content;will-change:transform;}
-.gr-track--left{animation:grMarqLeft 35s linear infinite;}
-.gr-track--right{animation:grMarqRight 35s linear infinite;}
-@keyframes grMarqLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes grMarqRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-.g-svg{width:24px;height:24px;display:block;}
-.grev-card{background:var(--s2);border-radius:12px;border:1px solid rgba(255,255,255,.06);padding:24px;min-width:320px;max-width:360px;width:320px;flex-shrink:0;position:relative;box-sizing:border-box;}
-.grev-card .g-svg--corner{position:absolute;top:22px;right:22px;width:20px;height:20px;}
-.grev-stars{display:flex;gap:5px;margin:36px 0 14px;}
-.grev-star{font-size:16px;line-height:1;opacity:.15;color:rgba(255,255,255,.35);transition:opacity .4s ease,color .4s ease;}
-.grev-card.grev-inview .grev-star{opacity:1;color:#F5A623;}
-.grev-card.grev-inview .grev-star:nth-child(1){transition-delay:0ms;}
-.grev-card.grev-inview .grev-star:nth-child(2){transition-delay:150ms;}
-.grev-card.grev-inview .grev-star:nth-child(3){transition-delay:300ms;}
-.grev-card.grev-inview .grev-star:nth-child(4){transition-delay:450ms;}
-.grev-card.grev-inview .grev-star:nth-child(5){transition-delay:600ms;}
-.grev-quote{font-family:var(--fb);font-size:14px;font-style:italic;color:rgba(255,255,255,.7);line-height:1.65;margin:0 0 16px;}
-.grev-name{font-weight:700;font-size:13px;color:var(--white);}
-.grev-time{font-size:11px;color:var(--muted);margin-top:5px;}
-.gr-cta{text-align:center;margin-top:48px;padding:0 52px;}
-.gr-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--s1);color:var(--white);border:1px solid rgba(255,255,255,.4);padding:15px 28px;border-radius:8px;font-family:var(--fb);font-size:15px;font-weight:600;transition:background .3s,border-color .3s,color .3s,box-shadow .3s;min-height:48px;box-sizing:border-box;}
-.gr-btn:hover{background:rgba(200,17,26,.2);border-color:var(--red);color:#fff;box-shadow:0 0 24px rgba(200,17,26,.2);}
-.gr-btn .g-svg{width:22px;height:22px;}
-.gr-btn-arrow{font-size:16px;line-height:1;}
-.seo-sec{background:var(--s1);}
-.seo-body{font-size:14px;color:var(--muted);line-height:1.85;max-width:860px;margin:16px 0 44px;}
-.seo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-.seo-card{background:var(--s2);border-radius:var(--r);padding:24px;border:1px solid rgba(255,255,255,.03);transition:all .35s;}
-.seo-card:hover{border-color:rgba(200,17,26,.2);transform:translateY(-2px);}
-.seo-card-ic{margin-bottom:12px;}
-.seo-card-ic svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-.seo-card h3{font-family:var(--fd);font-size:19px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
-.seo-card p{font-size:12px;color:var(--muted);line-height:1.65;}
-.em-sec{background:var(--black);padding:72px 52px;}
-.em-card{background:var(--s2);border-radius:16px;border:1px solid rgba(255,255,255,.04);padding:52px;text-align:center;max-width:560px;margin:0 auto;}
-.em-card .sh{font-size:34px;margin-bottom:8px;}
-.em-card .sb{margin:0 auto 26px;text-align:center;font-size:13px;}
-.em-form{display:flex;border-radius:4px;overflow:hidden;border:1px solid rgba(255,255,255,.1);}
-.em-in{flex:1;background:var(--s1);border:none;padding:14px 16px;font-family:var(--fb);font-size:13px;color:var(--white);outline:none;}
-.em-in::placeholder{color:var(--muted);}
-.em-sub{background:var(--red);color:#fff;border:none;padding:14px 24px;font-family:var(--fd);font-size:15px;letter-spacing:1px;cursor:pointer;transition:background .3s;}
-.em-sub:hover{background:var(--red2);}
-.em-ok{display:none;text-align:center;}
-.em-ok h4{font-family:var(--fd);font-size:24px;margin-bottom:8px;}
-.em-ok p{color:var(--muted);margin-bottom:20px;font-size:13px;}
-.ct-sec{background:var(--s1);}
-.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
-.ct-rows{display:flex;flex-direction:column;gap:17px;margin-top:26px;}
-.crow{display:flex;gap:13px;align-items:flex-start;}
-.crow-ic{width:40px;height:40px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.crow-ic svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-.crow-lbl{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
-.crow-val{font-size:14px;font-weight:500;color:var(--white);}
-.crow-val a{color:var(--white);transition:color .3s;}
-.crow-val a:hover{color:var(--red);}
-.hrs{width:100%;margin-top:5px;}
-.hrs tr td{padding:2px 0;font-size:12px;color:var(--muted);}
-.hrs tr td:first-child{color:var(--white);font-weight:500;width:74px;}
-.map-box{background:var(--s2);border-radius:var(--r);height:296px;overflow:hidden;border:1px solid rgba(255,255,255,.05);margin-bottom:14px;}
-.map-box iframe{width:100%;height:100%;border:none;}
-.cta-call{display:flex;align-items:center;justify-content:center;width:100%;background:var(--red);color:#fff;text-align:center;padding:16px;border-radius:4px;font-family:var(--fd);font-size:19px;letter-spacing:1px;transition:all .3s;min-height:48px;box-sizing:border-box;}
-.cta-call:hover{background:var(--red2);transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,17,26,.3);}
-.fcta{position:relative;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
-.fcta-bg{position:absolute;inset:0;}
-.fcta-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.18);}
-.fcta-bg::after{content:'';position:absolute;inset:0;background:rgba(8,8,8,.45);}
-.fcta-body{position:relative;z-index:2;padding:0 24px;}
-.fcta-t{font-family:var(--fd);font-size:clamp(52px,8vw,94px);line-height:.92;text-transform:uppercase;margin-bottom:28px;}
-.fcta-t span{color:var(--red);}
-footer{background:#000;padding:70px 52px 0;}
-.ft-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:44px;}
-.ft-logo{font-family:var(--fd);font-size:25px;letter-spacing:4px;margin-bottom:9px;}
-.ft-logo em{color:var(--red);font-style:normal;}
-.ft-tag{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:20px;}
-.ft-socs{display:flex;gap:10px;}
-.ft-soc{width:32px;height:32px;background:var(--s2);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .3s;}
-.ft-soc:hover{background:var(--red);transform:translateY(-2px);}
-.ft-soc svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s;}
-.ft-soc:hover svg{stroke:#fff;}
-.ft-lbl{font-size:10px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--red);margin-bottom:16px;}
-.ft-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
-.ft-links a{font-size:13px;color:var(--muted);transition:all .3s;display:inline-block;}
-.ft-links a:hover{color:var(--white);text-shadow:0 0 18px rgba(200,17,26,.25);transform:translateX(4px);}
-.ft-crows{display:flex;flex-direction:column;gap:10px;}
-.ft-crow{display:flex;gap:9px;align-items:center;}
-.ft-cic{width:28px;height:28px;background:rgba(200,17,26,.1);border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.ft-cic svg{width:12px;height:12px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-.ft-cv{font-size:12px;color:rgba(255,255,255,.45);}
-.ft-cv a{color:rgba(255,255,255,.45);transition:color .3s;}
-.ft-cv a:hover{color:var(--red);}
-.ft-bot{border-top:1px solid rgba(255,255,255,.05);padding:20px 0;display:flex;justify-content:space-between;align-items:center;}
-.ft-meta{display:flex;align-items:center;gap:12px;}
-.ft-copy{font-size:11px;color:rgba(255,255,255,.2);}
-.ft-cred{font-size:11px;color:rgba(255,255,255,.2);display:flex;align-items:center;}
-.ft-cred a{text-decoration:none;}.ft-agency{display:inline-flex;flex-direction:column;align-items:flex-end;gap:8px;line-height:0;padding:8px 0;text-align:right;text-decoration:none}.ft-agency-kicker{font-family:var(--fb);font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(240,240,240,.45);line-height:1.2}.ft-agency-logo{display:block;line-height:0}.ft-agency-logo img{height:clamp(48px,11vw,76px);width:auto;max-width:min(100%,460px);object-fit:contain;object-position:right center;display:block;mix-blend-mode:screen;opacity:.9;transition:opacity .3s ease,transform .3s ease}.ft-agency:hover .ft-agency-kicker{color:rgba(240,240,240,.65)}.ft-agency:hover .ft-agency-logo img{opacity:1;transform:translateY(-2px)}
-@media(max-width:768px){
-nav{height:56px;padding:0 20px;}
-.nav-links,.nav-btn{display:none;}
-.hamburger{display:flex;margin-left:auto;}
-.hero-content{padding:80px 20px 200px;text-align:center;}
-.hero-body{font-size:14px;line-height:1.7;}
-.hero-acts{flex-direction:column;width:100%;max-width:400px;margin-left:auto;margin-right:auto;gap:12px;}
-.hero-acts .bp,.hero-acts .bo{width:100%;box-sizing:border-box;font-size:15px;}
-.hero-stats{grid-template-columns:repeat(3,1fr);}
-.hst{padding:14px 10px;}
-.hsn{font-size:clamp(22px,6vw,32px);}
-.sec,.em-sec{padding:60px 20px;}
-.svc-hdr{padding:60px 20px 36px;}
-.svc-offer-inner{padding:0 20px;}
-.svc-offer-sec{padding:60px 0;}
-.svc-offer-title{font-size:clamp(36px,8vw,52px);}
-.svc-offer-grid{grid-template-columns:repeat(2,1fr);gap:16px;}
-.svc-offer-card{padding:24px;}
-.svc-layout{grid-template-columns:1fr;gap:0;}
-.svc-tabs{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:0 0 12px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;}
-.svc-tabs::-webkit-scrollbar{height:4px;}
-.svc-tab{flex:0 0 auto;min-width:148px;scroll-snap-align:start;border-bottom:1px solid rgba(255,255,255,.04);}
-.svc-panels{min-height:0;overflow:visible;position:relative;}
-.svc-panel{position:relative;inset:auto;display:none;opacity:0;pointer-events:none;transition:opacity .35s ease;}
-.svc-panel.act{display:block;opacity:1;pointer-events:all;}
-.sp-img{position:relative;inset:auto;height:220px;}
-.sp-img img{height:220px;width:100%;object-fit:cover;}
-.sp-body{position:relative;inset:auto;padding:24px;}
-.sp-title{font-size:clamp(28px,8vw,42px);}
-.abt-grid{grid-template-columns:1fr;}
-.abt-img{height:260px;order:-1;}
-.abt-img::after{background:linear-gradient(to bottom,transparent,var(--black));}
-.abt-cnt{padding:32px 20px;}
-.ranked{width:100%;box-sizing:border-box;justify-content:center;}
-.proc-layout{grid-template-columns:1fr;gap:40px;}
-.proc-left{position:static;}
-.proc-img{display:none;}
-.proc-sec .ps,.proc-sec .ps.on{opacity:1;transform:translateX(0);border-left-color:rgba(200,17,26,.2);}
-.proc-sec .ps .ps-num,.proc-sec .ps.on .ps-num{color:rgba(200,17,26,.12);}
-.proc-sec .ps .ps-ic,.proc-sec .ps.on .ps-ic{background:rgba(200,17,26,.12);}
-.proc-sec .ps .ps-ic svg,.proc-sec .ps.on .ps-ic svg{stroke:var(--red);}
-.ps{padding:20px 0 20px 16px;}
-.promo{grid-template-columns:1fr;justify-items:center;text-align:center;padding:40px 20px;gap:20px;}
-.promo-price{font-size:88px;}
-.promo .bds{width:100%;max-width:360px;}
-.mosaic{grid-template-columns:repeat(2,1fr);grid-template-rows:auto;gap:3px;}
-.mc,.mc.tall{height:200px;grid-row:auto;}
-.mosaic{padding:0 20px;box-sizing:border-box;}
-.abt{padding:60px 20px;}
-.gr-sec{padding:60px 0 48px;}
-.gr-head{padding:0 20px;}
-.gr-head-row{flex-direction:column;align-items:center;gap:10px;}
-.gr-sub{margin-top:4px;}
-.grev-card{min-width:260px;width:260px;max-width:min(260px,100%);}
-.gr-track--left,.gr-track--right{animation-duration:45s;}
-.gr-row{margin:0 calc(-1 * 20px);padding:0 20px;}
-.gr-cta{padding:0 20px;}
-.seo-grid{grid-template-columns:repeat(2,1fr);gap:14px;}
-.seo-sec .sec{padding:60px 20px;}
-.em-card{padding:32px 20px;}
-.em-form{flex-direction:column;border-radius:8px;}
-.em-in,.em-sub{width:100%;}
-.ct-grid{grid-template-columns:1fr;gap:28px;}
-.map-box{height:240px;}
-footer{padding:48px 20px 0;}
-.ft-top{grid-template-columns:1fr;gap:32px;text-align:center;}
-.ft-socs{justify-content:center;}
-.ft-bot{flex-direction:column;align-items:center;gap:16px;text-align:center;padding:20px 0;}
-.ft-meta{flex-direction:column;align-items:center;gap:12px;}
-.ft-bot .ft-agency{align-items:center;text-align:center;align-self:center;}
-.ft-bot .ft-agency-logo img{object-position:center;}
-.fcta-t{font-size:clamp(40px,10vw,72px);}
-.sb{font-size:14px;}
-.bp,.bo,.bds,.nav-btn,.em-sub,.cta-call,.gr-btn{font-size:15px;}
-}
-@media(max-width:480px){
-.hero-stats{grid-template-columns:1fr;}
-.svc-offer-grid{grid-template-columns:1fr;}
-.mosaic{grid-template-columns:1fr;}
-.seo-grid{grid-template-columns:1fr;}
-}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;}
+:root{--purple:#7C3AED;--blue:#38BDF8;--green:#4ADE80;--dark:#09090F;--surface:#F8F7FF;--border:#E2E0F0;--text:#1a1a2e;--muted:#6B7280;}
+body{font-family:'DM Sans',sans-serif;background:#eef0f8;color:var(--text);font-size:13px;line-height:1.5;}
+#printNav{position:sticky;top:0;z-index:10000;background:rgba(9,9,15,.96);backdrop-filter:blur(12px);padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:2px solid var(--purple);}
+#printNav button{font-family:'Syne',sans-serif;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;border:none;border-radius:999px;padding:8px 14px;cursor:pointer;}
+#printNav .btn-pdf{background:linear-gradient(135deg,var(--purple),#0EA5E9);color:#fff;}
+#printNav .btn-print{background:#fff;color:var(--dark);border:1px solid var(--border);}
+#printNav a.jump{color:#c4b5fd;text-decoration:none;padding:6px 8px;font-size:11px;font-weight:700;}
+#printNav span{color:#888;font-size:10px;}
+#plan{max-width:920px;margin:0 auto;padding:16px;}
+.page{position:relative;max-width:900px;margin:0 auto 20px;background:#fff;padding:40px 44px 48px;border-radius:12px;box-shadow:0 12px 40px rgba(9,9,15,.08);page-break-after:always;}
+.page.watermark::before{content:"LUME VENDING";position:absolute;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);font-family:'Syne',sans-serif;font-size:72px;font-weight:800;color:#94a3b8;opacity:.025;pointer-events:none;z-index:0;}
+.content{position:relative;z-index:2;}
+.eyebrow{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--purple);margin-bottom:6px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--dark);}
+.sec-sub{font-size:13px;font-weight:300;color:var(--muted);margin-top:6px;}
+.sec-head{margin-bottom:18px;}
+.revenue-h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--dark);margin:18px 0 8px;}
+.grad-line{height:3px;width:120px;background:linear-gradient(90deg,var(--purple),var(--blue),var(--green));border-radius:99px;margin-top:12px;}
+.table-wrap{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:12px 0;}
+table{width:100%;border-collapse:collapse;font-size:10.5px;}
+th{background:#09090F;color:#fff;padding:8px 10px;font-size:9px;text-transform:uppercase;letter-spacing:.5px;}
+td{padding:8px 10px;border-bottom:1px solid #f0eef8;}
+tr:nth-child(even) td{background:#FAFAFE;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;border-left:4px solid var(--purple);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.chart-box{border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;min-height:200px;}
+.cover{position:relative;background:var(--dark)!important;color:#f8fafc;padding:36px 44px;min-height:11in;overflow:hidden;}
+.cover .orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;}
+.cover .orb1{width:640px;height:640px;background:radial-gradient(circle,rgba(168,85,247,.5),transparent 70%);top:-200px;left:-180px;}
+.cover .orb2{width:560px;height:560px;background:radial-gradient(circle,rgba(56,189,248,.4),transparent 70%);bottom:-160px;right:-140px;}
+.cover .orb3{width:280px;height:280px;background:radial-gradient(circle,rgba(74,222,128,.25),transparent 70%);top:38%;right:12%;}
+.cover .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px;}
+.cover-top,.cover-bot{position:absolute;left:0;right:0;height:3px;}
+.cover-top{top:0;background:linear-gradient(90deg,#A855F7,#38BDF8,#4ADE80);}
+.cover-bot{bottom:0;background:linear-gradient(90deg,#4ADE80,#38BDF8,#A855F7);}
+.logo-grad{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,8vw,56px);text-align:center;background:linear-gradient(90deg,#A855F7,#38BDF8,#4ADE80);-webkit-background-clip:text;background-clip:text;color:transparent;margin:20px 0;}
+.cover h1.main{font-family:'Syne',sans-serif;font-weight:800;color:#fff;font-size:clamp(32px,6vw,46px);text-align:center;}
+.cover .sub{color:rgba(255,255,255,.45);text-align:center;font-size:14px;max-width:560px;margin:0 auto 24px;}
+.cover .partners{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:24px 0;}
+.cover .partner{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 22px;text-align:center;}
+.cover .partner .n{font-family:'Syne',sans-serif;font-weight:700;color:#fff;}
+.cover .partner .r{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:4px;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px;}
+.stats .cell{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:14px;text-align:center;}
+.stats .num{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;color:#fff;}
+.stats .lbl{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-top:4px;}
+.venue-database td{font-size:10px;}
+.venue-city-header td{background:#09090F!important;color:#fff!important;font-family:'Syne',sans-serif;font-weight:700;font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+.guests-col{text-align:right;color:#16A34A;font-weight:700;}
+.notes-col{color:#9CA3AF;font-style:italic;font-size:10px;}
+.tier-1,.tier-2,.tier-3{font-size:8px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap;}
+.tier-1{background:#EDE9FE;color:#7C3AED;}
+.tier-2{background:#E0F2FE;color:#0369A1;}
+.tier-3{background:#F0FDF4;color:#15803D;}
+.summary-strip{margin-top:12px;background:#09090F;color:#fff;padding:12px;border-radius:10px;font-size:11px;border-top:2px solid transparent;border-image:linear-gradient(90deg,#A855F7,#38BDF8) 1;}
+.contract-page{background:#fafafa;font-family:Georgia,'Times New Roman',serif;font-size:11px;padding:36px!important;}
+.contract-head{display:flex;justify-content:space-between;border-bottom:3px double #333;padding-bottom:14px;margin-bottom:18px;}
+.contract-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;background:linear-gradient(90deg,#7C3AED,#0EA5E9);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.contract h2{text-align:center;font-size:14px;letter-spacing:2px;margin:16px 0;}
+.contract .clause{margin:10px 0;padding:12px;background:#f3f4f6;border-radius:6px;border-left:3px solid var(--purple);}
+.contract .sig{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px;font-size:11px;}
+.formula-box{background:#f5f3ff;border-left:4px solid var(--purple);padding:12px;margin:12px 0;font-family:ui-monospace,monospace;font-size:11px;}
+.logo-showcase{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.logo-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;}
+.logo-card .demo-area{border-radius:8px;padding:16px;margin:8px 0;min-height:90px;display:flex;align-items:center;justify-content:center;}
+.cards-row{display:flex;flex-wrap:wrap;gap:20px;justify-content:flex-start;}
+.biz-card{width:3.5in;height:2in;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);position:relative;margin-bottom:8px;}
+.biz-card .label{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:4px;}
+@media print{@page{size:Letter portrait;margin:0.4in;}#printNav{display:none!important;}body{background:#fff;}.page{box-shadow:none;border-radius:0;}}
 </style>
 </head>
 <body>
-
-<nav id="nav">
-  <div class="nav-logo" onclick="scrollTo(0,0)">METRO <em>AUTO</em></div>
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#reviews">Reviews</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="booking.html" class="nav-btn">BOOK NOW</a>
-  <div class="hamburger" onclick="document.getElementById('mob').classList.add('open')"><span></span><span></span><span></span></div>
+<nav id="printNav" class="no-print">
+  <button type="button" class="btn-pdf" id="btnPdf" disabled>Loading charts…</button>
+  <button type="button" class="btn-print" id="btnPrintSection">Print This Section</button>
+  <span>Jump:</span>
+  <a class="jump" href="#sec-cover">Cover</a>
+  <a class="jump" href="#sec-summary">Summary</a>
+  <a class="jump" href="#sec-machine">Machine</a>
+  <a class="jump" href="#sec-products">Products</a>
+  <a class="jump" href="#sec-revenue">Revenue</a>
+  <a class="jump" href="#sec-5year">5-Year</a>
+  <a class="jump" href="#sec-venues-a">Venues A</a>
+  <a class="jump" href="#sec-venues-b">Venues B</a>
+  <a class="jump" href="#sec-venues-c">Venues C</a>
+  <a class="jump" href="#sec-agreement">Agreement</a>
+  <a class="jump" href="#sec-contract">Contract</a>
+  <a class="jump" href="#sec-logos">Logos</a>
+  <a class="jump" href="#sec-cards">Cards</a>
+  <a class="jump" href="#sec-website">Website</a>
 </nav>
-<div class="mob-menu" id="mob">
-  <div class="mob-close" onclick="document.getElementById('mob').classList.remove('open')">✕</div>
-  <a href="#services" onclick="document.getElementById('mob').classList.remove('open')">Services</a>
-  <a href="#process" onclick="document.getElementById('mob').classList.remove('open')">Process</a>
-  <a href="#reviews" onclick="document.getElementById('mob').classList.remove('open')">Reviews</a>
-  <a href="#contact" onclick="document.getElementById('mob').classList.remove('open')">Contact</a>
-  <a href="booking.html" onclick="document.getElementById('mob').classList.remove('open')">Book Now</a>
-  <a href="tel:5868558338" style="color:var(--red)">(586) 855-8338</a>
-</div>
-
-<section class="hero">
-  <div class="hero-bg">
-    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1920&q=80" alt=""/>
-  </div>
-  <div class="hero-content">
-    <div class="hero-ey"><div class="hero-ey-bar"></div><div class="hero-ey-txt">★ Ranked #1 Mechanic in Eastpointe · Jan 2026</div></div>
-    <h1 class="hh"><span class="l1">YOUR CAR.</span><span class="l2">FIXED</span><span class="l3">RIGHT.</span></h1>
-    <p class="hero-body">Honest mechanics. Fair prices. Zero surprises.<br>Metro Detroit's most trusted shop on Gratiot Ave.</p>
-    <div class="hero-acts">
-      <a href="booking.html" class="bp">BOOK APPOINTMENT</a>
-      <a href="tel:5868558338" class="bo">CALL (586) 855-8338</a>
+<div id="plan">
+<section class="page cover" id="sec-cover">
+  <div class="cover-top"></div><div class="cover-bot"></div>
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <div class="grid-bg"></div>
+  <div class="content" style="position:relative;z-index:2;">
+    <div class="logo-grad">LUME</div>
+    <h1 class="main">Business Growth Plan</h1>
+    <p class="sub">LUME Vending LLC · Automated age-verified retail · Detroit, Michigan · Founded April 2026</p>
+    <div class="partners">
+      <div class="partner"><div class="n">Adam Shamsedin</div><div class="r">Co-Founder · 50%</div></div>
+      <div class="partner"><div class="n">Ibrahem Alrabady</div><div class="r">Co-Founder · 50%</div></div>
     </div>
-    <div class="hero-tel">
-      <div class="hti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
-      <div><div class="htl">Mon–Sat 8AM–6PM · Sun 9AM–2PM</div><div class="htn">(586) 855-8338</div></div>
+    <div class="stats">
+      <div class="cell"><div class="num">$3,450</div><div class="lbl">Slim Wall (primary)</div></div>
+      <div class="cell"><div class="num">$25</div><div class="lbl">Top SKU price (plan)</div></div>
+      <div class="cell"><div class="num">42</div><div class="lbl">Year 5 machine goal</div></div>
+      <div class="cell"><div class="num">$2.84M</div><div class="lbl">5-yr partner (best)</div></div>
     </div>
-  </div>
-  <div class="hero-stats">
-    <div class="hst"><div class="hsn">5.0★</div><div class="hsl">Google Rating</div></div>
-    <div class="hst"><div class="hsn">1,000+</div><div class="hsl">Cars Repaired</div></div>
-    <div class="hst"><div class="hsn">Same Day</div><div class="hsl">Most Repairs</div></div>
+    <p style="text-align:center;margin-top:28px;font-size:11px;color:rgba(255,255,255,.35);">Confidential · April 2026</p>
   </div>
 </section>
-
-<div class="brands-section">
-  <div class="brands-label">Trusted Parts &amp; Brands We Use</div>
-  <div class="brands-slider-wrap">
-    <div class="brands-track" id="brandsTrack">
-      <div class="brand-item"><span class="brand-logo goodyear">GOODYEAR</span></div>
-      <div class="brand-item"><span class="brand-logo michelin">MICHELIN</span></div>
-      <div class="brand-item"><span class="brand-logo valvoline">VALVOLINE</span></div>
-      <div class="brand-item"><span class="brand-logo mobil">Mobil 1</span></div>
-      <div class="brand-item"><span class="brand-logo bosch">BOSCH</span></div>
-      <div class="brand-item"><span class="brand-logo monroe">MONROE</span></div>
-      <div class="brand-item"><span class="brand-logo acdelco">ACDelco</span></div>
-      <div class="brand-item"><span class="brand-logo castrol">CASTROL</span></div>
-      <div class="brand-item"><span class="brand-logo ngk">NGK</span></div>
-      <div class="brand-item"><span class="brand-logo brembo">Brembo</span></div>
-      <div class="brand-item"><span class="brand-logo bilstein">BILSTEIN</span></div>
-      <div class="brand-item"><span class="brand-logo pennzoil">PENNZOIL</span></div>
-      <div class="brand-item"><span class="brand-logo goodyear">GOODYEAR</span></div>
-      <div class="brand-item"><span class="brand-logo michelin">MICHELIN</span></div>
-      <div class="brand-item"><span class="brand-logo valvoline">VALVOLINE</span></div>
-      <div class="brand-item"><span class="brand-logo mobil">Mobil 1</span></div>
-      <div class="brand-item"><span class="brand-logo bosch">BOSCH</span></div>
-      <div class="brand-item"><span class="brand-logo monroe">MONROE</span></div>
-      <div class="brand-item"><span class="brand-logo acdelco">ACDelco</span></div>
-      <div class="brand-item"><span class="brand-logo castrol">CASTROL</span></div>
-      <div class="brand-item"><span class="brand-logo ngk">NGK</span></div>
-      <div class="brand-item"><span class="brand-logo brembo">Brembo</span></div>
-      <div class="brand-item"><span class="brand-logo bilstein">BILSTEIN</span></div>
-      <div class="brand-item"><span class="brand-logo pennzoil">PENNZOIL</span></div>
+<section class="page watermark" id="sec-summary">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Company Overview</div>
+      <h2 class="sec-title">Executive Summary</h2>
+      <p class="sec-sub">LUME Vending LLC deploys VapeTM age-verified vending machines in high-traffic hospitality venues across Michigan, with expansion into Ohio (Years 2–3) and Florida (Year 3).</p>
+      <div class="grad-line"></div>
     </div>
-  </div>
-</div>
-
-<section class="svc-sec" id="services">
-  <div class="svc-hdr reveal">
-    <div class="stag">What We Do</div>
-    <h2 class="sh">Complete Auto Repair</h2>
-    <p class="sb">Click any service to see details, pricing, and book an appointment.</p>
-  </div>
-  <div class="svc-layout">
-    <div class="svc-tabs">
-      <div class="svc-tab act" onclick="showSvc(0)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg></div><div class="svc-tab-nm">Brakes</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
-      <div class="svc-tab" onclick="showSvc(1)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div><div class="svc-tab-nm">Oil Change</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
-      <div class="svc-tab" onclick="showSvc(2)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div class="svc-tab-nm">Diagnostics</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
-      <div class="svc-tab" onclick="showSvc(3)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="4"/><circle cx="17" cy="17" r="4"/><path d="M3 17V9l4-6h10l4 6v8"/></svg></div><div class="svc-tab-nm">Tires</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
-      <div class="svc-tab" onclick="showSvc(4)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><div class="svc-tab-nm">Transmission</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
-      <div class="svc-tab" onclick="showSvc(5)"><div class="svc-tab-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2z"/><path d="M12 6v6l4 2"/></svg></div><div class="svc-tab-nm">A/C & Heating</div><div class="svc-tab-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div></div>
-    </div>
-    <div class="svc-panels" id="svcPanels">
-      <div class="svc-panel act"><div class="sp-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80" alt="Brakes"/></div><div class="sp-body"><div class="sp-tag">Safety First</div><div class="sp-title">Brake Service</div><div class="sp-desc">Complete brake inspection, pad replacement, rotor resurfacing, and caliper service. We use Bosch and Brembo parts. Free inspection on every visit.</div><div class="sp-price">Free Inspection · Pads from $89</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
-      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1771340742493-52fbd5476ccb?w=1200&q=80" alt="Fresh motor oil being poured into a car engine during an oil change"/></div><div class="sp-body"><div class="sp-tag">Most Popular</div><div class="sp-title">Oil Change</div><div class="sp-desc">Quick oil changes from $55 for full synthetic. 5 quarts + filter included. Valvoline and Mobil 1 only. In and out in 30 minutes — no appointment needed.</div><div class="sp-price">From $55 Full Synthetic</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
-      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=1200&q=80" alt="Engine"/></div><div class="sp-body"><div class="sp-tag">Diagnostics</div><div class="sp-title">Engine Diagnostics</div><div class="sp-desc">Check engine light? Full system scan, root cause diagnosis, and plain-language explanation before any work starts. No guesswork, no surprises.</div><div class="sp-price">Full Scan from $49</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
-      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1683295713523-5fc85f5205f3?w=1200&q=80" alt="Mechanic with gloves using a wrench during tire service on a vehicle wheel"/></div><div class="sp-body"><div class="sp-tag">In Stock Now</div><div class="sp-title">Tire Service</div><div class="sp-desc">Large inventory of new and used tires in all sizes. Michelin, Goodyear, and more at competitive prices. Same-day installation available.</div><div class="sp-price">New Tires from $89 Each</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
-      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1711199694531-e982a79ea381?w=1200&q=80" alt="Cutaway automotive transmission showing internal gears and mechanical components"/></div><div class="sp-body"><div class="sp-tag">Drivetrain</div><div class="sp-title">Transmission</div><div class="sp-desc">Automatic and manual transmission service, fluid flushes, filter replacements, and full rebuilds. We handle what other shops turn away.</div><div class="sp-price">Fluid Flush from $149</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
-      <div class="svc-panel"><div class="sp-img"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1200&q=80" alt="AC"/></div><div class="sp-body"><div class="sp-tag">Climate Control</div><div class="sp-title">A/C & Heating</div><div class="sp-desc">Michigan summers and winters are brutal. We recharge, repair, and replace A/C and heating systems to keep you comfortable year round.</div><div class="sp-price">A/C Recharge from $79</div><a href="booking.html" class="bp" style="width:fit-content;">Book This Service →</a></div></div>
+    <div class="grid2">
+      <div class="card">
+        <strong>LUME Vending LLC</strong><br><br>
+        <strong>Members:</strong> Adam Shamsedin (50%) · Ibrahem Alrabady (50%)<br>
+        <strong>Founded:</strong> April 2026<br>
+        <strong>LLC filed &amp; finalized:</strong> April 28, 2026<br>
+        <strong>Operating agreement:</strong> Signed April 28, 2026<br>
+        <strong>Next priority:</strong> Commercial business address (actively searching)<br>
+        <strong>Website:</strong> lumevending.com (in development)<br>
+        <strong>Live preview:</strong> boisterous-medovik-075afb.netlify.app
+      </div>
+      <div class="card">
+        <strong>Technology</strong><br><br>
+        VapeTM Slim Wall machines · touchscreen · integrated ID scanner (barcode on back of government ID) before payment · VapeTM mobile app for inventory and sales · 1-year warranty.<br><br>
+        <strong>Compliance:</strong> Michigan tobacco retail licensing maintained by Operator; venues carry zero sales compliance liability per placement agreement.
+      </div>
     </div>
   </div>
 </section>
-<section class="svc-offer-sec" id="offer"><div class="svc-offer-inner"><div class="svc-offer-head reveal"><p class="svc-offer-tag">What We Offer</p><h2 class="svc-offer-title">Our Services</h2><p class="svc-offer-sub">Eight essential services — honest pricing, same-day turnaround, and techs who explain everything in plain English.</p></div><div class="svc-offer-grid"><a class="svc-offer-card reveal" href="booking.html?svc=oil"><span class="svc-offer-ic" aria-hidden="true"><span class="svc-offer-ic-inner"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></span></span><span class="svc-offer-name">Oil Change</span><span class="svc-offer-desc">Full synthetic, 5 quarts + filter</span><span class="svc-offer-price">From $55</span><span class="svc-offer-cta">Book Now →</span></a><a class="svc-offer-card reveal" href="booking.html?svc=brakes"><span class="svc-offer-ic" aria-hidden="true"><span class="svc-offer-ic-inner"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5"/></svg></span></span><span class="svc-offer-name">Brake Service</span><span class="svc-offer-desc">Pads, rotors &amp; caliper service</span><span class="svc-offer-price">Free Inspection</span><span class="svc-offer-cta">Book Now →</span></a><a class="svc-offer-card reveal" href="booking.html?svc=diag"><span class="svc-offer-ic" aria-hidden="true"><span class="svc-offer-ic-inner"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span></span><span class="svc-offer-name">Engine Diagnostics</span><span class="svc-offer-desc">Full system scan, same day</span><span class="svc-offer-price">From $49</span><span class="svc-offer-cta">Book Now →</span></a><a class="svc-offer-card reveal" href="booking.html?svc=tires"><span class="svc-offer-ic" aria-hidden="true"><span class="svc-offer-ic-inner"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg></span></span><span class="svc-offer-name">Tires</span><span class="svc-offer-desc">New &amp; used, all sizes in stock</span><span class="svc-offer-price">From $89</span><span class="svc-offer-cta">Book Now →</span></a><a class="svc-offer-card reveal" href="booking.html?svc=trans"><span class="svc-offer-ic" aria-hidden="true"><span class="svc-offer-ic-inner"><svg viewBox="0 0 24 24"><path d="M12 4L4 8l8 4 8-4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></span></span><span class="svc-offer-name">Transmission</span><span class="svc-offer-desc">Flush, rebuild, all types</span><span class="svc-offer-price">From $149</span><span class="svc-offer-cta">Book Now →</span></a><a class="svc-offer-card reveal" href="booking.html?svc=ac"><span class="svc-offer-ic" aria-hidden="true"><span class="svc-offer-ic-inner"><svg viewBox="0 0 24 24"><path d="M8 3v10a4 4 0 108 0V3"/><path d="M9 3h2M9 7h2M9 11h2"/><path d="M17 8l4-2M17 12l4 2M17 16l4 2"/></svg></span></span><span class="svc-offer-name">A/C &amp; Heating</span><span class="svc-offer-desc">Recharge, repair, full service</span><span class="svc-offer-price">From $79</span><span class="svc-offer-cta">Book Now →</span></a><a class="svc-offer-card reveal" href="booking.html?svc=suspension"><span class="svc-offer-ic" aria-hidden="true"><span class="svc-offer-ic-inner"><svg viewBox="0 0 24 24"><path d="M4 16h2l1.5-3h9L18 16h2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/><path d="M3 19h18"/></svg></span></span><span class="svc-offer-name">Suspension</span><span class="svc-offer-desc">Full inspection &amp; repair</span><span class="svc-offer-price">Free Check</span><span class="svc-offer-cta">Book Now →</span></a><a class="svc-offer-card reveal" href="booking.html?svc=electrical"><span class="svc-offer-ic" aria-hidden="true"><span class="svc-offer-ic-inner"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg></span></span><span class="svc-offer-name">Electrical</span><span class="svc-offer-desc">Diagnostics &amp; repair</span><span class="svc-offer-price">From $59</span><span class="svc-offer-cta">Book Now →</span></a></div></div></section>
-<section class="abt" id="about"><div class="abt-grid"><div class="abt-img rl"><img src="https://images.unsplash.com/photo-1711386689622-1cda23e10217?w=1200&q=80" alt="Mechanic working on a vehicle with the hood open in a professional repair shop"/></div><div class="abt-cnt rr"><div class="stag">About Metro Auto</div><h2 class="sh" style="margin-bottom:14px;">Eastpointe's Most<br>Trusted Mechanic</h2><p style="font-size:14px;color:var(--muted);line-height:1.8;">We're not a chain. We're your neighbors — local Eastpointe mechanics who treat every car like our own and every customer like family. No runaround, no upsells, just honest work at a fair price.</p><div class="abt-pts"><div class="abt-pt">Upfront estimates before any work begins</div><div class="abt-pt">We explain everything in plain language</div><div class="abt-pt">Fair pricing that beats the dealerships</div><div class="abt-pt">Most repairs completed same or next day</div><div class="abt-pt">$55 full synthetic oil change special</div></div><a href="booking.html" class="bp" style="width:fit-content;">Book a Service</a><div class="ranked"><div class="ranked-n">#1</div><div class="ranked-t"><strong>Ranked Best Mechanic</strong>Eastpointe MI · BusinessRate January 2026</div></div></div></div></section>
-<section class="sec proc-sec" id="process"><div class="proc-layout"><div class="proc-left"><div class="stag">How It Works</div><h2 class="sh" style="font-size:clamp(52px,7vw,80px);">HOW<br>WE<br>WORK</h2><p class="proc-sub">Five steps. No BS. Just great service every time you come in.</p><div class="proc-img"><img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?w=700&q=80" alt="Mechanic"/></div></div><div class="psteps" id="psteps"><div class="ps"><div class="ps-num">01</div><div class="ps-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="ps-title">Call or Drop In</div><div class="ps-desc">Give us a call or bring your car by. We get you booked fast — usually same or next day. No appointment always necessary.</div></div></div><div class="ps"><div class="ps-num">02</div><div class="ps-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div><div class="ps-title">Free Inspection</div><div class="ps-desc">Our techs do a thorough inspection and tell you exactly what's going on. We diagnose everything before touching anything.</div></div></div><div class="ps"><div class="ps-num">03</div><div class="ps-ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div><div><div class="ps-title">Honest Quote</div><div class="ps-desc">Clear upfront estimate. Nothing starts until you say go. Zero pressure, zero surprises. We beat any written estimate.</div></div></div><div class="ps"><div class="ps-num">04</div><div class="ps-ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><div><div class="ps-title">We Fix It Right</div><div class="ps-desc">Certified technicians fix your vehicle using quality parts. We stand behind every single repair we make.</div></div></div><div class="ps"><div class="ps-num">05</div><div class="ps-ic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="ps-title">Back on the Road</div><div class="ps-desc">Most repairs done same day. We call when ready and walk you through exactly what we did. No mystery charges, ever.</div></div></div></div></div></section>
-<div class="promo reveal"><div><div class="promo-price">$55</div><div class="promo-title">Full Synthetic Oil Change</div><div class="promo-sub">5 Quarts + Oil Filter Included · All Makes & Models</div></div><div><a href="booking.html" class="bds">BOOK NOW →</a></div></div>
-<div class="mosaic"><div class="mc tall"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=80" alt=""/><div class="mc-ov"></div></div><div class="mc"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt=""/><div class="mc-ov"></div></div><div class="mc"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600&q=80" alt=""/><div class="mc-ov"></div></div><div class="mc"><img src="https://images.unsplash.com/photo-1711199694531-e982a79ea381?w=600&q=80" alt=""/><div class="mc-ov"></div></div><div class="mc"><img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=600&q=80" alt=""/><div class="mc-ov"></div></div></div>
-<section class="sec gr-sec" id="reviews"><div class="gr-head reveal"><div class="gr-head-row"><svg class="g-svg g-svg--lg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg><span class="gr-score">5.0</span><span class="gr-stars-head" aria-hidden="true">★★★★★</span><span class="gr-on">on Google</span></div><p class="gr-sub">27 Verified Reviews · Eastpointe MI</p></div><div class="gr-marquee-wrap reveal"><div class="gr-row"><div class="gr-track gr-track--left" id="grTrackTop"></div></div><div class="gr-row"><div class="gr-track gr-track--right" id="grTrackBottom"></div></div></div><div class="gr-cta reveal"><a class="gr-btn" href="https://g.co/kgs/FkJg1uV" target="_blank" rel="noopener noreferrer"><svg class="g-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>See All Reviews on Google<span class="gr-btn-arrow" aria-hidden="true">→</span></a></div></section>
-<section class="sec seo-sec"><div class="reveal"><div class="stag">Full Service Auto Repair</div><h2 class="sh">Complete Auto Repair<br>in Eastpointe, MI</h2><p class="seo-body">Metro Auto Service is Eastpointe's #1 rated mechanic shop at 24637 Gratiot Ave. We serve Metro Detroit drivers with honest, affordable repairs — oil changes from $55, brake service, engine diagnostics, new and used tires, transmission repair, and A/C service. Voted #1 by BusinessRate in January 2026. Call (586) 855-8338.</p></div><div class="seo-grid"><div class="seo-card reveal"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Brake Repair</h3><p>Complete brake inspection, pad replacement, and rotor resurfacing. Free inspection on every visit.</p></div><div class="seo-card reveal" style="transition-delay:.1s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div><h3>Oil Change Service</h3><p>Full synthetic oil changes from $55. 5 quarts + filter included. In and out in 30 minutes.</p></div><div class="seo-card reveal" style="transition-delay:.2s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Tires — New & Used</h3><p>Large inventory of all sizes. Michelin, Goodyear, and more. Same-day installation available.</p></div><div class="seo-card reveal" style="transition-delay:.3s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg></div><h3>Engine Diagnostics</h3><p>Full system scan, root cause diagnosis, plain-language explanation before any work starts.</p></div><div class="seo-card reveal" style="transition-delay:.4s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>Transmission Repair</h3><p>Fluid flushes and full rebuilds. Automatic and manual. We handle what others turn away.</p></div><div class="seo-card reveal" style="transition-delay:.5s"><div class="seo-card-ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20A10 10 0 0112 2z"/><path d="M12 6v6l4 2"/></svg></div><h3>A/C & Heating</h3><p>Recharge, repair, and replace A/C and heating systems. Michigan weather demands reliability.</p></div></div></section>
-<section class="em-sec"><div class="em-card reveal"><div class="stag" style="text-align:center;">Stay Connected</div><h3 class="sh" style="font-size:32px;margin-bottom:8px;">Join the Metro Family</h3><p class="sb" style="text-align:center;margin:0 auto 24px;font-size:13px;">Exclusive deals, service reminders, and maintenance tips.</p><div id="emWrap"><div class="em-form"><input type="email" class="em-in" id="emIn" placeholder="Your email address"/><button class="em-sub" onclick="doEmail()">SIGN UP</button></div></div><div class="em-ok" id="emOk"><h4>You're in!</h4><p>Thanks for joining. One more thing — we'd love your Google review.</p><a href="https://www.google.com/maps/search/?api=1&query=Metro+Auto+Service+Eastpointe+MI" target="_blank" class="bp" style="display:inline-block;">Leave a Google Review →</a></div></div></section>
-<section class="sec ct-sec" id="contact"><div class="ct-grid"><div class="rl"><div class="stag">Get In Touch</div><h2 class="sh" style="margin-bottom:8px;">Ready to Book?<br>Give Us a Call.</h2><div class="ct-rows"><div class="crow"><div class="crow-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="17" height="17"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="crow-lbl">Phone</div><div class="crow-val"><a href="tel:5868558338">(586) 855-8338</a></div></div></div><div class="crow"><div class="crow-ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="crow-lbl">Location</div><div class="crow-val"><a href="https://maps.google.com/?q=24637+Gratiot+Ave+Eastpointe+MI" target="_blank">24637 Gratiot Ave, Eastpointe, MI 48021</a></div></div></div><div class="crow"><div class="crow-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="crow-lbl">Hours</div><div class="crow-val"><table class="hrs"><tr><td>Mon–Fri</td><td>8:00 AM – 6:00 PM</td></tr><tr><td>Saturday</td><td>8:00 AM – 6:00 PM</td></tr><tr><td>Sunday</td><td>9:00 AM – 2:00 PM</td></tr></table></div></div></div></div></div><div class="rr"><div class="map-box"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2940!2d-82.9513!3d42.4667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s24637%20Gratiot%20Ave%2C%20Eastpointe%2C%20MI!5e0!3m2!1sen!2sus" allowfullscreen loading="lazy"></iframe></div><a href="tel:5868558338" class="cta-call">CALL NOW · (586) 855-8338</a></div></div></section>
-<div class="fcta"><div class="fcta-bg"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1920&q=80" alt=""/></div><div class="fcta-body reveal"><h2 class="fcta-t">DON'T WAIT.<br><span>CALL METRO TODAY.</span></h2><a href="tel:5868558338" class="bp" style="font-size:19px;padding:16px 44px;">(586) 855-8338</a></div></div>
-<footer><div class="ft-top"><div><div class="ft-logo">METRO <em>AUTO</em></div><p class="ft-tag">Eastpointe's #1 rated mechanic. Honest work, fair prices, same-day service at 24637 Gratiot Ave.</p><div class="ft-socs"><a href="https://instagram.com/metroautoservices" target="_blank" class="ft-soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="#" class="ft-soc"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a><a href="https://maps.google.com/?q=Metro+Auto+Eastpointe" target="_blank" class="ft-soc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></a></div></div><div><div class="ft-lbl">Navigation</div><ul class="ft-links"><li><a href="#">Home</a></li><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul></div><div><div class="ft-lbl">Services</div><ul class="ft-links"><li><a href="#services">Brakes</a></li><li><a href="#services">Oil Changes</a></li><li><a href="#services">Diagnostics</a></li><li><a href="#services">Tires</a></li><li><a href="#services">Transmission</a></li><li><a href="#services">A/C & Heating</a></li></ul></div><div><div class="ft-lbl">Contact</div><div class="ft-crows"><div class="ft-crow"><div class="ft-cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><div class="ft-cv"><a href="tel:5868558338">(586) 855-8338</a></div></div><div class="ft-crow"><div class="ft-cic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="ft-cv"><a href="https://maps.google.com/?q=24637+Gratiot+Eastpointe" target="_blank">24637 Gratiot Ave, Eastpointe MI</a></div></div><div class="ft-crow"><div class="ft-cic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="ft-cv">Mon–Sat 8AM–6PM · Sun 9AM–2PM</div></div></div></div></div><div class="ft-bot"><div class="ft-meta"><p class="ft-copy">© 2025 Metro Auto Service · All Rights Reserved</p><a href="#" style="background:var(--red);color:#fff;padding:8px 18px;border-radius:4px;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1.5px;cursor:pointer;border:none;transition:all .3s;" onmouseover="this.style.background='#a50e16'" onmouseout="this.style.background='var(--red)'" onclick="event.preventDefault();showPage('admin');">Admin Login</a></div><div class="ft-cred"><a class="ft-agency" href="https://frameworksstudio.net" target="_blank" rel="noopener noreferrer"><span class="ft-agency-kicker">Designed by</span><span class="ft-agency-logo"><img src="/assets/frameworks-studio-logo.png?v=7" alt="FrameWorks Studio" width="360" height="80" loading="lazy" decoding="async"/></span></a></div></div></footer>
+<section class="page watermark" id="sec-machine">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Equipment</div>
+      <h2 class="sec-title">Machine Specifications (VapeTM)</h2>
+      <p class="sec-sub">Two Slim Wall options — primary vape configuration plus nicotine-pouch-only variant.</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <strong>Machine A — Slim Wall (Primary)</strong><br>
+        Sleek wall-mounted vape vending · touchscreen · slim profile<br><br>
+        <strong>Price:</strong> $3,450<br>
+        <strong>Dimensions:</strong> W 23.8" × D 10.2" × H 40.6"<br>
+        <div style="margin-top:10px;height:90px;background:linear-gradient(145deg,#1e1b4b,#312e81);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:11px;">Reference: VapeTM Slim Wall product imagery</div>
+      </div>
+      <div class="card">
+        <strong>Machine B — Slim Wall Tin Lift</strong><br>
+        America's first nicotine pouch–focused Slim Wall<br><br>
+        <strong>Price:</strong> $3,500<br>
+        <strong>Dimensions:</strong> W 23.6" × D 10.2" × H 40.5"<br>
+        <div style="margin-top:10px;height:90px;background:linear-gradient(145deg,#1e293b,#0f172a);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:11px;">Reference: VapeTM Tin Lift product imagery</div>
+      </div>
+    </div>
+    <p style="margin:14px 0 8px;"><strong>Coil capacity (Slim &amp; Mega Wall — 360mm coils)</strong></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Coil</th><th>Slots per aisle</th></tr></thead>
+      <tbody>
+        <tr><td>22mm</td><td>16</td></tr>
+        <tr><td>35mm</td><td>10</td></tr>
+        <tr><td>45mm</td><td>8</td></tr>
+        <tr><td>50mm</td><td>7</td></tr>
+        <tr><td>55mm</td><td>6</td></tr>
+      </tbody>
+    </table></div>
+    <div class="formula-box">
+      Total startup cost per deployed machine ≈ <strong>$4,700</strong> (e.g. Machine A $3,450 + initial product inventory fill).<br>
+      Age verification: ID scanner reads barcode on driver license or government ID before payment. Integrated with VapeTM app for inventory + sales tracking.
+    </div>
+    <p style="margin-top:12px;"><strong>VapeTM onboarding</strong></p>
+    <ol style="margin-left:18px;line-height:1.7;">
+      <li>Order machine from VapeTM</li>
+      <li>Set up via VapeTM app at <strong>start.vapetm.com</strong></li>
+      <li>Install, stock, profit — track sales and inventory on mobile</li>
+    </ol>
+  </div>
+</section>
+<section class="page watermark" id="sec-products">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Unit Economics</div>
+      <h2 class="sec-title">Product Pricing &amp; Net Profit</h2>
+      <p class="sec-sub">Master formula: <strong>X = Sale Price × 0.91 − COGS</strong> (6% Michigan sales tax + 3% processing). LUME Net = X × (1 − venue share). Per partner = LUME Net ÷ 2.</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="formula-box">
+      STEP 1 — Gross net (X):&nbsp; X = Price × (1 − 0.06 − 0.03) − COGS = Price × 0.91 − COGS<br>
+      STEP 2 — After venue share:&nbsp; e.g. 10% venue → multiply X by 0.90 &nbsp;|&nbsp; 7.5% → 0.925 &nbsp;|&nbsp; 15% → 0.85 &nbsp;|&nbsp; 20% → 0.80<br>
+      STEP 3 — Per partner:&nbsp; ÷ 2
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>SKU / Row</th><th>Sell</th><th>Tax 6%</th><th>Proc 3%</th><th>COGS</th><th>X</th><th>LUME net @10%</th><th>/Partner</th></tr></thead>
+      <tbody>
+        <tr><td>Zyn rows 1–2</td><td>$10.00</td><td>$0.60</td><td>$0.30</td><td>$3.50</td><td>$5.60</td><td>$5.04</td><td>$2.52</td></tr>
+        <tr><td>Breeze Pro rows 3–6</td><td>$20.00</td><td>$1.20</td><td>$0.60</td><td>$7.00</td><td>$11.20</td><td>$10.08</td><td>$5.04</td></tr>
+        <tr><td>Breeze Prime rows 7–8</td><td>$25.00</td><td>$1.50</td><td>$0.75</td><td>$11.50</td><td>$11.25</td><td>$10.125→<strong>$10.13</strong></td><td>$5.06</td></tr>
+        <tr><td>Geek Bar rows 9–10</td><td>$25.00</td><td>$1.50</td><td>$0.75</td><td>$12.00</td><td>$10.75</td><td>$9.675→<strong>$9.68</strong></td><td>$4.84</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin:12px 0 6px;"><strong>Venue revenue share tiers (policy)</strong></p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Tier</th><th>Traffic</th><th>Venue share</th><th>LUME keeps</th></tr></thead>
+      <tbody>
+        <tr><td>Tier 1 — Standard</td><td>Moderate</td><td>7.5% – 10%</td><td>90% – 92.5% of X</td></tr>
+        <tr><td>Tier 2 — Mid</td><td>Elevated</td><td>10% – 15%</td><td>85% – 90% of X</td></tr>
+        <tr><td>Tier 3 — Premium</td><td>Highest turnover</td><td>15% – 20%</td><td>80% – 85% of X</td></tr>
+      </tbody>
+    </table></div>
+    <p class="sec-sub" style="margin-top:10px;">Rule: keep venue share under <strong>10.5%</strong> except for premium high-turn locations; never exceed <strong>20%</strong>.</p>
+    <div class="chart-box"><canvas id="chartProducts" height="200"></canvas></div>
+    <div class="chart-box"><canvas id="chartVenueShare" height="180"></canvas></div>
+  </div>
+</section>
+<section class="page watermark" id="sec-revenue">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Forecasts</div>
+      <h2 class="sec-title">Revenue Projections</h2>
+      <p class="sec-sub">Busy venue — one full machine cycle per week (model). Weekly LUME net components use 10% venue share on X.</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Line</th><th>Calc</th><th>Weekly LUME net</th></tr></thead>
+      <tbody>
+        <tr><td>Zyns</td><td>40 × $5.04</td><td>$201.60</td></tr>
+        <tr><td>Breeze Pro</td><td>64 × $10.08</td><td>$645.12</td></tr>
+        <tr><td>Breeze Prime</td><td>10 × $10.13</td><td>$101.30</td></tr>
+        <tr><td>Geek Bar</td><td>10 × $9.68</td><td>$96.80</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td><strong>$1,044.82</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin:12px 0;">Monthly (×4.33): <strong>$4,524.07</strong> LUME net · <strong>$2,262.04</strong> per partner (HIGH).</p>
+    <div class="grid2">
+      <div class="card"><strong>LOW</strong> (30% of busy): $1,357.22/mo LUME net · <strong>$678.61</strong>/partner</div>
+      <div class="card"><strong>MID</strong> (60% of busy): $2,714.44/mo LUME net · <strong>$1,357.22</strong>/partner</div>
+    </div>
+    <p style="margin:12px 0;"><strong>HIGH</strong>: $4,524.07/mo LUME net · $2,262.04/partner (per machine).</p>
+    <div class="chart-box"><canvas id="chartBreakeven" height="220"></canvas></div>
+    <div class="chart-box"><canvas id="chartOneTwo" height="220"></canvas></div>
+    <p class="sec-sub">Break-even chart: cumulative LUME net (MID venue, one machine) vs. $4,700 startup. One-machine vs. two-machine chart assumes same per-machine MID monthly net × months.</p>
+    <h3 class="revenue-h3">Year 1 — Monthly projection (MID scenario, 5 machines)</h3>
+    <p class="sec-sub">$1,221 per partner per machine per month (10% venue on MID base) · 5 machines = <strong>$6,105</strong> per partner per month · annual <strong>$73,260</strong> (matches 5-year MID Year 1).</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Month</th><th>Per partner (5 machines)</th><th>Cumulative (YTD)</th></tr></thead>
+      <tbody>
+        <tr><td>Jan</td><td>$6,105</td><td>$6,105</td></tr>
+        <tr><td>Feb</td><td>$6,105</td><td>$12,210</td></tr>
+        <tr><td>Mar</td><td>$6,105</td><td>$18,315</td></tr>
+        <tr><td>Apr</td><td>$6,105</td><td>$24,420</td></tr>
+        <tr><td>May</td><td>$6,105</td><td>$30,525</td></tr>
+        <tr><td>Jun</td><td>$6,105</td><td>$36,630</td></tr>
+        <tr><td>Jul</td><td>$6,105</td><td>$42,735</td></tr>
+        <tr><td>Aug</td><td>$6,105</td><td>$48,840</td></tr>
+        <tr><td>Sep</td><td>$6,105</td><td>$54,945</td></tr>
+        <tr><td>Oct</td><td>$6,105</td><td>$61,050</td></tr>
+        <tr><td>Nov</td><td>$6,105</td><td>$67,155</td></tr>
+        <tr><td>Dec</td><td>$6,105</td><td>$73,260</td></tr>
+      </tbody>
+    </table></div>
+    <div class="chart-box"><canvas id="chartYear1" height="200"></canvas></div>
+    <p class="sec-sub">Assumes five machines operating full month each month (no ramp delay).</p>
+  </div>
+</section>
+<section class="page watermark" id="sec-5year">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Scale</div>
+      <h2 class="sec-title">Five-Year Plan — Annual LUME Net (Per Partner)</h2>
+      <p class="sec-sub">Machines: Y1 5 · Y2 12 · Y3 22 (Florida entry) · Y4 32 (FL + OH) · Y5 42 multi-state. Figures below are <strong>per partner annual</strong> LUME net.</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Year</th><th>Machines</th><th>Worst</th><th>Mid</th><th>Best</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>5</td><td>$34,620</td><td>$73,260</td><td>$125,520</td></tr>
+        <tr><td>2</td><td>12</td><td>$83,088</td><td>$175,824</td><td>$301,248</td></tr>
+        <tr><td>3</td><td>22</td><td>$152,328</td><td>$322,344</td><td>$552,288</td></tr>
+        <tr><td>4</td><td>32</td><td>$221,568</td><td>$468,864</td><td>$803,328</td></tr>
+        <tr><td>5</td><td>42</td><td>$290,808</td><td>$615,384</td><td>$1,054,368</td></tr>
+      </tbody>
+    </table></div>
+    <div class="formula-box">
+      <strong>Worst:</strong> LOW $678.61/partner/mo × 0.85 (15% venue) = $577.32 → × machines × 12.<br>
+      <strong>Mid:</strong> $1,357.22 × 0.90 = $1,221.50 → × machines × 12.<br>
+      <strong>Best:</strong> $2,262.04 × 0.925 = $2,092.39 → × machines × 12.<br>
+      <strong>5-year totals / partner:</strong> Worst <strong>$782,412</strong> · Mid <strong>$1,655,676</strong> · Best <strong>$2,836,752</strong>
+    </div>
+    <div class="chart-box"><canvas id="chart5yLine" height="240"></canvas></div>
+    <div class="chart-box"><canvas id="chart5yBar" height="260"></canvas></div>
+    <div class="chart-box"><canvas id="chart5yArea" height="260"></canvas></div>
+    <p class="sec-sub"><strong>Expansion:</strong> Ohio Phase 2–3 · Florida Phase 3 (Year 3).</p>
+  </div>
+</section>
+<section class="page watermark" id="sec-venues-a">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Pipeline</div>
+      <h2 class="sec-title">Venue List — Detroit · Royal Oak · Plymouth · Birmingham</h2>
+      <p class="sec-sub">Named venues for outreach prioritization (56 locations).</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="table-wrap venue-database"><table>
+      <thead><tr><th>Venue</th><th>City/Area</th><th>Type</th><th>Guests/wk</th><th>Tier</th><th>Notes</th></tr></thead>
+      <tbody><tr class="venue-city-header"><td colspan="6">DETROIT</td></tr>
+<tr><td>Marble Bar</td><td>Eastern Market</td><td>Nightclub</td><td class="guests-col">800+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Electronic music venue</td></tr>
+<tr><td>TV Lounge</td><td>Midtown</td><td>Bar/Lounge</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Late night 21+</td></tr>
+<tr><td>The Apex Bar</td><td>Corktown</td><td>Cocktail Bar</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Upscale clientele</td></tr>
+<tr><td>Deluxx Fluxx</td><td>Downtown</td><td>Bar/Art Space</td><td class="guests-col">700+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Young crowd</td></tr>
+<tr><td>Temple Club</td><td>Downtown</td><td>Nightclub</td><td class="guests-col">1,200+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">High volume</td></tr>
+<tr><td>District 142</td><td>Downtown</td><td>Nightclub</td><td class="guests-col">900+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Premier nightclub</td></tr>
+<tr><td>Populux</td><td>Greektown</td><td>Nightclub</td><td class="guests-col">800+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Established brand</td></tr>
+<tr><td>Magic Stick</td><td>Midtown</td><td>Concert Venue</td><td class="guests-col">900+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Concerts</td></tr>
+<tr><td>The Majestic Theatre</td><td>Midtown</td><td>Entertainment</td><td class="guests-col">1,500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Multi-venue</td></tr>
+<tr><td>El Club</td><td>SW Detroit</td><td>Music Venue</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Indie crowd</td></tr>
+<tr><td>The Shelter</td><td>Downtown</td><td>Concert Venue</td><td class="guests-col">700+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Underground</td></tr>
+<tr><td>Cliff Bell's</td><td>Downtown</td><td>Jazz Bar</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Upscale lounge</td></tr>
+<tr><td>Flood's Bar & Grille</td><td>Midtown</td><td>Bar/Lounge</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Late night</td></tr>
+<tr><td>SkyBar Detroit</td><td>Downtown</td><td>Rooftop Bar</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Rooftop</td></tr>
+<tr><td>Apparatus Room</td><td>Downtown</td><td>Hotel Bar</td><td class="guests-col">400+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Foundation Hotel</td></tr>
+<tr><td>Wright & Co.</td><td>Downtown</td><td>Cocktail Bar</td><td class="guests-col">350+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Craft cocktails</td></tr>
+<tr><td>The Sugar House</td><td>Corktown</td><td>Craft Cocktail</td><td class="guests-col">300+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Craft bar</td></tr>
+<tr><td>PJ's Lager House</td><td>Corktown</td><td>Bar/Music</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Live music</td></tr>
+<tr><td>Checker Bar</td><td>Downtown</td><td>Sports Bar</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Sports nights</td></tr>
+<tr><td>The Whiskey Parlor</td><td>Midtown</td><td>Whiskey Bar</td><td class="guests-col">350+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Spirits</td></tr>
+<tr><td>Firefly Club</td><td>New Center</td><td>Nightclub</td><td class="guests-col">600+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Growing</td></tr>
+<tr><td>Found Sound</td><td>Eastern Market</td><td>Bar/Music</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Arts crowd</td></tr>
+<tr><td>Atwater Brewery Bar</td><td>Rivertown</td><td>Brewery Bar</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Tourism</td></tr>
+<tr><td>Detroit City FC Bar</td><td>Hamtramck</td><td>Sports Bar</td><td class="guests-col">600+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Soccer</td></tr>
+<tr><td>Nemo's Bar</td><td>Corktown</td><td>Sports Bar</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Game traffic</td></tr>
+<tr><td>Anthology</td><td>Midtown</td><td>Cocktail Bar</td><td class="guests-col">300+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Cocktails</td></tr>
+<tr><td>Motor City Wine</td><td>Corktown</td><td>Wine Bar</td><td class="guests-col">250+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Wine</td></tr>
+<tr><td>LoLo's Surf Bar</td><td>Midtown</td><td>Tiki Bar</td><td class="guests-col">350+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Late night</td></tr>
+<tr><td>Lager House</td><td>Corktown</td><td>Bar/Music</td><td class="guests-col">350+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Music</td></tr>
+<tr><td>Rooftop 177</td><td>Downtown</td><td>Rooftop Bar</td><td class="guests-col">400+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Hotel bar</td></tr>
+<tr class="venue-city-header"><td colspan="6">ROYAL OAK & FERNDALE</td></tr>
+<tr><td>Vinsetta Garage</td><td>Royal Oak</td><td>Bar/Restaurant</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">High visibility</td></tr>
+<tr><td>Fifth Avenue Billiards</td><td>Royal Oak</td><td>Bar</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Billiards</td></tr>
+<tr><td>Bastone Brewery</td><td>Royal Oak</td><td>Brewery Bar</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Craft beer</td></tr>
+<tr><td>Duggan's Irish Pub</td><td>Royal Oak</td><td>Irish Bar</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Irish pub</td></tr>
+<tr><td>Memphis Smoke</td><td>Royal Oak</td><td>Bar/Restaurant</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">BBQ</td></tr>
+<tr><td>Iron Beer Bar</td><td>Royal Oak</td><td>Craft Beer</td><td class="guests-col">350+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Beer</td></tr>
+<tr><td>Royal Oak Brewery</td><td>Royal Oak</td><td>Brewery</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Brewery</td></tr>
+<tr><td>The Intersection</td><td>Royal Oak</td><td>Music Venue</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Concerts</td></tr>
+<tr><td>One Eyed Betty's</td><td>Ferndale</td><td>Bar</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Ferndale</td></tr>
+<tr><td>Emory</td><td>Ferndale</td><td>Bar/Lounge</td><td class="guests-col">350+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Lounge</td></tr>
+<tr><td>The Loving Touch</td><td>Ferndale</td><td>Music/Bar</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Music</td></tr>
+<tr><td>Otus Supply</td><td>Ferndale</td><td>Bar/Music</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Volume</td></tr>
+<tr><td>PJ's On The Ave</td><td>Royal Oak</td><td>Bar</td><td class="guests-col">300+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Local</td></tr>
+<tr><td>Ronin</td><td>Royal Oak</td><td>Cocktail Bar</td><td class="guests-col">300+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Cocktails</td></tr>
+<tr><td>The Rusty Nail</td><td>Royal Oak</td><td>Bar</td><td class="guests-col">250+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Neighborhood</td></tr>
+<tr class="venue-city-header"><td colspan="6">PLYMOUTH & BIRMINGHAM</td></tr>
+<tr><td>Old Village Tavern</td><td>Plymouth</td><td>Bar</td><td class="guests-col">350+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Downtown</td></tr>
+<tr><td>Back Alley Bar</td><td>Plymouth</td><td>Bar</td><td class="guests-col">300+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Late night</td></tr>
+<tr><td>Kellogg Park Bar & Grill</td><td>Plymouth</td><td>Bar</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Park</td></tr>
+<tr><td>The Fieldhouse</td><td>Plymouth</td><td>Sports Bar</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Sports</td></tr>
+<tr><td>Beau's Grillhouse</td><td>Plymouth</td><td>Bar/Grill</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Grill</td></tr>
+<tr><td>Bar Louie</td><td>Plymouth</td><td>Bar</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">National brand</td></tr>
+<tr><td>220 Merrill</td><td>Birmingham</td><td>Upscale Bar</td><td class="guests-col">400+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Premium</td></tr>
+<tr><td>The Bird Bar</td><td>Birmingham</td><td>Cocktail</td><td class="guests-col">350+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Cocktails</td></tr>
+<tr><td>Birmingham Social</td><td>Birmingham</td><td>Bar/Lounge</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Social</td></tr>
+<tr><td>Whiskey Six</td><td>Birmingham</td><td>Whiskey Bar</td><td class="guests-col">300+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Whiskey</td></tr>
+<tr><td>The Blind Rabbit</td><td>Birmingham</td><td>Speakeasy</td><td class="guests-col">300+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Speakeasy</td></tr></tbody>
+    </table></div>
+    <div class="summary-strip">{N7A} venues listed · Tier-weighted priority scoring · Dense nightlife &amp; hospitality footprint</div>
+  </div>
+</section>
+<section class="page watermark" id="sec-venues-b">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Pipeline</div>
+      <h2 class="sec-title">Venue List — Ann Arbor · Lansing · Ohio</h2>
+      <p class="sec-sub">33 locations (109 cumulative with Sec 7A &amp; 7C).</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="table-wrap venue-database"><table>
+      <thead><tr><th>Venue</th><th>City/Area</th><th>Type</th><th>Guests/wk</th><th>Tier</th><th>Notes</th></tr></thead>
+      <tbody><tr class="venue-city-header"><td colspan="6">ANN ARBOR</td></tr>
+<tr><td>Rick's American Cafe</td><td>Ann Arbor</td><td>Nightclub</td><td class="guests-col">1,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">College bar</td></tr>
+<tr><td>Necto Nightclub</td><td>Ann Arbor</td><td>Nightclub</td><td class="guests-col">800+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Club nights</td></tr>
+<tr><td>Skeeps</td><td>Ann Arbor</td><td>Bar</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Volume</td></tr>
+<tr><td>Good Time Charley's</td><td>Ann Arbor</td><td>Bar</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Tradition</td></tr>
+<tr><td>The Arena</td><td>Ann Arbor</td><td>Sports Bar</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Game days</td></tr>
+<tr><td>Scorekeepers</td><td>Ann Arbor</td><td>Sports Bar</td><td class="guests-col">700+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Weekends</td></tr>
+<tr class="venue-city-header"><td colspan="6">EAST LANSING & LANSING</td></tr>
+<tr><td>Harper's Restaurant</td><td>E. Lansing</td><td>Bar/Music</td><td class="guests-col">700+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">MSU staple</td></tr>
+<tr><td>Dublin Square</td><td>Lansing</td><td>Irish Pub</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Downtown</td></tr>
+<tr><td>The Exchange</td><td>Lansing</td><td>Nightclub</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Nightlife</td></tr>
+<tr><td>Nuthouse Sports Grill</td><td>E. Lansing</td><td>Sports Bar</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Sports</td></tr>
+<tr><td>Mac's Bar</td><td>Lansing</td><td>Music Venue</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Live music</td></tr>
+<tr><td>Ichiban Nightclub</td><td>Lansing</td><td>Nightclub</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Urban</td></tr>
+<tr><td>Tin Can Bar</td><td>Old Town</td><td>Bar</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Old Town</td></tr>
+<tr><td>Crunchy's</td><td>E. Lansing</td><td>Bar</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">MSU</td></tr>
+<tr><td>Small Planet Bar</td><td>E. Lansing</td><td>Bar</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Campus</td></tr>
+<tr class="venue-city-header"><td colspan="6">OHIO — COLUMBUS</td></tr>
+<tr><td>Oddfellows Liquor Bar</td><td>Short North</td><td>Cocktail</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Cocktails</td></tr>
+<tr><td>The Basement</td><td>Columbus</td><td>Music/Bar</td><td class="guests-col">600+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Shows</td></tr>
+<tr><td>Club 185</td><td>Columbus</td><td>Nightclub</td><td class="guests-col">700+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Nightlife</td></tr>
+<tr><td>Rehab Tavern</td><td>Columbus</td><td>Sports Bar</td><td class="guests-col">600+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Sports</td></tr>
+<tr><td>The Strip</td><td>Columbus</td><td>Bar District</td><td class="guests-col">2,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">District</td></tr>
+<tr><td>Skullys</td><td>Columbus</td><td>Bar/Music</td><td class="guests-col">600+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Music</td></tr>
+<tr><td>Cafe Istanbul</td><td>Columbus</td><td>Lounge</td><td class="guests-col">300+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Lounge</td></tr>
+<tr><td>Frog Bear & Wild Boar</td><td>Columbus</td><td>Sports Bar</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Sports</td></tr>
+<tr><td>PromoWest Pavilion</td><td>Columbus</td><td>Concert Venue</td><td class="guests-col">1,500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Events</td></tr>
+<tr><td>The Garage</td><td>Columbus</td><td>Music Venue</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Indie</td></tr>
+<tr class="venue-city-header"><td colspan="6">OHIO — CLEVELAND</td></tr>
+<tr><td>Lava Lounge</td><td>Cleveland</td><td>Bar</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Warehouse Dist.</td></tr>
+<tr><td>The Velvet Dog</td><td>Cleveland</td><td>Nightclub</td><td class="guests-col">600+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Club</td></tr>
+<tr><td>Barley House</td><td>Cleveland</td><td>Bar</td><td class="guests-col">700+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Volume</td></tr>
+<tr><td>Punch Bowl Social</td><td>Cleveland</td><td>Bar/Entertainment</td><td class="guests-col">1,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Games</td></tr>
+<tr><td>Music Box Supper Club</td><td>Cleveland</td><td>Music/Dinner</td><td class="guests-col">500+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Shows</td></tr>
+<tr><td>Flannery's Pub</td><td>Cleveland</td><td>Irish Bar</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Irish</td></tr>
+<tr><td>Elevator Brewing</td><td>Cleveland</td><td>Brewery</td><td class="guests-col">400+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Beer</td></tr>
+<tr><td>Brewnuts</td><td>Cleveland</td><td>Bar</td><td class="guests-col">300+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Unique</td></tr></tbody>
+    </table></div>
+    <div class="summary-strip">Ohio rollout Phase 2–3 · Columbus &amp; Cleveland clusters</div>
+  </div>
+</section>
+<section class="page watermark" id="sec-venues-c">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Pipeline</div>
+      <h2 class="sec-title">Venue List — Florida (Phase 3)</h2>
+      <p class="sec-sub">20 Florida targets · Year 3 entry · 109 total named venues across all sections.</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="table-wrap venue-database"><table>
+      <thead><tr><th>Venue</th><th>City/Area</th><th>Type</th><th>Guests/wk</th><th>Tier</th><th>Notes</th></tr></thead>
+      <tbody><tr class="venue-city-header"><td colspan="6">FLORIDA — MIAMI</td></tr>
+<tr><td>LIV Miami</td><td>South Beach</td><td>Megaclub</td><td class="guests-col">3,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Flagship</td></tr>
+<tr><td>E11EVEN Miami</td><td>Downtown</td><td>24-hr Club</td><td class="guests-col">2,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">24/7</td></tr>
+<tr><td>Story Nightclub</td><td>South Beach</td><td>Nightclub</td><td class="guests-col">1,500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Club</td></tr>
+<tr><td>Club Space</td><td>Downtown</td><td>Club</td><td class="guests-col">2,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">After-hours</td></tr>
+<tr><td>Gramps</td><td>Wynwood</td><td>Bar</td><td class="guests-col">700+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Weekends</td></tr>
+<tr><td>Ball & Chain</td><td>Little Havana</td><td>Bar/Music</td><td class="guests-col">600+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Live music</td></tr>
+<tr><td>Bardot Miami</td><td>Midtown</td><td>Bar</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Scene</td></tr>
+<tr><td>Trade Miami</td><td>Downtown</td><td>Nightclub</td><td class="guests-col">800+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Growing</td></tr>
+<tr><td>Kiki on the River</td><td>Downtown</td><td>Bar</td><td class="guests-col">700+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Waterfront</td></tr>
+<tr><td>Mango's Tropical Cafe</td><td>South Beach</td><td>Club</td><td class="guests-col">1,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Tourists</td></tr>
+<tr class="venue-city-header"><td colspan="6">FLORIDA — TAMPA</td></tr>
+<tr><td>Czar Nightclub</td><td>Ybor City</td><td>Nightclub</td><td class="guests-col">1,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Top club</td></tr>
+<tr><td>The Ritz Ybor</td><td>Ybor City</td><td>Music/Club</td><td class="guests-col">1,200+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Large venue</td></tr>
+<tr><td>Coyote Ugly</td><td>Ybor City</td><td>Bar</td><td class="guests-col">700+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Energy</td></tr>
+<tr><td>Gaspar's Grotto</td><td>Ybor City</td><td>Bar</td><td class="guests-col">800+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Tradition</td></tr>
+<tr><td>Crowbar Tampa</td><td>Ybor City</td><td>Music Venue</td><td class="guests-col">600+</td><td><span class="tier-2">★★★★ Tier 2</span></td><td class="notes-col">Music</td></tr>
+<tr class="venue-city-header"><td colspan="6">FLORIDA — ORLANDO</td></tr>
+<tr><td>Wall Street Plaza</td><td>Downtown</td><td>Bar District</td><td class="guests-col">2,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">District</td></tr>
+<tr><td>Tier Nightclub</td><td>Downtown</td><td>Nightclub</td><td class="guests-col">1,000+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Club</td></tr>
+<tr><td>The Beacham</td><td>Downtown</td><td>Music/Club</td><td class="guests-col">800+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Shows</td></tr>
+<tr><td>Celine Orlando</td><td>Downtown</td><td>Nightclub</td><td class="guests-col">800+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Premier</td></tr>
+<tr><td>The Attic</td><td>Downtown</td><td>Rooftop Bar</td><td class="guests-col">500+</td><td><span class="tier-1">★★★★★ Tier 1</span></td><td class="notes-col">Rooftop</td></tr></tbody>
+    </table></div>
+    <div class="summary-strip"><strong>{NTOT}</strong> total named venues · Miami · Tampa · Orlando</div>
+  </div>
+</section>
+<section class="page watermark" id="sec-agreement">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Governance</div>
+      <h2 class="sec-title">Operating Agreement Summary</h2>
+      <p class="sec-sub">Key terms reflected from the members' operating agreement (executed April 28, 2026).</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Topic</th><th>Summary</th></tr></thead>
+      <tbody>
+        <tr><td>Entity</td><td>LUME Vending LLC — Michigan LLC</td></tr>
+        <tr><td>Members</td><td>Adam Shamsedin 50% · Ibrahem Alrabady 50%</td></tr>
+        <tr><td>Purpose</td><td>Automated retail vending operations</td></tr>
+        <tr><td>Duration</td><td>Perpetual unless dissolved</td></tr>
+        <tr><td>Distributions</td><td>50/50 of net cash after expenses and reserves</td></tr>
+        <tr><td>Additional capital</td><td>Equal contributions required; non-contributing member may face dilution per agreement</td></tr>
+        <tr><td>Roles</td><td>Ibrahem Alrabady: financial record-keeping · Adam Shamsedin: social media, website development &amp; maintenance</td></tr>
+        <tr><td>Transfer</td><td>No transfer without unanimous written consent</td></tr>
+        <tr><td>ROFR</td><td>Existing members — 30-day window</td></tr>
+        <tr><td>Death / beneficiary</td><td>Interest to designated beneficiary; surviving member 90-day buyout option</td></tr>
+        <tr><td>Trade secrets</td><td>Location lists, route data, automation workflows</td></tr>
+        <tr><td>Confidentiality</td><td>Perpetual after involvement</td></tr>
+        <tr><td>IP</td><td>All intellectual property owned by LLC</td></tr>
+        <tr><td>Voting / deadlock</td><td>50/50 — mediation for impasse</td></tr>
+        <tr><td>Indemnification</td><td>Company indemnifies members as stated in agreement</td></tr>
+        <tr><td>Dissolution</td><td>Unanimous consent required</td></tr>
+        <tr><td>Non-compete</td><td>No competing vending business in same markets during membership</td></tr>
+      </tbody>
+    </table></div>
+    <div class="grid2" style="margin-top:28px;">
+      <div class="card">
+        <div style="border-bottom:1px solid #333;padding-bottom:40px;margin-bottom:8px;"></div>
+        <strong>Adam Shamsedin</strong><br>
+        Co-Founder &amp; Partner<br><br>
+        Date: ____________________
+      </div>
+      <div class="card">
+        <div style="border-bottom:1px solid #333;padding-bottom:40px;margin-bottom:8px;"></div>
+        <strong>Ibrahem Alrabady</strong><br>
+        Co-Founder &amp; Partner<br><br>
+        Date: ____________________
+      </div>
+    </div>
+  </div>
+</section>
+<section class="page contract-page" id="sec-contract">
+  <div class="content">
+    <div class="contract-head">
+      <div class="contract-logo">LUME</div>
+      <div style="text-align:right;font-size:10px;color:#555;">LUME Vending LLC<br>Michigan LLC</div>
+    </div>
+    <h2>Vending Machine Placement Agreement</h2>
+    <p>This Vending Machine Placement Agreement ("Agreement") is entered into as of _______________, 2026, between:</p>
+    <p><strong>OPERATOR:</strong> LUME Vending LLC, a Michigan Limited Liability Company ("Operator"), and<br><br>
+    <strong>VENUE:</strong> _________________________________________________ ("Venue")<br>
+    located at _________________________________________________</p>
+    <div class="clause"><strong>1. PLACEMENT &amp; EQUIPMENT</strong><br>
+    Operator shall install one (1) age-verified vending machine ("Machine") at Venue's location. The Machine remains the sole property of Operator at all times.</div>
+    <div class="clause"><strong>2. VENUE OBLIGATIONS</strong><br>
+    Venue agrees to: (a) minimum 2ft × 2ft floor or wall space; (b) standard 110V outlet; (c) reasonable access for restocking and maintenance; (d) not obstruct, tamper with, or relocate the Machine.</div>
+    <div class="clause"><strong>3. REVENUE SHARE</strong><br>
+    Venue shall receive ______% of gross machine sales, paid monthly by the 5th of the following month. Operator provides monthly revenue report.<br><br>
+    Revenue share tier (check one):<br>
+    ☐ Standard (7.5%–10%) · ☐ Mid-Tier (10%–15%) · ☐ Premium (15%–20%)</div>
+    <div class="clause"><strong>4. AGE VERIFICATION &amp; COMPLIANCE</strong><br>
+    Machine includes integrated ID verification (government ID barcode scan) before purchase. Operator maintains Michigan tobacco retail licensing. Venue bears zero liability for machine sales compliance.</div>
+    <div class="clause"><strong>5. TERM &amp; TERMINATION</strong><br>
+    Initial term 12 months from deployment. Either party may terminate with 30 days written notice. Operator removes Machine within 15 days.</div>
+    <div class="clause"><strong>6. PROPERTY &amp; ASSIGNMENT</strong><br>
+    Machine and inventory remain Operator property. Operator may assign to successor if terms unchanged.</div>
+    <div class="clause"><strong>7. INSURANCE</strong><br>
+    Operator maintains ≥ $1,000,000 general liability, Venue as additional insured.</div>
+    <div class="clause"><strong>8. INDEMNIFICATION</strong><br>
+    Each party indemnifies the other for claims arising from its own negligence or misconduct.</div>
+    <div class="clause"><strong>9. GOVERNING LAW</strong><br>
+    State of Michigan.</div>
+    <div class="clause"><strong>10. SIGNATURES</strong></div>
+    <p><strong>FOR LUME VENDING LLC (OPERATOR)</strong></p>
+    <div class="sig">
+      <div>Signature: __________________________ &nbsp; Date: _________<br>Printed: Adam Shamsedin · Co-Founder &amp; Partner</div>
+      <div>Signature: __________________________ &nbsp; Date: _________<br>Printed: Ibrahem Alrabady · Co-Founder &amp; Partner</div>
+    </div>
+    <p style="margin-top:28px;"><strong>FOR VENUE</strong></p>
+    <p>Signature: __________________________ &nbsp; Date: _________<br>
+    Printed: __________________________ &nbsp; Title: __________________________</p>
+  </div>
+</section>
+<section class="page watermark" id="sec-logos">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Brand</div>
+      <h2 class="sec-title">Logo Variations</h2>
+      <p class="sec-sub">Five approved marks · Hex: #A855F7 · #38BDF8 · #4ADE80 · #09090F · #FFFFFF</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="logo-showcase">
+      <div class="logo-card">
+        <h4>1 — Primary horizontal</h4>
+        <p style="font-size:10px;color:#64748b;margin-bottom:8px;">Use: website header, decks · Dark bg</p>
+        <div class="demo-area" style="background:#09090F;">
+          <svg width="220" height="48" viewBox="0 0 220 48" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#A855F7"/><stop offset="50%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#4ADE80"/></linearGradient></defs>
+            <text x="0" y="36" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="36" fill="url(#g1)">LUME</text>
+            <rect x="118" y="10" width="1" height="26" fill="rgba(255,255,255,.25)"/>
+            <text x="128" y="30" font-family="Arial,sans-serif" font-size="10" fill="rgba(255,255,255,.45)" letter-spacing="3">VENDING</text>
+          </svg>
+        </div>
+      </div>
+      <div class="logo-card">
+        <h4>2 — Stacked</h4>
+        <p style="font-size:10px;color:#64748b;">Use: poster · Dark bg</p>
+        <div class="demo-area" style="background:#09090F;flex-direction:column;">
+          <svg width="120" height="72" viewBox="0 0 120 72"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
+          <rect x="20" y="0" width="80" height="3" fill="url(#g2)"/>
+          <text x="60" y="44" text-anchor="middle" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="28" fill="url(#g2)">LUME</text>
+          <text x="60" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,.4)" letter-spacing="4">VENDING</text></svg>
+        </div>
+      </div>
+      <div class="logo-card">
+        <h4>3 — Lettermark</h4>
+        <p style="font-size:10px;color:#64748b;">Use: app icon · favicon</p>
+        <div class="demo-area" style="background:#09090F;">
+          <svg width="80" height="80" viewBox="0 0 80 80"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#4ADE80"/></linearGradient></defs>
+          <polygon points="40,4 76,22 76,58 40,76 4,58 4,22" fill="none" stroke="url(#g3)" stroke-width="2"/>
+          <text x="40" y="50" text-anchor="middle" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="32" fill="url(#g3)">L</text></svg>
+        </div>
+      </div>
+      <div class="logo-card">
+        <h4>4 — Minimal white</h4>
+        <p style="font-size:10px;color:#64748b;">Use: dark UI · photography overlays</p>
+        <div class="demo-area" style="background:#111;">
+          <svg width="160" height="44" viewBox="0 0 160 44" aria-label="LUME wordmark white">
+            <text x="80" y="34" text-anchor="middle" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="32" fill="#FFFFFF">LUME</text>
+          </svg>
+        </div>
+      </div>
+      <div class="logo-card">
+        <h4>5 — Light mode</h4>
+        <p style="font-size:10px;color:#64748b;">Use: print on white · contracts</p>
+        <div class="demo-area" style="background:#fff;border:1px solid #e2e8f0;">
+          <svg width="180" height="40"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs>
+          <text x="0" y="32" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="32" fill="url(#g5)">LUME</text></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="page watermark" id="sec-cards">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Collateral</div>
+      <h2 class="sec-title">Business Card Concepts</h2>
+      <p class="sec-sub">3.5" × 2" · 0.125" bleed all sides · 300 DPI minimum for print</p>
+      <div class="grad-line"></div>
+    </div>
+    <p style="margin-bottom:16px;font-size:11px;color:#64748b;"><strong>Send to print:</strong> CMYK where possible · outline fonts · include bleed 0.125" · minimum 300 DPI · PDF/X preferred.</p>
+    <div class="cards-row">
+      <div>
+        <div class="label">Card 1 — Dark luxury · Front</div>
+        <div class="biz-card" style="background:#09090F;display:flex;">
+          <div style="width:38%;display:flex;align-items:center;justify-content:center;border-right:1px solid rgba(255,255,255,.1);">
+            <span style="font-family:Syne,sans-serif;font-weight:800;font-size:14px;background:linear-gradient(90deg,#A855F7,#38BDF8,#4ADE80);-webkit-background-clip:text;background-clip:text;color:transparent;">LUME</span>
+          </div>
+          <div style="flex:1;padding:12px;">
+            <div style="color:#fff;font-family:Syne,sans-serif;font-weight:800;font-size:14px;">Adam Shamsedin</div>
+            <div style="color:#A855F7;font-size:9px;letter-spacing:2px;">CO-FOUNDER</div>
+            <div style="color:#666;font-size:10px;margin-top:8px;">hello@lumevending.com</div>
+          </div>
+        </div>
+        <div class="label" style="margin-top:28px;">Card 1 — Back</div>
+        <div class="biz-card" style="background:linear-gradient(135deg,#7C3AED,#0EA5E9,#4ADE80);display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;color:#fff;font-family:Syne,sans-serif;font-weight:800;font-size:36px;">L</div>
+        </div>
+      </div>
+      <div>
+        <div class="label">Card 2 — Minimal · Front</div>
+        <div class="biz-card" style="background:#fff;border:1px solid #e2e8f0;">
+          <div style="height:3px;background:linear-gradient(90deg,#7C3AED,#0EA5E9);"></div>
+          <div style="padding:12px;">
+            <div style="font-family:Syne,sans-serif;font-weight:800;font-size:16px;background:linear-gradient(90deg,#7C3AED,#0EA5E9);-webkit-background-clip:text;background-clip:text;color:transparent;">LUME VENDING</div>
+            <div style="margin-top:8px;font-size:11px;color:#0f172a;">Ibrahem Alrabady</div>
+            <div style="font-size:10px;color:#64748b;">Co-Founder</div>
+          </div>
+        </div>
+        <div class="label" style="margin-top:28px;">Card 2 — Back</div>
+        <div class="biz-card" style="background:#09090F;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Syne,sans-serif;font-weight:800;">LUME</div>
+      </div>
+      <div>
+        <div class="label">Card 3 — Split · Front</div>
+        <div class="biz-card" style="display:flex;padding:0;">
+          <div style="width:50%;background:#09090F;color:#fff;padding:12px;display:flex;align-items:center;font-family:Syne,sans-serif;font-weight:800;font-size:13px;">LUME</div>
+          <div style="width:50%;background:linear-gradient(180deg,#7C3AED,#0EA5E9);"></div>
+        </div>
+        <div class="label" style="margin-top:28px;">Card 3 — Back</div>
+        <div class="biz-card" style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;font-size:10px;">lumevending.com · Detroit, MI</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="page watermark" id="sec-website">
+  <div class="content">
+    <div class="sec-head">
+      <div class="eyebrow">Digital</div>
+      <h2 class="sec-title">Website Overview</h2>
+      <p class="sec-sub">Production stack &amp; deployment</p>
+      <div class="grad-line"></div>
+    </div>
+    <div class="card">
+      <div style="height:160px;background:linear-gradient(180deg,#e0e7ff,#f8fafc);border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);margin-bottom:12px;">
+        <span style="color:#64748b;font-size:12px;">lumevending.com — mockup / hero</span>
+      </div>
+      <p><strong>Structure:</strong> Home · About · Pricing · Partner With Us · Contact</p>
+      <p style="margin-top:8px;"><strong>Tech:</strong> React · Vite · Framer Motion · hosted on Netlify</p>
+      <p style="margin-top:8px;"><strong>Features:</strong> Age-verified partner application · animated machine narrative · counters · responsive layout · custom motion</p>
+      <p style="margin-top:8px;"><strong>Status LIVE:</strong> <a href="https://boisterous-medovik-075afb.netlify.app" target="_blank" rel="noopener">boisterous-medovik-075afb.netlify.app</a></p>
+      <p style="margin-top:8px;"><strong>Custom domain:</strong> lumevending.com (to be connected)</p>
+      <p style="margin-top:8px;"><strong>Source:</strong> Full production codebase maintained on GitHub (private/org per team policy).</p>
+    </div>
+  </div>
+</section>
+
+</div>
 <script>
-window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>40);});
-function showSvc(i){document.querySelectorAll('.svc-tab').forEach((t,j)=>t.classList.toggle('act',j===i));document.querySelectorAll('.svc-panel').forEach((p,j)=>p.classList.toggle('act',j===i));}
-function showPage(name){if(name==='admin')window.location.href='admin.html';}
-const obs=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');obs.unobserve(en.target);}});},{threshold:.1});document.querySelectorAll('.reveal,.rl,.rr').forEach(el=>obs.observe(el));
-const pstepEls=document.querySelectorAll('.ps');
-function updateProcSteps(){
-  if(window.innerWidth<=768){pstepEls.forEach(s=>s.classList.remove('on'));return;}
-  const mid=window.innerHeight*0.38;let best=null,bestD=1e9;
-  pstepEls.forEach(s=>{const r=s.getBoundingClientRect();if(r.bottom<40||r.top>innerHeight-40)return;const c=r.top+r.height*0.35;const d=Math.abs(c-mid);if(d<bestD){bestD=d;best=s;}});
-  pstepEls.forEach(s=>s.classList.toggle('on',s===best));
-}
-window.addEventListener('scroll',updateProcSteps,{passive:true});
-window.addEventListener('resize',updateProcSteps);
-updateProcSteps();
-const GR_SVG_CORNER='<svg class="g-svg g-svg--corner" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>';
-function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-function grevCard(r){return '<article class="grev-card">'+GR_SVG_CORNER+'<div class="grev-stars" aria-hidden="true"><span class="grev-star">★</span><span class="grev-star">★</span><span class="grev-star">★</span><span class="grev-star">★</span><span class="grev-star">★</span></div><p class="grev-quote">“'+escHtml(r.q)+'”</p><div class="grev-name">'+escHtml(r.n)+'</div><div class="grev-time">'+escHtml(r.t)+'</div></article>';}
-const GREV_TOP=[{q:'Amazing service. Got full brakes and rotors done, great prices. They also inspected the full car for me.',n:'NITELITE',t:'2 months ago'},{q:'Super friendly and honest people. Took the time to explain everything and work was done quickly. Hands down best mechanic shop around.',n:'Zeinab H.',t:'3 months ago'},{q:'Completely honest from start to finish, explained everything in a way that actually made sense, and never tried to upsell me.',n:'Batoul C.',t:'3 months ago'},{q:'Great atmosphere, everyone was super friendly. Got an oil change and a crazy deal on tires. 50 DOLLARS is ridiculous I just had to get them.',n:'Makki',t:'2 months ago'},{q:'Great service in a timely manner. Everyone was pleasant and explained what\'s going on with my vehicle. Would recommend to a friend.',n:'Ramzi H.',t:'3 months ago'},{q:'Got my oil changed and I will definitely go back. Professional, great price and knowledgeable.',n:'Tina C.',t:'1 month ago'},{q:'From the moment you walk in, you feel welcomed and respected — something that\'s hard to find these days. Extremely professional and knowledgeable.',n:'Luay H.',t:'3 months ago'},{q:'Alex and his team were great. Came in for an inspection and came out satisfied. Kind and hard working.',n:'Nakieta H.',t:'2 months ago'},{q:'Great owners, felt like home. Alex helped me out with everything for a great price. Will definitely be coming back.',n:'Hadi B.',t:'2 months ago'},{q:'Best customer service ever and the nicest people at a great price. I recommend this shop for anything you need.',n:'Rami H.',t:'3 months ago'}];
-const GREV_BOT=[{q:'Wonderful people, very kind and generous. Will be back for whatever else comes up in the future.',n:'Alaina W.',t:'2 months ago'},{q:'AMAZING!! Fast, respectful, and knew exactly what he was doing. If you have kids, they go out their way to make sure you\'re comfortable.',n:'LaShaé A.',t:'2 months ago'},{q:'Great customer service, I will 100% be back for whatever I need.',n:'Marlon H.',t:'2 months ago'},{q:'Oil change and hose replaced — fast, honest, and priced fairly. Metro Auto Service is definitely my go-to spot.',n:'Jhon B.',t:'3 months ago'},{q:'Got my brakes and tires changed, amazing price, very nice people, made me feel amazing.',n:'Alex B.',t:'3 months ago'},{q:'Best shop in Michigan, great service.',n:'Ricardo J.',t:'2 months ago'},{q:'Very helpful and honest. Took his time explaining everything and made everything quick.',n:'Kayla P.',t:'3 months ago'},{q:'Quick, reliable, and very professional. Fair pricing and no pressure — just solid work. I\'ll definitely be back.',n:'Hassan',t:'1 week ago'},{q:'Amazing shop and very nice people, would definitely recommend!',n:'Norah C.',t:'1 week ago'},{q:'Loved this service, they did such a great job on my car. Great guys!',n:'Ava H.',t:'3 weeks ago'}];
-function fillGrevTrack(id,items){const el=document.getElementById(id);if(!el)return;const h=items.map(grevCard).join('');el.innerHTML=h+h;}
-function initGoogleReviews(){fillGrevTrack('grTrackTop',GREV_TOP);fillGrevTrack('grTrackBottom',GREV_BOT);const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('grev-inview');io.unobserve(en.target);});},{threshold:.2,rootMargin:'0px'});document.querySelectorAll('.grev-card').forEach(c=>io.observe(c));}
-initGoogleReviews();
-function doEmail(){const v=document.getElementById('emIn').value;if(!v||!v.includes('@'))return;const s=JSON.parse(localStorage.getItem('subs')||'[]');s.push({email:v,ts:new Date().toISOString()});localStorage.setItem('subs',JSON.stringify(s));document.getElementById('emWrap').style.display='none';document.getElementById('emOk').style.display='block';}
-document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});
+(function(){
+  var chartsReady = 0;
+  function done(){ chartsReady++; if (chartsReady >= 8) { var b = document.getElementById('btnPdf'); b.disabled = false; b.textContent = 'Download Full PDF'; } }
+  Chart.defaults.font.family = "'DM Sans', sans-serif";
+  Chart.defaults.color = '#475569';
+  var fmt = function(v){ return '$' + Math.round(v).toLocaleString(); };
+
+  new Chart(document.getElementById('chartProducts'), {
+    type: 'bar',
+    data: { labels: ['Zyn', 'Breeze Pro', 'Breeze Prime', 'Geek Bar'],
+      datasets: [{ data: [5.04, 10.08, 10.13, 9.68], backgroundColor: ['#16A34A','#7C3AED','#0EA5E9','#D97706'] }] },
+    options: { indexAxis: 'y', animation: { duration: 800, onComplete: done }, plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('chartVenueShare'), {
+    type: 'bar',
+    data: { labels: ['7.5%', '10%', '15%', '20%'],
+      datasets: [{ label: 'Retention of X', data: [0.925, 0.90, 0.85, 0.80], backgroundColor: '#7C3AED' }] },
+    options: { animation: { duration: 800, onComplete: done }, plugins: { tooltip: { callbacks: { label: function(c){ return (c.raw * 100).toFixed(1) + '% of X'; } } } } }
+  });
+
+  var months = [1,2,3,4,5,6,7,8,9,10,11,12];
+  var monthlyMid = 2714.44;
+  new Chart(document.getElementById('chartBreakeven'), {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: [
+        { label: 'Cumulative LUME net (MID)', data: months.map(function(m){ return monthlyMid * m; }), borderColor: '#7C3AED', tension: 0.2 },
+        { label: '$4,700 startup', data: months.map(function(){ return 4700; }), borderColor: '#16A34A', borderDash: [6,4], pointRadius: 0 }
+      ]
+    },
+    options: { animation: { duration: 800, onComplete: done }, plugins: { tooltip: { callbacks: { label: function(c){ return fmt(c.parsed.y); } } } } }
+  });
+
+  new Chart(document.getElementById('chartOneTwo'), {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: [
+        { label: '1 machine', data: months.map(function(m){ return monthlyMid * m; }), borderColor: '#7C3AED', tension: 0.15 },
+        { label: '2 machines', data: months.map(function(m){ return monthlyMid * 2 * m; }), borderColor: '#0EA5E9', tension: 0.15 }
+      ]
+    },
+    options: { animation: { duration: 800, onComplete: done } }
+  });
+
+  var moLab = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var y1Partner = Array(12).fill(6105);
+  new Chart(document.getElementById('chartYear1'), {
+    type: 'bar',
+    data: {
+      labels: moLab,
+      datasets: [{ label: 'Per partner (MID, 5 machines)', data: y1Partner, backgroundColor: 'rgba(124,58,237,.75)' }]
+    },
+    options: { animation: { duration: 800, onComplete: done }, plugins: { legend: { display: false } }, scales: { y: { ticks: { callback: function(v){ return '$' + v.toLocaleString(); } } } } }
+  });
+
+  var years = ['Y1','Y2','Y3','Y4','Y5'];
+  var worstY = [34620, 83088, 152328, 221568, 290808];
+  var midY = [73260, 175824, 322344, 468864, 615384];
+  var bestY = [125520, 301248, 552288, 803328, 1054368];
+
+  new Chart(document.getElementById('chart5yLine'), {
+    type: 'line',
+    data: {
+      labels: years,
+      datasets: [
+        { label: 'Worst', data: worstY, borderColor: '#E11D48', tension: 0.2 },
+        { label: 'Mid', data: midY, borderColor: '#D97706', tension: 0.2 },
+        { label: 'Best', data: bestY, borderColor: '#16A34A', tension: 0.2 }
+      ]
+    },
+    options: { animation: { duration: 800, onComplete: done }, plugins: { tooltip: { callbacks: { label: function(c){ return c.dataset.label + ': ' + fmt(c.parsed.y); } } } } }
+  });
+
+  new Chart(document.getElementById('chart5yBar'), {
+    type: 'bar',
+    data: {
+      labels: years,
+      datasets: [
+        { label: 'Worst', data: worstY, backgroundColor: 'rgba(225,29,72,.75)' },
+        { label: 'Mid', data: midY, backgroundColor: 'rgba(217,119,6,.75)' },
+        { label: 'Best', data: bestY, backgroundColor: 'rgba(22,163,74,.75)' }
+      ]
+    },
+    options: { animation: { duration: 800, onComplete: done } }
+  });
+
+  var m60 = []; for (var i = 1; i <= 60; i++) m60.push(i);
+  function cum(series) {
+    var monthly = series.map(function(y){ return y / 12; });
+    var out = [], t = 0;
+    for (var mi = 0; mi < 60; mi++) { t += monthly[Math.floor(mi / 12)]; out.push(Math.round(t)); }
+    return out;
+  }
+  new Chart(document.getElementById('chart5yArea'), {
+    type: 'line',
+    data: {
+      labels: m60,
+      datasets: [
+        { label: 'Worst cumulative', data: cum(worstY), fill: true, backgroundColor: 'rgba(225,29,72,.1)', borderColor: '#E11D48', tension: 0.1, pointRadius: 0 },
+        { label: 'Mid cumulative', data: cum(midY), fill: true, backgroundColor: 'rgba(217,119,6,.1)', borderColor: '#D97706', tension: 0.1, pointRadius: 0 },
+        { label: 'Best cumulative', data: cum(bestY), fill: true, backgroundColor: 'rgba(22,163,74,.1)', borderColor: '#16A34A', tension: 0.1, pointRadius: 0 }
+      ]
+    },
+    options: { animation: { duration: 800, onComplete: done }, scales: { x: { max: 60 } } }
+  });
+
+  document.getElementById('btnPdf').addEventListener('click', async function () {
+    var btn = this; var prev = btn.textContent; btn.textContent = 'Generating…'; btn.disabled = true;
+    try {
+      await html2pdf().set({
+        margin: [10,10,10,10],
+        filename: 'LUME-Vending-Business-Plan-2026.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, letterRendering: true, logging: false, backgroundColor: '#ffffff',
+          onclone: function(doc){ var s = doc.createElement('style'); s.textContent = '*{-webkit-print-color-adjust:exact!important;}'; doc.head.appendChild(s); } },
+        jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait', compress: true },
+        pagebreak: { mode: ['css','legacy'] }
+      }).from(document.getElementById('plan')).save();
+    } catch (e) { alert('PDF failed — use Chrome'); }
+    btn.textContent = prev; btn.disabled = false;
+  });
+
+  document.getElementById('btnPrintSection').addEventListener('click', function () {
+    var id = prompt('Section id (e.g. sec-cover):', 'sec-cover');
+    if (!id) return;
+    var sec = document.getElementById(id);
+    if (!sec) { alert('Not found'); return; }
+    document.querySelectorAll('#plan > section').forEach(function (s) { s.style.display = (s.id === id) ? '' : 'none'; });
+    window.print();
+    document.querySelectorAll('#plan > section').forEach(function (s) { s.style.display = ''; });
+  });
+})();
 </script>
 </body>
 </html>
