@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build index.html — LUME Vending LLC Business Growth Plan 2026."""
+"""Build index.html — LUXE Vending LLC Business Growth Plan 2026."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -16,7 +16,7 @@ VENUES_7A = [
         ("TV Lounge", "Midtown", "Bar/Lounge", "600+", "Tier 1", "Late night 21+"),
         ("The Apex Bar", "Corktown", "Cocktail Bar", "500+", "Tier 1", "Upscale clientele"),
         ("Deluxx Fluxx", "Downtown", "Bar/Art Space", "700+", "Tier 1", "Young crowd"),
-        ("Temple Club", "Downtown", "Nightclub", "1,200+", "Tier 1", "High volume"),
+        ("Temple Club", "Downtown", "Nightclub", "1,200+", "Tier 1", "High foot traffic"),
         ("District 142", "Downtown", "Nightclub", "900+", "Tier 1", "Premier nightclub"),
         ("Populux", "Greektown", "Nightclub", "800+", "Tier 1", "Established brand"),
         ("Magic Stick", "Midtown", "Concert Venue", "900+", "Tier 1", "Concerts"),
@@ -55,7 +55,7 @@ VENUES_7A = [
         ("One Eyed Betty's", "Ferndale", "Bar", "400+", "Tier 2", "Ferndale"),
         ("Emory", "Ferndale", "Bar/Lounge", "350+", "Tier 2", "Lounge"),
         ("The Loving Touch", "Ferndale", "Music/Bar", "500+", "Tier 2", "Music"),
-        ("Otus Supply", "Ferndale", "Bar/Music", "600+", "Tier 1", "Volume"),
+        ("Otus Supply", "Ferndale", "Bar/Music", "600+", "Tier 1", "Strong turnout"),
         ("PJ's On The Ave", "Royal Oak", "Bar", "300+", "Tier 2", "Local"),
         ("Ronin", "Royal Oak", "Cocktail Bar", "300+", "Tier 2", "Cocktails"),
         ("The Rusty Nail", "Royal Oak", "Bar", "250+", "Tier 2", "Neighborhood"),
@@ -79,7 +79,7 @@ VENUES_7B = [
     ("ANN ARBOR", [
         ("Rick's American Cafe", "Ann Arbor", "Nightclub", "1,000+", "Tier 1", "College bar"),
         ("Necto Nightclub", "Ann Arbor", "Nightclub", "800+", "Tier 1", "Club nights"),
-        ("Skeeps", "Ann Arbor", "Bar", "600+", "Tier 1", "Volume"),
+        ("Skeeps", "Ann Arbor", "Bar", "600+", "Tier 1", "Strong turnout"),
         ("Good Time Charley's", "Ann Arbor", "Bar", "500+", "Tier 1", "Tradition"),
         ("The Arena", "Ann Arbor", "Sports Bar", "600+", "Tier 1", "Game days"),
         ("Scorekeepers", "Ann Arbor", "Sports Bar", "700+", "Tier 1", "Weekends"),
@@ -110,7 +110,7 @@ VENUES_7B = [
     ("OHIO — CLEVELAND", [
         ("Lava Lounge", "Cleveland", "Bar", "500+", "Tier 2", "Warehouse Dist."),
         ("The Velvet Dog", "Cleveland", "Nightclub", "600+", "Tier 2", "Club"),
-        ("Barley House", "Cleveland", "Bar", "700+", "Tier 1", "Volume"),
+        ("Barley House", "Cleveland", "Bar", "700+", "Tier 1", "Strong turnout"),
         ("Punch Bowl Social", "Cleveland", "Bar/Entertainment", "1,000+", "Tier 1", "Games"),
         ("Music Box Supper Club", "Cleveland", "Music/Dinner", "500+", "Tier 2", "Shows"),
         ("Flannery's Pub", "Cleveland", "Irish Bar", "400+", "Tier 2", "Irish"),
@@ -214,9 +214,9 @@ def sec_cover():
   <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
   <div class="grid-bg"></div>
   <div class="content" style="position:relative;z-index:2;">
-    <div class="logo-grad">LUME</div>
+    <div class="logo-grad">LUXE</div>
     <h1 class="main">Business Growth Plan</h1>
-    <p class="sub">LUME Vending LLC · Automated age-verified retail · Detroit, Michigan · Founded April 2026</p>
+    <p class="sub">LUXE Vending LLC · Automated age-verified retail · Detroit, Michigan · Founded April 2026</p>
     <div class="partners">
       <div class="partner"><div class="n">Adam Shamsedin</div><div class="r">Co-Founder · 50%</div></div>
       <div class="partner"><div class="n">Ibrahem Alrabady</div><div class="r">Co-Founder · 50%</div></div>
@@ -240,18 +240,18 @@ def sec_summary():
     <div class="sec-head">
       <div class="eyebrow">Company Overview</div>
       <h2 class="sec-title">Executive Summary</h2>
-      <p class="sec-sub">LUME Vending LLC deploys VapeTM age-verified vending machines in high-traffic hospitality venues across Michigan, with expansion into Ohio (Years 2–3) and Florida (Year 3).</p>
+      <p class="sec-sub">LUXE Vending LLC deploys VapeTM age-verified vending machines in high-traffic hospitality venues across Michigan, with expansion into Ohio (Years 2–3) and Florida (Year 3).</p>
       <div class="grad-line"></div>
     </div>
     <div class="grid2">
       <div class="card">
-        <strong>LUME Vending LLC</strong><br><br>
+        <strong>LUXE Vending LLC</strong><br><br>
         <strong>Members:</strong> Adam Shamsedin (50%) · Ibrahem Alrabady (50%)<br>
         <strong>Founded:</strong> April 2026<br>
         <strong>LLC filed &amp; finalized:</strong> April 28, 2026<br>
         <strong>Operating agreement:</strong> Signed April 28, 2026<br>
         <strong>Next priority:</strong> Commercial business address (actively searching)<br>
-        <strong>Website:</strong> lumevending.com (in development)<br>
+        <strong>Website:</strong> luxevending.com (in development)<br>
         <strong>Live preview:</strong> boisterous-medovik-075afb.netlify.app
       </div>
       <div class="card">
@@ -324,7 +324,7 @@ def sec_products():
     <div class="sec-head">
       <div class="eyebrow">Unit Economics</div>
       <h2 class="sec-title">Product Pricing &amp; Net Profit</h2>
-      <p class="sec-sub">Master formula: <strong>X = Sale Price × 0.91 − COGS</strong> (6% Michigan sales tax + 3% processing). LUME Net = X × (1 − venue share). Per partner = LUME Net ÷ 2.</p>
+      <p class="sec-sub">Master formula: <strong>X = Sale Price × 0.91 − COGS</strong> (6% Michigan sales tax + 3% processing). LUXE Net = X × (1 − venue share). Per partner = LUXE Net ÷ 2.</p>
       <div class="grad-line"></div>
     </div>
     <div class="formula-box">
@@ -333,7 +333,7 @@ def sec_products():
       STEP 3 — Per partner:&nbsp; ÷ 2
     </div>
     <div class="table-wrap"><table>
-      <thead><tr><th>SKU / Row</th><th>Sell</th><th>Tax 6%</th><th>Proc 3%</th><th>COGS</th><th>X</th><th>LUME net @10%</th><th>/Partner</th></tr></thead>
+      <thead><tr><th>SKU / Row</th><th>Sell</th><th>Tax 6%</th><th>Proc 3%</th><th>COGS</th><th>X</th><th>LUXE net @10%</th><th>/Partner</th></tr></thead>
       <tbody>
         <tr><td>Zyn rows 1–2</td><td>$10.00</td><td>$0.60</td><td>$0.30</td><td>$3.50</td><td>$5.60</td><td>$5.04</td><td>$2.52</td></tr>
         <tr><td>Breeze Pro rows 3–6</td><td>$20.00</td><td>$1.20</td><td>$0.60</td><td>$7.00</td><td>$11.20</td><td>$10.08</td><td>$5.04</td></tr>
@@ -343,7 +343,7 @@ def sec_products():
     </table></div>
     <p style="margin:12px 0 6px;"><strong>Venue revenue share tiers (policy)</strong></p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Tier</th><th>Traffic</th><th>Venue share</th><th>LUME keeps</th></tr></thead>
+      <thead><tr><th>Tier</th><th>Traffic</th><th>Venue share</th><th>LUXE keeps</th></tr></thead>
       <tbody>
         <tr><td>Tier 1 — Standard</td><td>Moderate</td><td>7.5% – 10%</td><td>90% – 92.5% of X</td></tr>
         <tr><td>Tier 2 — Mid</td><td>Elevated</td><td>10% – 15%</td><td>85% – 90% of X</td></tr>
@@ -365,11 +365,11 @@ def sec_revenue():
     <div class="sec-head">
       <div class="eyebrow">Forecasts</div>
       <h2 class="sec-title">Revenue Projections</h2>
-      <p class="sec-sub">Busy venue — one full machine cycle per week (model). Weekly LUME net components use 10% venue share on X.</p>
+      <p class="sec-sub">Busy venue — one full machine cycle per week (model). Weekly LUXE net components use 10% venue share on X.</p>
       <div class="grad-line"></div>
     </div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Line</th><th>Calc</th><th>Weekly LUME net</th></tr></thead>
+      <thead><tr><th>Line</th><th>Calc</th><th>Weekly LUXE net</th></tr></thead>
       <tbody>
         <tr><td>Zyns</td><td>40 × $5.04</td><td>$201.60</td></tr>
         <tr><td>Breeze Pro</td><td>64 × $10.08</td><td>$645.12</td></tr>
@@ -378,15 +378,15 @@ def sec_revenue():
         <tr><td><strong>Total</strong></td><td></td><td><strong>$1,044.82</strong></td></tr>
       </tbody>
     </table></div>
-    <p style="margin:12px 0;">Monthly (×4.33): <strong>$4,524.07</strong> LUME net · <strong>$2,262.04</strong> per partner (HIGH).</p>
+    <p style="margin:12px 0;">Monthly (×4.33): <strong>$4,524.07</strong> LUXE net · <strong>$2,262.04</strong> per partner (HIGH).</p>
     <div class="grid2">
-      <div class="card"><strong>LOW</strong> (30% of busy): $1,357.22/mo LUME net · <strong>$678.61</strong>/partner</div>
-      <div class="card"><strong>MID</strong> (60% of busy): $2,714.44/mo LUME net · <strong>$1,357.22</strong>/partner</div>
+      <div class="card"><strong>LOW</strong> (30% of busy): $1,357.22/mo LUXE net · <strong>$678.61</strong>/partner</div>
+      <div class="card"><strong>MID</strong> (60% of busy): $2,714.44/mo LUXE net · <strong>$1,357.22</strong>/partner</div>
     </div>
-    <p style="margin:12px 0;"><strong>HIGH</strong>: $4,524.07/mo LUME net · $2,262.04/partner (per machine).</p>
+    <p style="margin:12px 0;"><strong>HIGH</strong>: $4,524.07/mo LUXE net · $2,262.04/partner (per machine).</p>
     <div class="chart-box"><canvas id="chartBreakeven" height="220"></canvas></div>
     <div class="chart-box"><canvas id="chartOneTwo" height="220"></canvas></div>
-    <p class="sec-sub">Break-even chart: cumulative LUME net (MID venue, one machine) vs. $4,700 startup. One-machine vs. two-machine chart assumes same per-machine MID monthly net × months.</p>
+    <p class="sec-sub">Break-even chart: cumulative LUXE net (MID venue, one machine) vs. $4,700 startup. One-machine vs. two-machine chart assumes same per-machine MID monthly net × months.</p>
     <h3 class="revenue-h3">Year 1 — Monthly projection (MID scenario, 5 machines)</h3>
     <p class="sec-sub">$1,221 per partner per machine per month (10% venue on MID base) · 5 machines = <strong>$6,105</strong> per partner per month · annual <strong>$73,260</strong> (matches 5-year MID Year 1).</p>
     <div class="table-wrap"><table>
@@ -419,8 +419,8 @@ def sec_five_year():
   <div class="content">
     <div class="sec-head">
       <div class="eyebrow">Scale</div>
-      <h2 class="sec-title">Five-Year Plan — Annual LUME Net (Per Partner)</h2>
-      <p class="sec-sub">Machines: Y1 5 · Y2 12 · Y3 22 (Florida entry) · Y4 32 (FL + OH) · Y5 42 multi-state. Figures below are <strong>per partner annual</strong> LUME net.</p>
+      <h2 class="sec-title">Five-Year Plan — Annual LUXE Net (Per Partner)</h2>
+      <p class="sec-sub">Machines: Y1 5 · Y2 12 · Y3 22 (Florida entry) · Y4 32 (FL + OH) · Y5 42 multi-state. Figures below are <strong>per partner annual</strong> LUXE net.</p>
       <div class="grad-line"></div>
     </div>
     <div class="table-wrap"><table>
@@ -521,7 +521,7 @@ def sec_agreement():
     <div class="table-wrap"><table>
       <thead><tr><th>Topic</th><th>Summary</th></tr></thead>
       <tbody>
-        <tr><td>Entity</td><td>LUME Vending LLC — Michigan LLC</td></tr>
+        <tr><td>Entity</td><td>LUXE Vending LLC — Michigan LLC</td></tr>
         <tr><td>Members</td><td>Adam Shamsedin 50% · Ibrahem Alrabady 50%</td></tr>
         <tr><td>Purpose</td><td>Automated retail vending operations</td></tr>
         <tr><td>Duration</td><td>Perpetual unless dissolved</td></tr>
@@ -564,12 +564,12 @@ def sec_contract():
 <section class="page contract-page" id="sec-contract">
   <div class="content">
     <div class="contract-head">
-      <div class="contract-logo">LUME</div>
-      <div style="text-align:right;font-size:10px;color:#555;">LUME Vending LLC<br>Michigan LLC</div>
+      <div class="contract-logo">LUXE</div>
+      <div style="text-align:right;font-size:10px;color:#555;">LUXE Vending LLC<br>Michigan LLC</div>
     </div>
     <h2>Vending Machine Placement Agreement</h2>
     <p>This Vending Machine Placement Agreement ("Agreement") is entered into as of _______________, 2026, between:</p>
-    <p><strong>OPERATOR:</strong> LUME Vending LLC, a Michigan Limited Liability Company ("Operator"), and<br><br>
+    <p><strong>OPERATOR:</strong> LUXE Vending LLC, a Michigan Limited Liability Company ("Operator"), and<br><br>
     <strong>VENUE:</strong> _________________________________________________ ("Venue")<br>
     located at _________________________________________________</p>
     <div class="clause"><strong>1. PLACEMENT &amp; EQUIPMENT</strong><br>
@@ -593,7 +593,7 @@ def sec_contract():
     <div class="clause"><strong>9. GOVERNING LAW</strong><br>
     State of Michigan.</div>
     <div class="clause"><strong>10. SIGNATURES</strong></div>
-    <p><strong>FOR LUME VENDING LLC (OPERATOR)</strong></p>
+    <p><strong>FOR LUXE VENDING LLC (OPERATOR)</strong></p>
     <div class="sig">
       <div>Signature: __________________________ &nbsp; Date: _________<br>Printed: Adam Shamsedin · Co-Founder &amp; Partner</div>
       <div>Signature: __________________________ &nbsp; Date: _________<br>Printed: Ibrahem Alrabady · Co-Founder &amp; Partner</div>
@@ -623,7 +623,7 @@ def sec_logos():
         <div class="demo-area" style="background:#09090F;">
           <svg width="220" height="48" viewBox="0 0 220 48" xmlns="http://www.w3.org/2000/svg">
             <defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#A855F7"/><stop offset="50%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#4ADE80"/></linearGradient></defs>
-            <text x="0" y="36" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="36" fill="url(#g1)">LUME</text>
+            <text x="0" y="36" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="36" fill="url(#g1)">LUXE</text>
             <rect x="118" y="10" width="1" height="26" fill="rgba(255,255,255,.25)"/>
             <text x="128" y="30" font-family="Arial,sans-serif" font-size="10" fill="rgba(255,255,255,.45)" letter-spacing="3">VENDING</text>
           </svg>
@@ -635,7 +635,7 @@ def sec_logos():
         <div class="demo-area" style="background:#09090F;flex-direction:column;">
           <svg width="120" height="72" viewBox="0 0 120 72"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#A855F7"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
           <rect x="20" y="0" width="80" height="3" fill="url(#g2)"/>
-          <text x="60" y="44" text-anchor="middle" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="28" fill="url(#g2)">LUME</text>
+          <text x="60" y="44" text-anchor="middle" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="28" fill="url(#g2)">LUXE</text>
           <text x="60" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="rgba(255,255,255,.4)" letter-spacing="4">VENDING</text></svg>
         </div>
       </div>
@@ -652,8 +652,8 @@ def sec_logos():
         <h4>4 — Minimal white</h4>
         <p style="font-size:10px;color:#64748b;">Use: dark UI · photography overlays</p>
         <div class="demo-area" style="background:#111;">
-          <svg width="160" height="44" viewBox="0 0 160 44" aria-label="LUME wordmark white">
-            <text x="80" y="34" text-anchor="middle" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="32" fill="#FFFFFF">LUME</text>
+          <svg width="160" height="44" viewBox="0 0 160 44" aria-label="LUXE wordmark white">
+            <text x="80" y="34" text-anchor="middle" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="32" fill="#FFFFFF">LUXE</text>
           </svg>
         </div>
       </div>
@@ -662,7 +662,7 @@ def sec_logos():
         <p style="font-size:10px;color:#64748b;">Use: print on white · contracts</p>
         <div class="demo-area" style="background:#fff;border:1px solid #e2e8f0;">
           <svg width="180" height="40"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs>
-          <text x="0" y="32" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="32" fill="url(#g5)">LUME</text></svg>
+          <text x="0" y="32" font-family="Syne,Arial,sans-serif" font-weight="800" font-size="32" fill="url(#g5)">LUXE</text></svg>
         </div>
       </div>
     </div>
@@ -687,12 +687,12 @@ def sec_cards():
         <div class="label">Card 1 — Dark luxury · Front</div>
         <div class="biz-card" style="background:#09090F;display:flex;">
           <div style="width:38%;display:flex;align-items:center;justify-content:center;border-right:1px solid rgba(255,255,255,.1);">
-            <span style="font-family:Syne,sans-serif;font-weight:800;font-size:14px;background:linear-gradient(90deg,#A855F7,#38BDF8,#4ADE80);-webkit-background-clip:text;background-clip:text;color:transparent;">LUME</span>
+            <span style="font-family:Syne,sans-serif;font-weight:800;font-size:14px;background:linear-gradient(90deg,#A855F7,#38BDF8,#4ADE80);-webkit-background-clip:text;background-clip:text;color:transparent;">LUXE</span>
           </div>
           <div style="flex:1;padding:12px;">
             <div style="color:#fff;font-family:Syne,sans-serif;font-weight:800;font-size:14px;">Adam Shamsedin</div>
             <div style="color:#A855F7;font-size:9px;letter-spacing:2px;">CO-FOUNDER</div>
-            <div style="color:#666;font-size:10px;margin-top:8px;">hello@lumevending.com</div>
+            <div style="color:#666;font-size:10px;margin-top:8px;">hello@luxevending.com</div>
           </div>
         </div>
         <div class="label" style="margin-top:28px;">Card 1 — Back</div>
@@ -705,22 +705,22 @@ def sec_cards():
         <div class="biz-card" style="background:#fff;border:1px solid #e2e8f0;">
           <div style="height:3px;background:linear-gradient(90deg,#7C3AED,#0EA5E9);"></div>
           <div style="padding:12px;">
-            <div style="font-family:Syne,sans-serif;font-weight:800;font-size:16px;background:linear-gradient(90deg,#7C3AED,#0EA5E9);-webkit-background-clip:text;background-clip:text;color:transparent;">LUME VENDING</div>
+            <div style="font-family:Syne,sans-serif;font-weight:800;font-size:16px;background:linear-gradient(90deg,#7C3AED,#0EA5E9);-webkit-background-clip:text;background-clip:text;color:transparent;">LUXE VENDING</div>
             <div style="margin-top:8px;font-size:11px;color:#0f172a;">Ibrahem Alrabady</div>
             <div style="font-size:10px;color:#64748b;">Co-Founder</div>
           </div>
         </div>
         <div class="label" style="margin-top:28px;">Card 2 — Back</div>
-        <div class="biz-card" style="background:#09090F;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Syne,sans-serif;font-weight:800;">LUME</div>
+        <div class="biz-card" style="background:#09090F;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Syne,sans-serif;font-weight:800;">LUXE</div>
       </div>
       <div>
         <div class="label">Card 3 — Split · Front</div>
         <div class="biz-card" style="display:flex;padding:0;">
-          <div style="width:50%;background:#09090F;color:#fff;padding:12px;display:flex;align-items:center;font-family:Syne,sans-serif;font-weight:800;font-size:13px;">LUME</div>
+          <div style="width:50%;background:#09090F;color:#fff;padding:12px;display:flex;align-items:center;font-family:Syne,sans-serif;font-weight:800;font-size:13px;">LUXE</div>
           <div style="width:50%;background:linear-gradient(180deg,#7C3AED,#0EA5E9);"></div>
         </div>
         <div class="label" style="margin-top:28px;">Card 3 — Back</div>
-        <div class="biz-card" style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;font-size:10px;">lumevending.com · Detroit, MI</div>
+        <div class="biz-card" style="background:#f8fafc;border:1px solid #e2e8f0;padding:12px;font-size:10px;">luxevending.com · Detroit, MI</div>
       </div>
     </div>
   </div>
@@ -740,13 +740,13 @@ def sec_website():
     </div>
     <div class="card">
       <div style="height:160px;background:linear-gradient(180deg,#e0e7ff,#f8fafc);border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);margin-bottom:12px;">
-        <span style="color:#64748b;font-size:12px;">lumevending.com — mockup / hero</span>
+        <span style="color:#64748b;font-size:12px;">luxevending.com — mockup / hero</span>
       </div>
       <p><strong>Structure:</strong> Home · About · Pricing · Partner With Us · Contact</p>
       <p style="margin-top:8px;"><strong>Tech:</strong> React · Vite · Framer Motion · hosted on Netlify</p>
       <p style="margin-top:8px;"><strong>Features:</strong> Age-verified partner application · animated machine narrative · counters · responsive layout · custom motion</p>
       <p style="margin-top:8px;"><strong>Status LIVE:</strong> <a href="https://boisterous-medovik-075afb.netlify.app" target="_blank" rel="noopener">boisterous-medovik-075afb.netlify.app</a></p>
-      <p style="margin-top:8px;"><strong>Custom domain:</strong> lumevending.com (to be connected)</p>
+      <p style="margin-top:8px;"><strong>Custom domain:</strong> luxevending.com (to be connected)</p>
       <p style="margin-top:8px;"><strong>Source:</strong> Full production codebase maintained on GitHub (private/org per team policy).</p>
     </div>
   </div>
@@ -759,7 +759,7 @@ HEAD = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUME Vending LLC — Business Growth Plan 2026</title>
+<title>LUXE Vending — Business Growth Plan 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -777,7 +777,7 @@ body{font-family:'DM Sans',sans-serif;background:#eef0f8;color:var(--text);font-
 #printNav span{color:#888;font-size:10px;}
 #plan{max-width:920px;margin:0 auto;padding:16px;}
 .page{position:relative;max-width:900px;margin:0 auto 20px;background:#fff;padding:40px 44px 48px;border-radius:12px;box-shadow:0 12px 40px rgba(9,9,15,.08);page-break-after:always;}
-.page.watermark::before{content:"LUME VENDING";position:absolute;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);font-family:'Syne',sans-serif;font-size:72px;font-weight:800;color:#94a3b8;opacity:.025;pointer-events:none;z-index:0;}
+.page.watermark::before{content:"LUXE VENDING";position:absolute;top:45%;left:50%;transform:translate(-50%,-50%) rotate(-45deg);font-family:'Syne',sans-serif;font-size:72px;font-weight:800;color:#94a3b8;opacity:.025;pointer-events:none;z-index:0;}
 .content{position:relative;z-index:2;}
 .eyebrow{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--purple);margin-bottom:6px;}
 .sec-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--dark);}
@@ -893,7 +893,7 @@ TAIL = """
     data: {
       labels: months,
       datasets: [
-        { label: 'Cumulative LUME net (MID)', data: months.map(function(m){ return monthlyMid * m; }), borderColor: '#7C3AED', tension: 0.2 },
+        { label: 'Cumulative LUXE net (MID)', data: months.map(function(m){ return monthlyMid * m; }), borderColor: '#7C3AED', tension: 0.2 },
         { label: '$4,700 startup', data: months.map(function(){ return 4700; }), borderColor: '#16A34A', borderDash: [6,4], pointRadius: 0 }
       ]
     },
@@ -979,7 +979,7 @@ TAIL = """
     try {
       await html2pdf().set({
         margin: [10,10,10,10],
-        filename: 'LUME-Vending-Business-Plan-2026.pdf',
+        filename: 'LUXE-Vending-Business-Plan-2026.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true, letterRendering: true, logging: false, backgroundColor: '#ffffff',
           onclone: function(doc){ var s = doc.createElement('style'); s.textContent = '*{-webkit-print-color-adjust:exact!important;}'; doc.head.appendChild(s); } },
